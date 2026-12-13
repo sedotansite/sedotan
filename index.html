@@ -289,6 +289,33 @@ svg.lgo{width:26px;height:26px;flex:none}
 .rv.in details:nth-of-type(1){animation-delay:90ms}.rv.in details:nth-of-type(2){animation-delay:180ms}.rv.in details:nth-of-type(3){animation-delay:270ms}.rv.in details:nth-of-type(4){animation-delay:360ms}.rv.in details:nth-of-type(5){animation-delay:450ms}.rv.in details:nth-of-type(6){animation-delay:540ms}.fg.rv.in>div:nth-child(1){animation-delay:110ms}.fg.rv.in>div:nth-child(2){animation-delay:220ms}.fg.rv.in>div:nth-child(3){animation-delay:330ms}.fg.rv.in>div:nth-child(4){animation-delay:440ms}.fg.rv.in>div:nth-child(5){animation-delay:550ms}
 .o1{transform:translateY(calc(var(--sy,0)*-.07px))}.o2{transform:translateY(calc(var(--sy,0)*.05px))}
 @media (prefers-reduced-motion:reduce){.rv,.rv.fl:not(.in),.rv.fr:not(.in){opacity:1!important;transform:none!important;filter:none!important}.rv:not(.in)>.card,.rv:not(.in) details,.fg.rv:not(.in)>div{opacity:1!important}.rv:not(.in) h2{letter-spacing:normal}}
+
+.grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.num.long{font-size:clamp(24px,2.5vw,32px)}
+@media (max-width:420px){.num{font-size:26px}.num.long{font-size:24px}}
+.hst{display:flex;flex-wrap:wrap;gap:12px 26px;margin:26px 0 0;padding:0}
+.hst div{min-width:0}.hst dt{font-size:13px;color:var(--mute)}
+.hst dd{margin:2px 0 0;font:600 clamp(18px,1.9vw,24px) Sora,"DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
+.cp{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:8px;padding:0;border-radius:7px;vertical-align:middle;color:var(--mute);background:transparent;border:1px solid transparent}
+.cp:hover{color:var(--acc);border-color:var(--line);transform:none}
+.cp svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ra{display:flex;align-items:center;gap:4px;margin:0 0 12px;color:var(--mute);font-size:14px;overflow-wrap:anywhere}.ra code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:var(--panel);color:var(--ink);border:1px solid var(--acc);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}
+.card{position:relative;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--g1),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:none;flex-direction:column;gap:15px}
+@media (min-width:1220px){.rail{display:flex}}
+.rail a{position:relative;width:10px;height:10px;border-radius:50%;background:var(--line);border:1px solid var(--mute);display:block;transition:transform .25s,background .25s,box-shadow .25s}
+.rail a span{position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:12px;background:var(--panel);border:1px solid var(--line);padding:3px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translateY(-50%)}
+.rail a.on{background:var(--acc);border-color:var(--acc);transform:scale(1.5);box-shadow:0 0 12px var(--g1)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s,border-color .2s;background:var(--panel)}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.card::before{display:none}}
 </style>
 </head>
 <body>
@@ -298,7 +325,7 @@ svg.lgo{width:26px;height:26px;flex:none}
 <header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
 
 <main id="atas" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><dl class="hst" aria-label="Live snapshot from Blockscout"><div><dt>Latest block</dt><dd id="hs1">—</dd></div><div><dt>Transactions today</dt><dd id="hs2">—</dd></div><div><dt>Block time</dt><dd id="hs3">—</dd></div></dl><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
 <defs>
 <radialGradient id="dr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="var(--acc)" stop-opacity=".85"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".7"/></radialGradient>
 <linearGradient id="wg" x1="0" y1="290" x2="0" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--acc)" stop-opacity=".5"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".12"/></linearGradient></defs>
@@ -325,9 +352,8 @@ svg.lgo{width:26px;height:26px;flex:none}
 <section class="s rv" id="aktivitas"><h2 data-t="s3"></h2><p class="hint"><span data-t="s3h"></span><span class="upd" id="u3"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="blocks"></div></div></section>
 <section class="s rv" id="transaksi"><h2 data-t="s4"></h2><p class="hint"><span data-t="s4h"></span><span class="upd" id="u4"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="txs"></div></div></section>
 <section class="s rv" id="token"><h2 data-t="s5"></h2><p class="hint"><span data-t="s5h"></span><span class="upd" id="u5"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="toks"></div></div></section>
-<section class="s rv" id="belum"><h2 data-t="sN"></h2><p class="hint" data-t="sNh"></p><div class="na3"><div class="card"><span class="badge" data-t="naB"></span><h3 data-t="na1"></h3><p data-t="na1d"></p></div><div class="card"><span class="badge" data-t="naB"></span><h3 data-t="na2"></h3><p data-t="na2d"></p></div><div class="card"><span class="badge" data-t="naB"></span><h3 data-t="na3"></h3><p data-t="na3d"></p></div></div></section>
 <section class="s rv about" id="tentang"><h2 data-t="s7"></h2><p data-t="ab"></p>
-<details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details></section>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details></section>
 </div>
 </main>
 
@@ -339,7 +365,7 @@ var API="https://robinhoodchain.blockscout.com/api/v2",EXP="https://robinhoodcha
 var LINKS={x:"https://x.com/usesedotan"}; /* paste your X profile link here, for example https://x.com/yourname */
 var L="en",nf,cf,n6,usd;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var T={en:{n1:"Overview",fAbout:"A community tracker for public Robinhood Chain data. Read-only, no wallet needed.",fNav:"Explore",fRes:"Resources",fSoc:"Community",fExp:"Blockscout explorer",fDoc:"Robinhood Chain docs",fGh:"GitHub",fTop:"Back to top",ds:"Lowest / highest",skip:"Skip to content",disc:"Sedotan is a community project, not an official Robinhood site. It never asks for a seed phrase, a private key, or a wallet connection.",srcA:"Source: Blockscout, a third-party service. Data can lag by seconds to minutes.",upd:"Updated",nup:"no update yet",na:"Data not available",naH:"Could not load from Blockscout",naS:"Blockscout does not provide this figure right now",c9:"Latest block number",c9h:"from the latest blocks list",c4d:"gap to the latest block number: ",lg1:"Transactions per day",lg2:"7-day average",empty:"No data to show yet.",aem:"Address found, but no activity has been recorded.",sN:"Not available from this source",sNh:"These metrics need a dedicated indexing service. Sedotan does not show estimated numbers.",naB:"Not available",na1:"Active wallets",na1d:"Number of addresses transacting in a period. Needs transaction history recomputed through an indexing service.",na2:"New wallets per day",na2d:"Addresses transacting for the first time each day. Needs per-address history that Blockscout’s summary does not include.",na3:"Busiest protocols",na3d:"Ranking of contracts by activity. Needs indexing and a list of verified contracts.",q4:"Why does total blocks differ from the latest block number?",a4:"Total blocks is a Blockscout counter that updates periodically, while the latest block number comes from the newest blocks. They can differ if the counter has not updated or Blockscout indexing is behind.",n2:"Chart",n3:"Activity",n4:"Search",n5:"About",lw:"Connecting…",lo:"Connected to Blockscout",lf:"Blockscout unreachable",
+var T={en:{n1:"Overview",q5:"Why aren’t active wallets, new wallets or protocol rankings shown?",a5:"Those metrics need a dedicated indexing service that recomputes transaction history. Blockscout’s public summary does not include them, and Sedotan does not show estimated numbers.",fAbout:"A community tracker for public Robinhood Chain data. Read-only, no wallet needed.",fNav:"Explore",fRes:"Resources",fSoc:"Community",fExp:"Blockscout explorer",fDoc:"Robinhood Chain docs",fGh:"GitHub",fTop:"Back to top",ds:"Lowest / highest",skip:"Skip to content",disc:"Sedotan is a community project, not an official Robinhood site. It never asks for a seed phrase, a private key, or a wallet connection.",srcA:"Source: Blockscout, a third-party service. Data can lag by seconds to minutes.",upd:"Updated",nup:"no update yet",na:"Data not available",naH:"Could not load from Blockscout",naS:"Blockscout does not provide this figure right now",c9:"Latest block number",c9h:"from the latest blocks list",c4d:"gap to the latest block number: ",lg1:"Transactions per day",lg2:"7-day average",empty:"No data to show yet.",aem:"Address found, but no activity has been recorded.",sN:"Not available from this source",sNh:"These metrics need a dedicated indexing service. Sedotan does not show estimated numbers.",naB:"Not available",na1:"Active wallets",na1d:"Number of addresses transacting in a period. Needs transaction history recomputed through an indexing service.",na2:"New wallets per day",na2d:"Addresses transacting for the first time each day. Needs per-address history that Blockscout’s summary does not include.",na3:"Busiest protocols",na3d:"Ranking of contracts by activity. Needs indexing and a list of verified contracts.",q4:"Why does total blocks differ from the latest block number?",a4:"Total blocks is a Blockscout counter that updates periodically, while the latest block number comes from the newest blocks. They can differ if the counter has not updated or Blockscout indexing is behind.",n2:"Chart",n3:"Activity",n4:"Search",n5:"About",lw:"Connecting…",lo:"Connected to Blockscout",lf:"Blockscout unreachable",
 h1:"Chain data,<br>flowing clearly.",sub:"A lightweight public dashboard to follow network activity. No login and no wallet connection.",cta:"See live data",
 ban:"Live data can’t be loaded right now.",retry:"Try again",s1:"Network overview <span class=\"mint\">— data from Blockscout</span>",s1h:"Numbers refresh every 30 seconds.",
 c1:"Transactions today",c1h:"counted today by Blockscout (usually UTC)",c2:"Total transactions",c2h:"since the chain began",c3:"Total addresses",c3h:"all addresses ever seen, not active wallets",c4:"Total blocks (counter)",c4h:"Blockscout counter, may differ from the latest block number",c5:"Average gas price",c5h:"current transaction cost",c6:"Block time",c6h:"average",c7:"ETH price",h24:"in 24h",c8:"Network usage",c8h:"how full the network is",
@@ -347,7 +373,7 @@ s2:"Transactions per day",s2h:"Transactions per day with a 7-day average line. D
 s3:"Latest blocks",s3h:"Blocks just added to the chain.",cb:"Block",ct:"Time",cx:"Transactions",
 s4:"Latest transactions",s4h:"Transactions just confirmed.",ch:"Hash",cm:"Method",cv:"Value",
 s5:"Token list",s5h:"ERC-20 tokens listed by Blockscout.",ck:"Token",cho:"Holders",ty:"Type",load:"Loading…",fail:"Can’t be loaded right now.",
-s6:"Search an address",s6h:"Paste a wallet or contract address (starts with 0x) to see its summary.",ph:"0x…",btn:"Search",bad:"Invalid address. It starts with 0x followed by 40 characters (digits or letters a to f).",srch:"Searching…",wl:"Wallet",ko:"Contract",bal:"Balance",trx:"Transactions",tt:"Token transfers",more:"See full details on Blockscout",n404:"Address not found or has never appeared on the chain.",afail:"Address data can’t be loaded right now.",
+s6:"Search the chain",s6h:"Paste a wallet or contract address, a transaction hash, or a block number. Press / anywhere to jump here.",ph:"Address, transaction hash or block number",btn:"Search",bad:"Not recognized. Use an address (0x and 40 characters), a transaction hash (0x and 64 characters), or a block number.",srch:"Searching…",wl:"Wallet",ko:"Contract",bal:"Balance",trx:"Transactions",tt:"Token transfers",more:"See full details on Blockscout",n404:"Address not found or has never appeared on the chain.",afail:"Address data can’t be loaded right now.",
 s7:"What is Robinhood Chain?",ab:"Robinhood Chain is a Layer 2 network on top of Ethereum, built with Arbitrum technology and focused on real-world assets such as tokenized stocks. Its mainnet went live on July 1, 2026, with ETH as the fee token.",
 q1:"Does Sedotan need a wallet or login?",a1:"No. Sedotan only reads public data, so nothing needs connecting and no funds can be lost.",q2:"Where does the data come from?",a2:"From Blockscout, the public explorer of Robinhood Chain. Figures may differ slightly from other sources.",q3:"Is this financial advice?",a3:"No. Sedotan only shows data and does not recommend anything.",
 foot:"Not financial advice. A community project, not an official Robinhood site. Data from Blockscout can lag.",
@@ -391,10 +417,11 @@ function refresh(anim){defs.forEach(function(d,i){var el=nums[i],v=NaN,src=d[4];
   if(isFinite(v)){el.classList.remove("na");el.classList.toggle("long",String(d[2](v)).length>11);if(anim)countTo(el,v,d[2]);else{el._v=v;el.classList.remove("sk");el.textContent=d[2](v)}
     var h="";try{h=typeof d[3]==="function"?d[3](S):t(d[3])}catch(e){}hints[i].textContent=h}
   else if(failed||loaded){el.classList.remove("sk");el.classList.add("na");el.textContent=t("na");hints[i].textContent=failed?t("naH"):t("naS")}})}
+function heroStats(){var hm={c9:"hs1",c1:"hs2",c6:"hs3"};defs.forEach(function(d){var id=hm[d[0]];if(!id)return;var v=NaN;try{v=d[1](S)}catch(e){}$(id).textContent=isFinite(v)?d[2](v):"—"})}
 function buildCards(){$("cards").innerHTML=defs.map(function(d){return'<div class="card"><small>'+t(d[0])+'</small><span class="num sk">0</span><span class="t">'+(typeof d[3]==="function"?"":t(d[3]))+'</span></div>'}).join("");
   nums=document.querySelectorAll("#cards .num");hints=document.querySelectorAll("#cards .t");kidx();refresh(false)}
 function setLive(ok){live=ok;$("live").className="live"+(ok===null?"":ok?" on":" off");$("liveTxt").textContent=ok===null?t("lw"):ok?t("lo"):t("lf");$("banner").classList.toggle("show",ok===false)}
-function loadStats(){return get("/stats").then(function(j){S=j;sFail=false;refresh(true);setLive(true);stamp("u1")}).catch(function(){sFail=true;refresh(false);setLive(false)})}
+function loadStats(){return get("/stats").then(function(j){S=j;sFail=false;refresh(true);heroStats();setLive(true);stamp("u1")}).catch(function(){sFail=true;refresh(false);setLive(false)})}
 function msg(k,retry){return'<p class="msg">'+t(k)+(retry?' <button class="rt" type="button">'+t("retry")+'</button>':"")+'</p>'}
 
 function dl(s){return new Date(s+"T00:00:00Z").toLocaleDateString(L==="id"?"id-ID":"en-US",{day:"numeric",month:"short",timeZone:"UTC"})}
@@ -447,6 +474,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function
 function ago(ts){var s=Math.max(0,Math.round((Date.now()-new Date(ts))/1000));return s<60?s+t("s_"):s<3600?Math.floor(s/60)+t("m_"):Math.floor(s/3600)+t("h_")}
 function sh(h){h=String(h);return h.slice(0,10)+"…"+h.slice(-6)}
 function eth(w){if(w==null)return t("na");try{return n6.format(Number(BigInt(w)/BigInt("1000000000000"))/1e6)+" ETH"}catch(e){return t("na")}}
+function cpBtn(v,label){return'<button class="cp" type="button" data-c="'+esc(v)+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>'}
 function lnk(u,x){return'<a href="'+EXP+u+'" target="_blank" rel="noopener">'+x+"</a>"}
 var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el=$(id);
   if(data===undefined){el.innerHTML=msg("load");return}
@@ -455,11 +483,11 @@ var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el
   el.innerHTML='<div class="tw"><table><caption class="sr">'+t(caps[id])+'</caption><thead><tr>'+heads.map(function(h){return'<th scope="col">'+t(h)+"</th>"}).join("")+"</tr></thead><tbody>"+data.map(function(x){return"<tr>"+fn(x)+"</tr>"}).join("")+"</tbody></table></div>"}
 function td(x){return"<td>"+x+"</td>"}
 function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lnk("/block/"+esc(b.height),"#"+nf.format(b.height)))+td(esc(ago(b.timestamp)))+td(c==null?t("na"):nf.format(c))})}
-function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lnk("/tx/"+esc(x.hash),esc(sh(x.hash))))+td(esc(x.method||"—"))+td(esc(ago(x.timestamp)))+td(eth(x.value))})}
-function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(lnk("/token/"+esc(a),esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?nf.format(+(x.holders_count!=null?x.holders_count:x.holders)):t("na"))+td(esc(x.type||"ERC-20"))})}
+function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lnk("/tx/"+esc(x.hash),esc(sh(x.hash)))+cpBtn(x.hash,"Copy transaction hash"))+td(esc(x.method||"—"))+td(esc(ago(x.timestamp)))+td(eth(x.value))})}
+function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(lnk("/token/"+esc(a),esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":""))+(a?cpBtn(a,"Copy token address"):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?nf.format(+(x.holders_count!=null?x.holders_count:x.holders)):t("na"))+td(esc(x.type||"ERC-20"))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,blOk=false,pAn=true;
-function loadBlocks(){blOk=false;return ld("/blocks",function(){return B},function(v){B=v},rB,"u3",function(it){BL=it;blOk=true}).then(function(){refresh(true);if(BL===undefined)BL=null;drawPulse();if(blOk)stamp("u6")})}
+function loadBlocks(){blOk=false;return ld("/blocks",function(){return B},function(v){B=v},rB,"u3",function(it){BL=it;blOk=true}).then(function(){refresh(true);heroStats();if(BL===undefined)BL=null;drawPulse();if(blOk)stamp("u6")})}
 function loadTx(){return ld("/transactions",function(){return X},function(v){X=v},rX,"u4")}
 function loadTok(){return ld("/tokens?type=ERC-20",function(){return K},function(v){K=v},rK,"u5")}
 
@@ -510,13 +538,16 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   if(b.classList.contains("sv")||b.classList.contains("fx"))favToggle(b.dataset.a);
   else if(b.classList.contains("fv")){$("a").value=b.dataset.a;search()}});
 
+function qres(kind,id,path){return'<dl><div><dt>'+t("ty")+'</dt><dd>'+kind+'</dd></div><div><dt>ID</dt><dd>'+id+'</dd></div></dl><p><a href="'+EXP+path+'" target="_blank" rel="noopener">'+t("more")+'</a></p>'}
 function search(){var a=$("a").value.trim(),r=$("res");
+  if(/^0x[0-9a-fA-F]{64}$/.test(a)){r.innerHTML='<p class="ra"><code>'+esc(sh(a))+'</code>'+cpBtn(a,"Copy transaction hash")+'</p>'+qres("Transaction",esc(sh(a)),"/tx/"+a);return}
+  if(/^\d{1,12}$/.test(a)){r.innerHTML=qres("Block","#"+nf.format(+a),"/block/"+a);return}
   if(!/^0x[0-9a-fA-F]{40}$/.test(a)){r.innerHTML='<span class="err">'+t("bad")+'</span>';return}
   r.textContent=t("srch");
   Promise.all([get("/addresses/"+a),get("/addresses/"+a+"/counters").catch(function(){return null})]).then(function(x){var d=x[0],c=x[1]||{};
     function n(v){return v!=null?nf.format(+v):t("na")}
     var empty=x[1]&&+c.transactions_count===0&&(!d.coin_balance||String(d.coin_balance)==="0");
-    r.innerHTML='<dl><div><dt>'+t("ty")+'</dt><dd>'+(d.is_contract?t("ko"):t("wl"))+'</dd></div><div><dt>'+t("bal")+'</dt><dd>'+eth(d.coin_balance)+'</dd></div><div><dt>'+t("trx")+'</dt><dd>'+n(c.transactions_count)+'</dd></div><div><dt>'+t("tt")+'</dt><dd>'+n(c.token_transfers_count)+'</dd></div></dl>'+(empty?'<p>'+t("aem")+'</p>':'')+favBtn(a)+'<p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">'+t("more")+'</a></p>';
+    r.innerHTML='<p class="ra"><code>'+a+'</code>'+cpBtn(a,"Copy address")+'</p><dl><div><dt>'+t("ty")+'</dt><dd>'+(d.is_contract?t("ko"):t("wl"))+'</dd></div><div><dt>'+t("bal")+'</dt><dd>'+eth(d.coin_balance)+'</dd></div><div><dt>'+t("trx")+'</dt><dd>'+n(c.transactions_count)+'</dd></div><div><dt>'+t("tt")+'</dt><dd>'+n(c.token_transfers_count)+'</dd></div></dl>'+(empty?'<p>'+t("aem")+'</p>':'')+favBtn(a)+'<p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">'+t("more")+'</a></p>';
   }).catch(function(err){var nfd=String(err.message)==="404";r.innerHTML='<span class="err">'+(nfd?t("n404"):t("afail"))+'</span>'+(nfd?"":' <button class="rs" type="button">'+t("retry")+'</button>')+'<p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">'+t("more")+'</a></p>'})}
 $("f").onsubmit=function(e){e.preventDefault();search()};
 document.addEventListener("click",function(e){var c=e.target.classList;if(!c)return;if(c.contains("rt"))muat();if(c.contains("rs"))search()});
@@ -564,6 +595,22 @@ var art=document.querySelector(".art"),hc=document.querySelector(".hc");
 if(reduce)document.querySelectorAll(".art animate").forEach(function(a){a.remove()});
 if(art&&hc&&"IntersectionObserver" in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;hc.classList.toggle("off",!v);try{v?art.unpauseAnimations():art.pauseAnimations()}catch(x){}}).observe(hc)}
 document.querySelectorAll("section.s").forEach(function(sec,i){var d=document.createElement("div");d.className="wv"+(i%2?" r":"");d.setAttribute("aria-hidden","true");d.innerHTML='<svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid slice"><path pathLength="1" d="M0 22C120 4 240 40 360 22S600 4 720 22 960 40 1080 22 1170 12 1200 20"/></svg>';sec.classList.add(i%2?"fr":"fl");sec.insertBefore(d,sec.firstChild)});
+
+/* salin, toast, pintasan, efek kartu, rail, kembali ke atas, hitung naik saat terlihat */
+var tEl=document.createElement("div");tEl.className="toast";tEl.id="toast";tEl.setAttribute("role","status");tEl.setAttribute("aria-live","polite");document.body.appendChild(tEl);
+function toast(m){tEl.textContent=m;tEl.classList.add("show");clearTimeout(tEl._h);tEl._h=setTimeout(function(){tEl.classList.remove("show")},1800)}
+function copyTxt(v){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);return new Promise(function(ok,no){var a=document.createElement("textarea");a.value=v;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var g=false;try{g=document.execCommand("copy")}catch(e){}a.remove();g?ok():no()})}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".cp");if(b)copyTxt(b.dataset.c).then(function(){toast("Copied")}).catch(function(){toast("Copy failed")})});
+document.addEventListener("keydown",function(e){if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"")){e.preventDefault();var i=$("a");i.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});i.focus()}});
+if(window.matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
+if("IntersectionObserver" in window&&!reduce){var cio=new IntersectionObserver(function(es){if(es[0].isIntersecting){nums.forEach(function(n){n._v=0});refresh(true);cio.disconnect()}},{threshold:.35});cio.observe($("cards"))}
+var rail=document.createElement("nav");rail.className="rail";rail.setAttribute("aria-label","Page sections");var rs=[];
+document.querySelectorAll("main section.s").forEach(function(sec){var h=sec.querySelector("h2");if(!h||!sec.id)return;var a=document.createElement("a");a.href="#"+sec.id;a.setAttribute("aria-label",h.textContent);a.innerHTML="<span>"+esc(h.textContent)+"</span>";rail.appendChild(a);rs.push([sec,a])});
+document.body.appendChild(rail);
+if("IntersectionObserver" in window){var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)rs.forEach(function(p){p[1].classList.toggle("on",p[0]===e.target)})})},{rootMargin:"-45% 0px -50% 0px"});rs.forEach(function(p){ro.observe(p[0])})}
+var tt=document.createElement("button");tt.className="totop";tt.type="button";tt.setAttribute("aria-label","Back to top");tt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.appendChild(tt);
+tt.onclick=function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
+window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>900)},{passive:true});
 })();
 </script>
 </body>

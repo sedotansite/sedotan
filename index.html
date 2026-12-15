@@ -316,13 +316,57 @@ svg.lgo{width:26px;height:26px;flex:none}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.card::before{display:none}}
+
+.hw{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 22px}
+.hwl{position:absolute;left:12.5%;right:12.5%;top:0;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform 1.7s cubic-bezier(.2,.8,.2,1) .35s;opacity:.85}
+.hwl::after{content:"";position:absolute;inset:-1px 0;background:repeating-linear-gradient(90deg,#fff 0 7px,transparent 7px 26px);opacity:.55;animation:hwf 1.6s linear infinite}
+@keyframes hwf{to{background-position:-26px 0}}
+.rv.in .hwl{transform:scaleX(1)}
+.hstep{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 20px 22px}
+.hstep .hn{position:absolute;left:50%;top:-18px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 15px Sora,"DM Sans",sans-serif;color:var(--bg);background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 0 6px var(--bg),0 6px 18px var(--g1)}
+.hstep .hi{display:block;width:30px;height:30px;margin:0 0 12px;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hstep h3{margin:0 0 6px;font-size:18px}
+.hstep p{margin:0;color:var(--mute);font-size:15px}
+.rv:not(.in) .hw>.hstep{opacity:0}
+.rv.in .hw>.hstep{animation:pop .85s cubic-bezier(.2,.8,.2,1) both}
+.rv.in .hw>.hstep:nth-child(2){animation-delay:.15s}.rv.in .hw>.hstep:nth-child(3){animation-delay:.3s}.rv.in .hw>.hstep:nth-child(4){animation-delay:.45s}.rv.in .hw>.hstep:nth-child(5){animation-delay:.6s}
+.hinfos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hinfo{padding:20px}.hinfo h3{margin:0 0 6px;font-size:17px}.hinfo p{margin:0;color:var(--mute);font-size:15px}
+@media (max-width:900px){.hw{grid-template-columns:repeat(2,1fr);row-gap:34px}.hwl{display:none}.hinfos{grid-template-columns:1fr}}
+@media (max-width:560px){.hw{grid-template-columns:1fr;row-gap:30px}.hstep:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-30px;height:30px;width:2px;background:linear-gradient(var(--acc),var(--acc2));opacity:.6}}
+@media (prefers-reduced-motion:reduce){.hwl{transform:none}.hwl::after{animation:none}.rv:not(.in) .hw>.hstep{opacity:1}}
+
+/* ===== latar: kaca bergalur di atas cahaya air berwarna ===== */
+.gridbg{display:none}
+#bgc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg.gl .orbs{display:none}
+.bg{background:linear-gradient(180deg,#05202E 0%,#052B3B 52%,#063540 100%);box-shadow:inset 0 0 240px rgba(0,10,18,.55)}
+:root[data-theme="light"] .bg{background:linear-gradient(180deg,#E6F5F9 0%,#F2F9F8 52%,#DCF0F2 100%);box-shadow:inset 0 0 220px rgba(30,100,120,.10)}
+.orbs i{filter:blur(70px)}
+.o1{width:62vw;height:62vw;max-width:880px;max-height:880px;background:rgba(24,184,200,.46);top:-14%;left:-16%}
+.o2{width:54vw;height:54vw;max-width:780px;max-height:780px;background:rgba(47,107,255,.36);top:30%;right:-18%}
+.o3{width:46vw;height:46vw;max-width:640px;max-height:640px;background:rgba(92,225,230,.34);top:74%;left:22%}
+:root[data-theme="light"] .o1{background:rgba(40,170,200,.50)}
+:root[data-theme="light"] .o2{background:rgba(60,120,240,.36)}
+:root[data-theme="light"] .o3{background:rgba(92,225,230,.42)}
+.flutes{position:absolute;inset:0 -80px;will-change:transform;transform:translateX(calc(var(--sy,0)*.035px));
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.13) 2px,rgba(255,255,255,.03) 7px,rgba(255,255,255,0) 14px,rgba(2,14,22,.22) 24px,rgba(2,14,22,0) 30px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 150px);
+ -webkit-mask-image:radial-gradient(ellipse 62% 88% at 50% 38%,rgba(0,0,0,.28) 0%,#000 100%);mask-image:radial-gradient(ellipse 62% 88% at 50% 38%,rgba(0,0,0,.28) 0%,#000 100%)}
+:root[data-theme="light"] .flutes{background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,.7) 2px,rgba(255,255,255,.2) 7px,rgba(255,255,255,0) 14px,rgba(20,100,125,.11) 24px,rgba(20,100,125,0) 30px),repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 150px)}
+.flutes::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent 0%,rgba(190,240,255,.14) 40%,rgba(255,255,255,.22) 50%,rgba(190,240,255,.14) 60%,transparent 100%);mix-blend-mode:screen;will-change:transform;animation:sweep 22s ease-in-out infinite}
+:root[data-theme="light"] .flutes::after{mix-blend-mode:normal;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.35) 50%,transparent 100%)}
+@keyframes sweep{0%{transform:translateX(-110%)}100%{transform:translateX(230%)}}
+.bg::after{content:"";position:absolute;inset:0;transform:none;animation:none;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;opacity:.07;mix-blend-mode:overlay}
+:root[data-theme="light"] .bg::after{opacity:.05}
+@media (prefers-reduced-motion:reduce){.flutes::after{animation:none;display:none}}
+:root:not([data-theme="light"]) .hint,:root:not([data-theme="light"]) .strip,:root:not([data-theme="light"]) .upd{color:#B6D2DA}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 32 32"><path d="M7 27V14.5C7 10.4 10 8 14 8H22" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.6 12.2c0 0-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z" fill="var(--acc2)"/></symbol></svg><div class="prog" id="prog"></div><div class="bg" aria-hidden="true"><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="gridbg"></div><canvas id="bgc"></canvas></div>
 <noscript><p class="strip" style="padding:12px 20px">Sedotan needs JavaScript to show data.</p></noscript>
 <a class="skip" href="#atas" data-t="skip"></a>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cara">How it works</a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
 
 <main id="atas" tabindex="-1">
 <section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><dl class="hst" aria-label="Live snapshot from Blockscout"><div><dt>Latest block</dt><dd id="hs1">—</dd></div><div><dt>Transactions today</dt><dd id="hs2">—</dd></div><div><dt>Block time</dt><dd id="hs3">—</dd></div></dl><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
@@ -352,12 +396,13 @@ svg.lgo{width:26px;height:26px;flex:none}
 <section class="s rv" id="aktivitas"><h2 data-t="s3"></h2><p class="hint"><span data-t="s3h"></span><span class="upd" id="u3"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="blocks"></div></div></section>
 <section class="s rv" id="transaksi"><h2 data-t="s4"></h2><p class="hint"><span data-t="s4h"></span><span class="upd" id="u4"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="txs"></div></div></section>
 <section class="s rv" id="token"><h2 data-t="s5"></h2><p class="hint"><span data-t="s5h"></span><span class="upd" id="u5"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="toks"></div></div></section>
+<section class="s rv" id="cara"><h2>How Sedotan works</h2><p class="hint">Sedotan is a static page: your browser talks to Blockscout directly. No backend, no account, no wallet.</p><div class="hw"><div class="hwl" aria-hidden="true"></div><div class="hstep"><span class="hn" aria-hidden="true">1</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Robinhood Chain</h3><p>The network records blocks, transactions and tokens in public. Anyone can read them, and nothing here is private.</p></div><div class="hstep"><span class="hn" aria-hidden="true">2</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><h3>Blockscout</h3><p>Blockscout, the public explorer, indexes the chain and offers a read-only API. It is Sedotan’s only data source.</p></div><div class="hstep"><span class="hn" aria-hidden="true">3</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01"/></svg><h3>Your browser</h3><p>The page asks Blockscout for the numbers directly and refreshes them on a schedule: blocks and transactions every 15 seconds, the overview every 30, tokens every 2 minutes. Averages, the highest day and Sedotan Pulse are calculated right here, on your device.</p></div><div class="hstep"><span class="hn" aria-hidden="true">4</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg><h3>Your screen</h3><p>You see the numbers, chart and tables with an “updated” time stamp. If Blockscout can’t be reached, Sedotan says so instead of filling in estimates.</p></div></div><div class="hinfos"><div class="card hinfo"><h3>Stays on your device</h3><p>Saved addresses live in your browser’s own storage and are never sent anywhere. The calculations behind the averages, the highest day and Sedotan Pulse run in your browser.</p></div><div class="card hinfo"><h3>Leaves your browser</h3><p>Read-only requests to Blockscout’s public API, including any address, transaction hash or block number you search, and font files from Google Fonts. Sedotan has no server of its own.</p></div><div class="card hinfo"><h3>Never happens</h3><p>No wallet connection, no sign-in, no seed phrase or private key. Sedotan can’t sign or send transactions or move funds.</p></div></div></section>
 <section class="s rv about" id="tentang"><h2 data-t="s7"></h2><p data-t="ab"></p>
 <details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details></section>
 </div>
 </main>
 
-<footer class="ft"><div class="wrap"><div class="fg rv"><div class="fb"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><p data-t="fAbout"></p></div><div><h3 data-t="fNav"></h3><a href="#cari" data-t="n4"></a><a href="#ringkasan" data-t="n1"></a><a href="#grafik" data-t="n2"></a><a href="#aktivitas" data-t="n3"></a><a href="#tentang" data-t="n5"></a></div><div><h3 data-t="fRes"></h3><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" data-t="fExp"></a><a href="https://docs.robinhood.com/chain" target="_blank" rel="noopener" data-t="fDoc"></a></div><div><h3 data-t="fSoc"></h3><div class="soc"><a href="https://github.com/sedotansite/sedotan" target="_blank" rel="noopener" aria-label="Sedotan on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a id="lx" href="https://x.com/usesedotan" target="_blank" rel="noopener" aria-label="Sedotan on X, @usesedotan (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div></div></div><div class="fbar"><span data-t="foot"></span><a href="#atas" data-t="fTop"></a></div><p class="copy">© 2026 Sedotan. All rights reserved.</p></div></footer>
+<footer class="ft"><div class="wrap"><div class="fg rv"><div class="fb"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><p data-t="fAbout"></p></div><div><h3 data-t="fNav"></h3><a href="#cari" data-t="n4"></a><a href="#ringkasan" data-t="n1"></a><a href="#grafik" data-t="n2"></a><a href="#aktivitas" data-t="n3"></a><a href="#cara">How it works</a><a href="#tentang" data-t="n5"></a></div><div><h3 data-t="fRes"></h3><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" data-t="fExp"></a><a href="https://docs.robinhood.com/chain" target="_blank" rel="noopener" data-t="fDoc"></a></div><div><h3 data-t="fSoc"></h3><div class="soc"><a href="https://github.com/sedotansite/sedotan" target="_blank" rel="noopener" aria-label="Sedotan on GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a id="lx" href="https://x.com/usesedotan" target="_blank" rel="noopener" aria-label="Sedotan on X, @usesedotan (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div></div></div><div class="fbar"><span data-t="foot"></span><a href="#atas" data-t="fTop"></a></div><p class="copy">© 2026 Sedotan. All rights reserved.</p></div></footer>
 
 <script>
 (function(){
@@ -574,21 +619,55 @@ function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){va
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 var links=document.querySelectorAll(".links a.l");
 if("IntersectionObserver" in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
-  ["ringkasan","grafik","aktivitas","cari","tentang"].forEach(function(i){var el=$(i);if(el)so.observe(el)})}
+  ["ringkasan","grafik","aktivitas","cari","cara","tentang"].forEach(function(i){var el=$(i);if(el)so.observe(el)})}
 if(LINKS.x){var lx=$("lx");lx.href=LINKS.x;lx.hidden=false}
-var cv=$("bgc"),cx=cv.getContext&&cv.getContext("2d"),P=[],CW=0,CH=0,col="94,234,212",run=false;
-function colr(){var c=(getComputedStyle(document.documentElement).getPropertyValue("--acc")||"").trim(),m=/^#([0-9a-f]{6})$/i.exec(c);if(m){var v=parseInt(m[1],16);col=(v>>16)+","+(v>>8&255)+","+(v&255)}}
-function sz(){var d=Math.min(window.devicePixelRatio||1,2);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*d;cv.height=CH*d;cx.setTransform(d,0,0,d,0,0);
-  var n=Math.round(Math.min(46,CW*CH/24000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*CW,y:Math.random()*CH,vx:(Math.random()-.5)*.22,vy:-(.12+Math.random()*.32),r:1+Math.random()*1.7})}
-function draw(){cx.clearRect(0,0,CW,CH);
-  for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-6){p.y=CH+6;p.x=Math.random()*CW}if(p.x<-6)p.x=CW+6;if(p.x>CW+6)p.x=-6;
-    for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<130){cx.strokeStyle="rgba("+col+","+((1-dd/130)*.22)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
-    cx.fillStyle="rgba("+col+",.6)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
-function loop(){if(document.hidden||reduce){run=false;return}draw();requestAnimationFrame(loop)}
-if(cx){colr();sz();draw();window.addEventListener("resize",function(){sz();draw()});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce&&!run){run=true;loop()}});
-  $("tema").addEventListener("click",function(){setTimeout(function(){colr();draw()},0)});
-  if(!reduce){run=true;loop()}}
+var bgEl=document.querySelector(".bg"),cv=$("bgc");
+(function(){var gl=null,prog,U={},run=false,last=0,t0=performance.now(),sc=.5;
+  try{gl=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power"})||cv.getContext("experimental-webgl")}catch(e){}
+  if(!gl){cv.style.display="none";return}
+  var vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  var fs=["#ifdef GL_FRAGMENT_PRECISION_HIGH","precision highp float;","#else","precision mediump float;","#endif",
+  "uniform vec2 uRes;uniform float uT;uniform float uS;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;uniform float uI;",
+  "#define TAU 6.28318530718",
+  "float caustic(vec2 uv,float t){vec2 p=mod(uv*TAU,TAU)-250.0;vec2 i=p;float c=1.0;const float inten=.005;",
+  "for(int n=0;n<5;n++){float tt=t*(1.0-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));",
+  "c+=1.0/length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}",
+  "c/=5.0;c=1.17-pow(c,1.4);return pow(abs(c),8.0);}",
+  "float hash(float n){return fract(sin(n*127.1)*43758.5453);}",
+  "void main(){vec2 uv=gl_FragCoord.xy/uRes;float ar=uRes.x/uRes.y;vec2 xy=vec2(uv.x*ar,uv.y);vec2 q=xy+vec2(0.0,uS*.00012);",
+  "float rip=0.0;vec2 off=vec2(0.0);",
+  "for(int k=0;k<5;k++){float fk=float(k);float per=5.0+fk*1.4;float ph=uT/per+fk*.37;float cyc=floor(ph);float age=fract(ph)*per;",
+  "vec2 c=vec2(hash(cyc*7.3+fk*13.1)*ar,hash(cyc*3.7+fk*5.9)*.8+.1);float d=distance(xy,c);",
+  "float w=sin(d*52.0-age*7.5)*exp(-d*5.0)*exp(-age*.8)*smoothstep(0.0,.12,age);rip+=w;off+=normalize(xy-c+vec2(1e-4))*w*.014;}",
+  "vec2 f1=q*.9+off+vec2(uT*.022,-uT*.014);vec2 f2=q*1.5-off*.7+vec2(-uT*.015,uT*.019);",
+  "float ca=caustic(f1,uT*.22)*.8+caustic(f2,uT*.17+7.0)*.5;",
+  "vec3 col=mix(uA,uB,smoothstep(0.0,1.0,uv.y));",
+  "col+=uC*ca*uI;col+=uC*max(rip,0.0)*.34*uI;col-=uC*max(-rip,0.0)*.06*uI;",
+  "float v=smoothstep(1.15,.35,distance(uv,vec2(.5,.45)));col*=mix(.74,1.0,v);",
+  "gl_FragColor=vec4(col,1.0);}"].join("\n");
+  function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null}
+  var v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);
+  if(!v||!f){cv.style.display="none";return}
+  prog=gl.createProgram();gl.attachShader(prog,v);gl.attachShader(prog,f);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){cv.style.display="none";return}
+  gl.useProgram(prog);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var pl=gl.getAttribLocation(prog,"p");gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+  ["uRes","uT","uS","uA","uB","uC","uI"].forEach(function(n){U[n]=gl.getUniformLocation(prog,n)});
+  function size(){sc=window.innerWidth<600?.42:.5;cv.width=Math.max(2,Math.round(cv.clientWidth*sc));cv.height=Math.max(2,Math.round(cv.clientHeight*sc));gl.viewport(0,0,cv.width,cv.height)}
+  function draw(t){var light=document.documentElement.dataset.theme==="light";
+    gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uT,t);gl.uniform1f(U.uS,window.scrollY||0);
+    if(light){gl.uniform3f(U.uA,.66,.88,.93);gl.uniform3f(U.uB,.80,.94,.97);gl.uniform3f(U.uC,1,1,1);gl.uniform1f(U.uI,.78)}
+    else{gl.uniform3f(U.uA,.01,.11,.17);gl.uniform3f(U.uB,.035,.28,.38);gl.uniform3f(U.uC,.5,.92,1.0);gl.uniform1f(U.uI,.95)}
+    gl.drawArrays(gl.TRIANGLES,0,3)}
+  function loop(ts){if(document.hidden||reduce){run=false;return}
+    if(ts-last>=33){last=ts;draw((performance.now()-t0)/1000+20)}requestAnimationFrame(loop)}
+  size();bgEl.classList.add("gl");draw(24);
+  window.addEventListener("resize",function(){size();draw(24)});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce&&!run){run=true;requestAnimationFrame(loop)}});
+  $("tema").addEventListener("click",function(){setTimeout(function(){draw((performance.now()-t0)/1000+20)},0)});
+  if(!reduce){run=true;requestAnimationFrame(loop)}
+})();
 
 /* adegan air: jeda saat tak terlihat, statis bila reduce-motion, pembatas gelombang */
 var art=document.querySelector(".art"),hc=document.querySelector(".hc");

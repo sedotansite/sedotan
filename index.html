@@ -362,6 +362,34 @@ html:lang(ar) .fg h3,html:lang(ar) .csum small{text-transform:none}
 [dir=rtl] .pst b{unicode-bidi:plaintext;text-align:right}
 .wsub{font-weight:600;margin:6px 0 4px}.wtb table{min-width:0}.wtb th,.wtb td{padding-inline:8px}.wtb th:first-child,.wtb td:first-child{white-space:normal;overflow-wrap:anywhere;padding-inline-start:0}.wtb th:not(:first-child),.wtb td:not(:first-child){white-space:nowrap;width:1%}
 .tr{margin-top:34px}.tr h3{font-size:clamp(20px,2.4vw,24px);margin:0 0 14px;letter-spacing:-.01em}.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tl li{padding:16px 18px;display:flex;flex-direction:column;gap:6px}.tl b{font-size:16px}.tl span{color:var(--mute);font-size:14.5px;line-height:1.55}.tl .tk{flex-direction:row;flex-wrap:wrap;gap:6px 16px;margin-top:4px;display:flex}.tl .tk a{color:var(--acc);font-weight:600;text-decoration:none;font-size:14.5px}.tl .tk a:hover{text-decoration:underline}
+/* detail pages */
+#det{display:none;padding-top:28px}body.dt #det{display:block}
+body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,body.dt #strip{display:none}
+.dbk{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px 9px 14px;font-weight:600;margin-bottom:16px}
+.dbk svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .dbk svg{transform:scaleX(-1)}
+.dp{margin-bottom:18px;padding:20px 22px}
+.dpt{font-size:18px;margin:0 0 12px}
+.dk{color:var(--mute);font-size:13px;margin:0 0 4px}
+#dh{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 12px;outline:none;overflow-wrap:anywhere}
+.hxr{display:flex;align-items:flex-start;gap:6px;margin:0 0 12px}
+.hx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;direction:ltr;unicode-bidi:isolate;min-width:0}
+.dact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.dact .favrow{margin:0}
+.dvb{color:var(--acc);font-weight:600;text-decoration:none}.dvb:hover{text-decoration:underline}
+.kv{margin:0}.kv>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;padding:11px 0;border-bottom:1px solid var(--line)}.kv>div:last-child{border:0}
+.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.inp{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-wrap:anywhere;word-break:break-all;direction:ltr;unicode-bidi:isolate;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.bd{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.bd i{font-style:normal}.bd.ok{color:var(--ok)}.bd.er{color:var(--err)}.bd.pe{color:#D99A00}
+:root[data-theme="light"] .bd.pe{color:#8A5A00}
+.al{display:inline-flex;align-items:center;gap:2px;max-width:100%}
+.dsk i{display:block;height:14px;border-radius:7px;margin:12px 0;background:linear-gradient(90deg,var(--line),var(--panel),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}
+@media (max-width:640px){.kv>div{grid-template-columns:minmax(0,1fr);gap:2px}.dp{padding:18px 16px}}
+.dbtn,.dbk2,.pr{font-weight:600}
+.dmw{text-align:center;margin:14px 0 0}
+.dtb table{min-width:520px}
+.dp .pst{margin:0}
+.dp .msg{padding:18px 0}
 </style>
 </head>
 <body>
@@ -395,6 +423,7 @@ html:lang(ar) .fg h3,html:lang(ar) .csum small{text-transform:none}
 </g><g class="wA"><path d="M-720 292 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V420 H-720Z" fill="url(#wg)"/></g><g class="wB"><path d="M-720 305 q24 -8 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 V420 H-720Z" fill="url(#wg)" opacity=".8"/></g></svg></div></div></section>
 
 <div class="wrap">
+<section class="s" id="det"><button class="dbk" id="dbk" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span data-t="dBk"></span></button><div id="dview"></div></section>
 <div class="banner" id="banner" role="alert"><span data-t="ban"></span><button id="ulang" data-t="retry"></button></div>
 <section class="s rv" id="cari"><h2 data-t="s6"></h2><p class="hint" data-t="s6h"></p><div class="card" style="padding:20px"><form id="f"><input id="a" data-p="ph" data-al="ph" autocomplete="off" spellcheck="false"><button class="cta" style="border:0" type="submit" data-t="btn"></button></form><div class="res" id="res" role="status"></div><div class="favs" id="favs"></div></div></section>
 <p class="strip" id="strip" role="status"></p>
@@ -546,6 +575,36 @@ en:{"n1":"Overview",
 "t4p":"The code is public, so anyone can check how Sedotan works.",
 "tSrc":"View source on GitHub",
 "tX":"Follow @usesedotan on X",
+"dBk":"Back",
+"dKA":"Address",
+"dKT":"Transaction",
+"dInvT":"Page not found",
+"dInv":"This link is not valid. Use an address (0x and 40 characters), a transaction hash (0x and 64 characters), a token address or a block number.",
+"dNFa":"Blockscout has no record of this address yet. It may never have appeared on the chain.",
+"dNFt":"Transaction not found. Check the hash, or it may not be indexed yet.",
+"dVB":"View on Blockscout",
+"dTb":"Token balances",
+"dMore":"Load more",
+"dLim":"Showing the latest {n} transactions. See the rest on Blockscout:",
+"dEmT":"No transactions found.",
+"dEmB":"No token balances.",
+"dEmR":"No token transfers.",
+"dFrom":"From",
+"dTo":"To",
+"dSt":"Status",
+"dAmt":"Amount",
+"dOk":"Success",
+"dBd":"Failed",
+"dPe":"Pending",
+"dCr":"Contract creation",
+"dFee":"Fee",
+"dGU":"Gas used / limit",
+"dGP":"Gas price",
+"dNo":"Nonce",
+"dIn":"Input data",
+"dSM":"Show more",
+"dSL":"Show less",
+"dRs":"Reason",
 "ogD":"Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).",
 "n6":"How it works",
 "thm":"Toggle theme",
@@ -761,6 +820,36 @@ zh:{"n1":"概览",
 "t4p":"代码公开，任何人都可以查看 Sedotan 的工作方式。",
 "tSrc":"在 GitHub 上查看源代码",
 "tX":"在 X 上关注 @usesedotan",
+"dBk":"返回",
+"dKA":"地址",
+"dKT":"交易",
+"dInvT":"页面未找到",
+"dInv":"此链接无效。请使用地址（0x 加 40 个字符）、交易哈希（0x 加 64 个字符）、代币地址或区块号。",
+"dNFa":"Blockscout 上暂无此地址的记录，它可能从未在链上出现过。",
+"dNFt":"未找到该交易。请检查哈希，或它可能尚未被索引。",
+"dVB":"在 Blockscout 上查看",
+"dTb":"代币余额",
+"dMore":"加载更多",
+"dLim":"显示最新的 {n} 笔交易，其余请在 Blockscout 上查看：",
+"dEmT":"未找到交易。",
+"dEmB":"暂无代币余额。",
+"dEmR":"暂无代币转账。",
+"dFrom":"发送方",
+"dTo":"接收方",
+"dSt":"状态",
+"dAmt":"数量",
+"dOk":"成功",
+"dBd":"失败",
+"dPe":"待处理",
+"dCr":"合约创建",
+"dFee":"手续费",
+"dGU":"已用 Gas / 上限",
+"dGP":"Gas 价格",
+"dNo":"Nonce",
+"dIn":"输入数据",
+"dSM":"展开",
+"dSL":"收起",
+"dRs":"原因",
 "ogD":"Sedotan 是一个免费的社区追踪器，利用 Blockscout 的公开数据实时展示 Robinhood Chain 动态，无需登录，无需钱包（非 Robinhood 官方网站）。",
 "n6":"运作方式",
 "thm":"切换主题",
@@ -976,6 +1065,36 @@ es:{"n1":"Resumen",
 "t4p":"El código es público, así que cualquiera puede comprobar cómo funciona Sedotan.",
 "tSrc":"Ver el código en GitHub",
 "tX":"Sigue a @usesedotan en X",
+"dBk":"Volver",
+"dKA":"Dirección",
+"dKT":"Transacción",
+"dInvT":"Página no encontrada",
+"dInv":"Este enlace no es válido. Usa una dirección (0x y 40 caracteres), un hash de transacción (0x y 64 caracteres), una dirección de token o un número de bloque.",
+"dNFa":"Blockscout aún no tiene registro de esta dirección. Puede que nunca haya aparecido en la cadena.",
+"dNFt":"Transacción no encontrada. Revisa el hash o puede que aún no esté indexada.",
+"dVB":"Ver en Blockscout",
+"dTb":"Saldos de tokens",
+"dMore":"Cargar más",
+"dLim":"Mostrando las últimas {n} transacciones. Consulta el resto en Blockscout:",
+"dEmT":"No se encontraron transacciones.",
+"dEmB":"Sin saldos de tokens.",
+"dEmR":"Sin transferencias de tokens.",
+"dFrom":"De",
+"dTo":"Para",
+"dSt":"Estado",
+"dAmt":"Cantidad",
+"dOk":"Exitosa",
+"dBd":"Fallida",
+"dPe":"Pendiente",
+"dCr":"Creación de contrato",
+"dFee":"Comisión",
+"dGU":"Gas usado / límite",
+"dGP":"Precio del gas",
+"dNo":"Nonce",
+"dIn":"Datos de entrada",
+"dSM":"Mostrar más",
+"dSL":"Mostrar menos",
+"dRs":"Motivo",
 "ogD":"Sedotan es un rastreador gratuito de la comunidad con datos públicos de Blockscout sobre la actividad de Robinhood Chain en vivo, sin inicio de sesión ni wallet (no es un sitio oficial de Robinhood).",
 "n6":"Cómo funciona",
 "thm":"Cambiar tema",
@@ -1191,6 +1310,36 @@ ar:{"n1":"نظرة عامة",
 "t4p":"الشيفرة عامة، فيمكن لأي شخص التحقق من طريقة عمل Sedotan.",
 "tSrc":"عرض الشيفرة المصدرية على GitHub",
 "tX":"تابع @usesedotan على X",
+"dBk":"رجوع",
+"dKA":"العنوان",
+"dKT":"المعاملة",
+"dInvT":"الصفحة غير موجودة",
+"dInv":"هذا الرابط غير صالح. استخدم عنوانًا (0x و40 حرفًا) أو hash معاملة (0x و64 حرفًا) أو عنوان token أو رقم كتلة.",
+"dNFa":"لا يوجد في Blockscout أي سجل لهذا العنوان بعد. ربما لم يظهر على السلسلة من قبل.",
+"dNFt":"لم يتم العثور على المعاملة. تحقق من الـ hash، أو قد لا تكون مفهرسة بعد.",
+"dVB":"عرض على Blockscout",
+"dTb":"أرصدة الـ token",
+"dMore":"تحميل المزيد",
+"dLim":"عرض أحدث {n} معاملة. شاهد الباقي على Blockscout:",
+"dEmT":"لا توجد معاملات.",
+"dEmB":"لا توجد أرصدة token.",
+"dEmR":"لا توجد تحويلات token.",
+"dFrom":"من",
+"dTo":"إلى",
+"dSt":"الحالة",
+"dAmt":"الكمية",
+"dOk":"ناجحة",
+"dBd":"فاشلة",
+"dPe":"قيد الانتظار",
+"dCr":"إنشاء عقد",
+"dFee":"الرسوم",
+"dGU":"Gas المستخدم / الحد",
+"dGP":"سعر الـ gas",
+"dNo":"Nonce",
+"dIn":"بيانات الإدخال",
+"dSM":"عرض المزيد",
+"dSL":"عرض أقل",
+"dRs":"السبب",
 "ogD":"Sedotan متتبّع مجتمعي مجاني يعرض نشاط Robinhood Chain المباشر من بيانات Blockscout العامة، بلا تسجيل دخول وبلا محفظة (وليس موقعًا رسميًا لـ Robinhood).",
 "n6":"كيف يعمل",
 "thm":"تبديل المظهر",
@@ -1406,6 +1555,36 @@ ru:{"n1":"Обзор",
 "t4p":"Код открыт, поэтому любой может проверить, как работает Sedotan.",
 "tSrc":"Исходный код на GitHub",
 "tX":"Подписаться на @usesedotan в X",
+"dBk":"Назад",
+"dKA":"Адрес",
+"dKT":"Транзакция",
+"dInvT":"Страница не найдена",
+"dInv":"Эта ссылка недействительна. Используйте адрес (0x и 40 символов), hash транзакции (0x и 64 символа), адрес токена или номер блока.",
+"dNFa":"В Blockscout пока нет записей об этом адресе. Возможно, он ещё не появлялся в сети.",
+"dNFt":"Транзакция не найдена. Проверьте hash — возможно, она ещё не проиндексирована.",
+"dVB":"Открыть в Blockscout",
+"dTb":"Балансы токенов",
+"dMore":"Показать ещё",
+"dLim":"Показаны последние {n} транзакций. Остальные — в Blockscout:",
+"dEmT":"Транзакций не найдено.",
+"dEmB":"Балансов токенов нет.",
+"dEmR":"Переводов токенов нет.",
+"dFrom":"От",
+"dTo":"Кому",
+"dSt":"Статус",
+"dAmt":"Количество",
+"dOk":"Успешно",
+"dBd":"Неудачно",
+"dPe":"Ожидает",
+"dCr":"Создание контракта",
+"dFee":"Комиссия",
+"dGU":"Gas использовано / лимит",
+"dGP":"Цена gas",
+"dNo":"Nonce",
+"dIn":"Входные данные",
+"dSM":"Показать больше",
+"dSL":"Свернуть",
+"dRs":"Причина",
 "ogD":"Sedotan — бесплатный общественный трекер активности Robinhood Chain на публичных данных Blockscout, без входа и без кошелька (это не официальный сайт Robinhood).",
 "n6":"Как это работает",
 "thm":"Сменить тему",
@@ -1621,6 +1800,36 @@ ja:{"n1":"概要",
 "t4p":"コードは公開されているので、Sedotan の仕組みを誰でも確認できます。",
 "tSrc":"GitHub でソースコードを見る",
 "tX":"X で @usesedotan をフォロー",
+"dBk":"戻る",
+"dKA":"アドレス",
+"dKT":"トランザクション",
+"dInvT":"ページが見つかりません",
+"dInv":"このリンクは無効です。アドレス（0x と 40 文字）、トランザクションの hash（0x と 64 文字）、トークンのアドレス、またはブロック番号を使ってください。",
+"dNFa":"Blockscout にはこのアドレスの記録がまだありません。チェーン上に一度も現れていない可能性があります。",
+"dNFt":"トランザクションが見つかりません。hash を確認してください。まだインデックスされていない可能性もあります。",
+"dVB":"Blockscout で見る",
+"dTb":"トークン残高",
+"dMore":"さらに読み込む",
+"dLim":"最新の {n} 件を表示しています。残りは Blockscout でご覧ください：",
+"dEmT":"トランザクションが見つかりません。",
+"dEmB":"トークン残高はありません。",
+"dEmR":"トークン転送はありません。",
+"dFrom":"送信元",
+"dTo":"送信先",
+"dSt":"ステータス",
+"dAmt":"数量",
+"dOk":"成功",
+"dBd":"失敗",
+"dPe":"保留中",
+"dCr":"コントラクト作成",
+"dFee":"手数料",
+"dGU":"使用 gas / 上限",
+"dGP":"gas 価格",
+"dNo":"Nonce",
+"dIn":"入力データ",
+"dSM":"もっと見る",
+"dSL":"閉じる",
+"dRs":"理由",
 "ogD":"Sedotan は、Blockscout の公開データで Robinhood Chain のライブ動向を確認できる、無料のコミュニティ運営トラッカーです。ログインもウォレットも不要です（Robinhood の公式サイトではありません）。",
 "n6":"しくみ",
 "thm":"テーマを切り替え",
@@ -1836,6 +2045,36 @@ ko:{"n1":"개요",
 "t4p":"코드가 공개되어 있어 누구나 Sedotan이 어떻게 동작하는지 확인할 수 있습니다.",
 "tSrc":"GitHub에서 소스 보기",
 "tX":"X에서 @usesedotan 팔로우",
+"dBk":"뒤로",
+"dKA":"주소",
+"dKT":"트랜잭션",
+"dInvT":"페이지를 찾을 수 없습니다",
+"dInv":"유효하지 않은 링크입니다. 주소(0x와 40자), 트랜잭션 hash(0x와 64자), 토큰 주소 또는 블록 번호를 사용하세요.",
+"dNFa":"Blockscout에 이 주소의 기록이 아직 없습니다. 체인에 한 번도 나타나지 않았을 수 있습니다.",
+"dNFt":"트랜잭션을 찾을 수 없습니다. hash를 확인하세요. 아직 인덱싱되지 않았을 수도 있습니다.",
+"dVB":"Blockscout에서 보기",
+"dTb":"토큰 잔액",
+"dMore":"더 보기",
+"dLim":"최신 트랜잭션 {n}건을 표시했습니다. 나머지는 Blockscout에서 확인하세요:",
+"dEmT":"트랜잭션이 없습니다.",
+"dEmB":"토큰 잔액이 없습니다.",
+"dEmR":"토큰 전송이 없습니다.",
+"dFrom":"보낸 주소",
+"dTo":"받는 주소",
+"dSt":"상태",
+"dAmt":"수량",
+"dOk":"성공",
+"dBd":"실패",
+"dPe":"대기 중",
+"dCr":"컨트랙트 생성",
+"dFee":"수수료",
+"dGU":"사용 gas / 한도",
+"dGP":"gas 가격",
+"dNo":"Nonce",
+"dIn":"입력 데이터",
+"dSM":"더 보기",
+"dSL":"접기",
+"dRs":"사유",
 "ogD":"Sedotan은 Blockscout의 공개 데이터로 Robinhood Chain 활동을 실시간으로 보여 주는 무료 커뮤니티 트래커이며, 로그인도 지갑도 필요 없습니다(Robinhood 공식 사이트가 아닙니다).",
 "n6":"작동 방식",
 "thm":"테마 전환",
@@ -2051,6 +2290,36 @@ vi:{"n1":"Tổng quan",
 "t4p":"Mã nguồn công khai, nên ai cũng có thể kiểm tra cách Sedotan hoạt động.",
 "tSrc":"Xem mã nguồn trên GitHub",
 "tX":"Theo dõi @usesedotan trên X",
+"dBk":"Quay lại",
+"dKA":"Địa chỉ",
+"dKT":"Giao dịch",
+"dInvT":"Không tìm thấy trang",
+"dInv":"Liên kết này không hợp lệ. Hãy dùng địa chỉ (0x và 40 ký tự), hash giao dịch (0x và 64 ký tự), địa chỉ token hoặc số block.",
+"dNFa":"Blockscout chưa có dữ liệu về địa chỉ này. Có thể địa chỉ chưa từng xuất hiện trên chuỗi.",
+"dNFt":"Không tìm thấy giao dịch. Hãy kiểm tra hash, hoặc giao dịch có thể chưa được lập chỉ mục.",
+"dVB":"Xem trên Blockscout",
+"dTb":"Số dư token",
+"dMore":"Tải thêm",
+"dLim":"Đang hiển thị {n} giao dịch mới nhất. Xem phần còn lại trên Blockscout:",
+"dEmT":"Không có giao dịch nào.",
+"dEmB":"Không có số dư token.",
+"dEmR":"Không có chuyển token nào.",
+"dFrom":"Từ",
+"dTo":"Đến",
+"dSt":"Trạng thái",
+"dAmt":"Số lượng",
+"dOk":"Thành công",
+"dBd":"Thất bại",
+"dPe":"Đang chờ",
+"dCr":"Tạo contract",
+"dFee":"Phí",
+"dGU":"Gas đã dùng / giới hạn",
+"dGP":"Giá gas",
+"dNo":"Nonce",
+"dIn":"Dữ liệu đầu vào",
+"dSM":"Xem thêm",
+"dSL":"Thu gọn",
+"dRs":"Lý do",
 "ogD":"Sedotan là công cụ theo dõi cộng đồng miễn phí, hiển thị hoạt động trực tiếp của Robinhood Chain từ dữ liệu công khai của Blockscout, không cần đăng nhập, không cần ví (không phải trang chính thức của Robinhood).",
 "n6":"Cách hoạt động",
 "thm":"Đổi giao diện",
@@ -2266,6 +2535,36 @@ tr:{"n1":"Genel Bakış",
 "t4p":"Kod herkese açıktır, bu yüzden Sedotan’ın nasıl çalıştığını herkes kontrol edebilir.",
 "tSrc":"GitHub’da kaynak kodunu görüntüle",
 "tX":"X’te @usesedotan hesabını takip et",
+"dBk":"Geri",
+"dKA":"Adres",
+"dKT":"İşlem",
+"dInvT":"Sayfa bulunamadı",
+"dInv":"Bu bağlantı geçerli değil. Bir adres (0x ve 40 karakter), işlem hash’i (0x ve 64 karakter), token adresi veya blok numarası kullanın.",
+"dNFa":"Blockscout’ta bu adrese ait henüz bir kayıt yok. Zincirde hiç görünmemiş olabilir.",
+"dNFt":"İşlem bulunamadı. Hash’i kontrol edin; henüz dizinlenmemiş olabilir.",
+"dVB":"Blockscout’ta görüntüle",
+"dTb":"Token bakiyeleri",
+"dMore":"Daha fazla yükle",
+"dLim":"En son {n} işlem gösteriliyor. Geri kalanı Blockscout’ta:",
+"dEmT":"İşlem bulunamadı.",
+"dEmB":"Token bakiyesi yok.",
+"dEmR":"Token transferi yok.",
+"dFrom":"Gönderen",
+"dTo":"Alıcı",
+"dSt":"Durum",
+"dAmt":"Miktar",
+"dOk":"Başarılı",
+"dBd":"Başarısız",
+"dPe":"Beklemede",
+"dCr":"Kontrat oluşturma",
+"dFee":"Ücret",
+"dGU":"Kullanılan gas / limit",
+"dGP":"Gas fiyatı",
+"dNo":"Nonce",
+"dIn":"Girdi verisi",
+"dSM":"Daha fazla göster",
+"dSL":"Daha az göster",
+"dRs":"Neden",
 "ogD":"Sedotan, Blockscout’un herkese açık verileriyle Robinhood Chain etkinliğini canlı gösteren, giriş ve cüzdan gerektirmeyen ücretsiz bir topluluk takipçisidir (resmî bir Robinhood sitesi değildir).",
 "n6":"Nasıl çalışır",
 "thm":"Temayı değiştir",
@@ -2485,7 +2784,7 @@ var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el
   el.innerHTML='<div class="tw"><table><caption class="sr">'+t(caps[id])+'</caption><thead><tr>'+heads.map(function(h){return'<th scope="col">'+t(h)+"</th>"}).join("")+"</tr></thead><tbody>"+data.map(function(x){return"<tr>"+fn(x)+"</tr>"}).join("")+"</tbody></table></div>"}
 function td(x){return"<td>"+x+"</td>"}
 function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(lnk("/block/"+esc(b.height),"#"+nf.format(b.height))))+td(esc(ago(b.timestamp)))+td(c==null?t("na"):lt(nf.format(c)))})}
-function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lt(lnk("/tx/"+esc(x.hash),esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx")))+td(lt(esc(x.method||"—")))+td(esc(ago(x.timestamp)))+td(lt(eth(x.value)))})}
+function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx")))+td(lt(esc(x.method||"—")))+td(esc(ago(x.timestamp)))+td(lt(eth(x.value)))})}
 function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(lnk("/token/"+esc(a),"<bdi>"+esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")+"</bdi>")+(a?cpBtn(a,t("cpTk")):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?lt(nf.format(+(x.holders_count!=null?x.holders_count:x.holders))):t("na"))+td(lt(esc(x.type||"ERC-20")))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,XL,blOk=false,pAn=true;
@@ -2533,7 +2832,7 @@ function drawSample(){var el=$("wbox");
   var nw=Object.keys(w).length,n=it.length,span=ts.length>1?Math.max.apply(null,ts)-Math.min.apply(null,ts):NaN;
   var cov=!isFinite(span)?t("naB"):span<90000?dec(Math.round(span/1000),0)+t("sec"):dec(span/60000,1)+t("wMin");
   var top=Object.keys(cs).map(function(k){return cs[k]}).sort(function(a,b){return b.n-a.n||(a.a<b.a?-1:1)}).slice(0,5),pf=new Intl.NumberFormat(LOC,{style:"percent",maximumFractionDigits:0});
-  var tb=top.length?'<p class="wsub">'+t("wsub")+'</p><div class="tw wtb"><table><caption class="sr">'+t("wsub")+'</caption><thead><tr><th scope="col">'+t("wc1")+'</th><th scope="col">'+t("wc2")+'</th><th scope="col">'+t("wc3")+'</th></tr></thead><tbody>'+top.map(function(c){return"<tr>"+td(lnk("/address/"+esc(c.a),c.nm?"<bdi>"+esc(c.nm)+"</bdi>":lt(esc(sh(c.a))))+cpBtn(c.a,t("cpCt")))+td(lt(nf.format(c.n)))+td(lt(pf.format(c.n/n)))+"</tr>"}).join("")+'</tbody></table></div>':'<p class="msg">'+t("wNone")+'</p>';
+  var tb=top.length?'<p class="wsub">'+t("wsub")+'</p><div class="tw wtb"><table><caption class="sr">'+t("wsub")+'</caption><thead><tr><th scope="col">'+t("wc1")+'</th><th scope="col">'+t("wc2")+'</th><th scope="col">'+t("wc3")+'</th></tr></thead><tbody>'+top.map(function(c){return"<tr>"+td(adl(c.a,c.nm?"<bdi>"+esc(c.nm)+"</bdi>":lt(esc(sh(c.a))))+cpBtn(c.a,t("cpCt")))+td(lt(nf.format(c.n)))+td(lt(pf.format(c.n/n)))+"</tr>"}).join("")+'</tbody></table></div>':'<p class="msg">'+t("wNone")+'</p>';
   el.innerHTML='<div class="pst"><div><small>'+t("wl1")+'</small><b>'+nf.format(nw)+'</b></div><div><small>'+t("wl2")+'</small><b>'+nf.format(n)+'</b></div><div><small>'+t("wl3")+'</small><b>'+dec(n/nw,1)+'</b></div><div><small>'+t("wl4")+'</small><b>'+cov+'</b></div></div>'+tb+'<p class="pnote">'+fm(t("wNote"),{n:nf.format(n)})+'</p>'}
 var FK="sedotan.favs",favOK=true,favNote="";
 var AD=/^0x[0-9a-fA-F]{40}$/;
@@ -2557,22 +2856,153 @@ function qres(kind,id,path){return'<dl><div><dt>'+t("ty")+'</dt><dd>'+kind+'</dd
 var resFn=null;
 function setRes(fn){resFn=fn;fn()}
 function search(){var a=$("a").value.trim(),r=$("res");
-  if(/^0x[0-9a-fA-F]{64}$/.test(a)){setRes(function(){r.innerHTML='<p class="ra"><code>'+esc(sh(a))+'</code>'+cpBtn(a,t("cpTx"))+'</p>'+qres(t("kTx"),esc(sh(a)),"/tx/"+a)});return}
+  if(/^0x[0-9a-fA-F]{64}$/.test(a)||/^0x[0-9a-fA-F]{40}$/.test(a)){r.innerHTML="";resFn=null;location.hash="#/"+(a.length===66?"tx/":"address/")+a;return}
   if(/^\d{1,12}$/.test(a)){setRes(function(){r.innerHTML=qres(t("kBl"),"#"+nf.format(+a),"/block/"+a)});return}
-  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){setRes(function(){r.innerHTML='<span class="err">'+t("bad")+'</span>'});return}
-  setRes(function(){r.textContent=t("srch")});
-  Promise.all([get("/addresses/"+a),get("/addresses/"+a+"/counters").catch(function(){return null})]).then(function(x){var d=x[0],c=x[1]||{};
-    function n(v){return v!=null?lt(nf.format(+v)):t("na")}
-    var empty=x[1]&&+c.transactions_count===0&&(!d.coin_balance||String(d.coin_balance)==="0");
-    setRes(function(){r.innerHTML='<p class="ra"><code>'+a+'</code>'+cpBtn(a,t("cpAd"))+'</p><dl><div><dt>'+t("ty")+'</dt><dd>'+(d.is_contract?t("ko"):t("wl"))+'</dd></div><div><dt>'+t("bal")+'</dt><dd>'+lt(eth(d.coin_balance))+'</dd></div><div><dt>'+t("trx")+'</dt><dd>'+n(c.transactions_count)+'</dd></div><div><dt>'+t("tt")+'</dt><dd>'+n(c.token_transfers_count)+'</dd></div></dl>'+(empty?'<p>'+t("aem")+'</p>':'')+favBtn(a)+'<p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">'+t("more")+'</a></p>'});
-  }).catch(function(err){var nfd=String(err.message)==="404";setRes(function(){r.innerHTML='<span class="err">'+(nfd?t("n404"):t("afail"))+'</span>'+(nfd?"":' <button class="rs" type="button">'+t("retry")+'</button>')+'<p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">'+t("more")+'</a></p>'})})}
+  setRes(function(){r.innerHTML='<span class="err">'+t("bad")+'</span>'})}
+/* ---- in-site detail pages (hash routing, read-only) ---- */
+var HX=/^0x[0-9a-fA-F]{64}$/,NUM=/^\d{1,12}$/,pg=null,inD=false,navN=0,homeY=0,lastM=0,dca=new Map();
+function cget(p){var c=dca.get(p);if(c)return c;if(dca.size>300)dca.delete(dca.keys().next().value);
+  c=get(p).catch(function(e){dca.delete(p);throw e});dca.set(p,c);return c}
+function bi(v){try{if(v==null||v==="")return null;if(typeof v==="number")return isFinite(v)?BigInt(Math.trunc(v)):null;if(typeof v!=="string")return null;return BigInt(v.trim())}catch(e){return null}}
+function dsep(){var p=nf.formatToParts(1.1);for(var i=0;i<p.length;i++)if(p[i].type==="decimal")return p[i].value;return"."}
+function fu(v,d,mx){var b=bi(v);if(b===null)return null;d=+d;if(!(d>=0&&d<=78))d=0;var neg=b<0n;if(neg)b=-b;
+  var s=10n**BigInt(d),w=b/s,f=(b%s).toString().padStart(d,"0").slice(0,mx).replace(/0+$/,"");
+  if(w===0n&&!f&&b>0n&&mx>0)return"<"+nf.format(0)+dsep()+"0".repeat(mx-1)+"1";
+  return(neg?"-":"")+nf.format(w)+(f?dsep()+f:"")}
+function ag2(ts){var m=Date.parse(ts);if(!isFinite(m))return t("na");var s=Math.max(0,Math.round((Date.now()-m)/1000)),u,v;
+  if(s<60){u="second";v=s}else if(s<3600){u="minute";v=Math.floor(s/60)}else if(s<86400){u="hour";v=Math.floor(s/3600)}else if(s<2592000){u="day";v=Math.floor(s/86400)}else if(s<31536000){u="month";v=Math.floor(s/2592000)}else{u="year";v=Math.floor(s/31536000)}
+  if(rtf)try{return rtf.format(-v,u)}catch(e){}return new Date(m).toLocaleDateString(LOC)}
+function utc(ts){var m=Date.parse(ts);if(!isFinite(m))return"";if(L==="ar")return new Date(m).toISOString().slice(0,19).replace("T"," ")+" UTC";try{return new Date(m).toLocaleString(LOC,{timeZone:"UTC",dateStyle:"medium",timeStyle:"medium",hourCycle:"h23"})+" UTC"}catch(e){return new Date(m).toISOString()}}
+function va(h){return typeof h==="string"&&AD.test(h)?h:""}
+function vh(h){return typeof h==="string"&&HX.test(h)?h:""}
+function il(p,x){return'<a href="#/'+p+'">'+x+'</a>'}
+function txl(h,x){return vh(h)?il("tx/"+h,x):x}
+function adl(h,x){return va(h)?il("address/"+h,x):x}
+function tkl(h,x){return va(h)?lnk("/token/"+h,x):x}
+function bkl(n,x){return NUM.test(String(n))?lnk("/block/"+n,x):x}
+function lA(o,cp){var h=va(o&&typeof o==="object"?(o.hash||o.address_hash||o.address):o);if(!h)return"—";
+  var nm=o&&typeof o==="object"&&typeof o.name==="string"&&o.name?o.name:"";
+  return'<span class="al">'+il("address/"+h,nm?"<bdi>"+esc(nm)+"</bdi>":lt(esc(sh(h))))+(cp?cpBtn(h,t("cpAd")):"")+'</span>'}
+function bdg(x){var s=x&&x.status,k=s==="ok"?"ok":s==="error"?"er":"pe";
+  return'<span class="bd '+k+'"><i aria-hidden="true">'+(k==="ok"?"✓":k==="er"?"✕":"…")+'</i>'+t(k==="ok"?"dOk":k==="er"?"dBd":"dPe")+'</span>'}
+function skel(n){var o='<div class="dsk" aria-hidden="true">';for(var i=0;i<n;i++)o+='<i style="width:'+(55+(i*23)%40)+'%"></i>';return o+'</div><span class="sr" role="status">'+t("load")+'</span>'}
+function tbl(cap,hd,rows){return'<div class="tw dtb"><table><caption class="sr">'+esc(cap)+'</caption><thead><tr>'+hd.map(function(h){return'<th scope="col">'+t(h)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return"<tr>"+r.map(td).join("")+"</tr>"}).join("")+'</tbody></table></div>'}
+function npq(o){var q=[];Object.keys(o||{}).forEach(function(k){var v=o[k];if(typeof v==="string"||typeof v==="number")q.push(encodeURIComponent(k)+"="+encodeURIComponent(String(v)))});return q.length?"?"+q.join("&"):""}
+function hxrow(v,label){return'<p class="hxr"><code class="hx">'+esc(v)+'</code>'+cpBtn(v,label)+'</p>'}
+function vbl(path){return'<a class="dvb" href="'+EXP+path+'" target="_blank" rel="noopener">'+t("dVB")+'</a>'}
+function ethS(w,mx){var s=fu(w,18,mx||6);return s===null?t("na"):lt(esc(s)+" ETH")}
+function cnt(v){var b=bi(v);return b===null?t("na"):lt(nf.format(b))}
+function amt(tr){var tk=tr.token||{},tot=tr.total||{},dc=tot.decimals!=null?tot.decimals:tk.decimals;
+  if(tot.token_id!=null&&(tk.type==="ERC-721"||tk.type==="ERC-1155"||tot.value==null))return lt("#"+esc(String(tot.token_id)).slice(0,40));
+  var s=/^\d+$/.test(String(dc))?fu(tot.value,dc,6):fu(tot.value,0,0);return s===null?t("na"):lt(esc(s))}
+function tkName(tk){if(!tk)return"—";var n=(typeof tk.name==="string"&&tk.name)?tk.name:"",s=(typeof tk.symbol==="string"&&tk.symbol)?tk.symbol:"";
+  var lab="<bdi>"+(esc(n||s||"—"))+(n&&s?" ("+esc(s)+")":"")+"</bdi>";return tkl(tk.address_hash||tk.address,lab)}
+function txTable(rows,cap){return tbl(cap,["ch","cm","ct","dFrom","dTo","cv","dSt"],rows.map(function(x){var h=vh(x&&x.hash);
+  return[h?lt(txl(h,esc(sh(h))))+cpBtn(h,t("cpTx")):"—",lt(esc(typeof x.method==="string"&&x.method?x.method:"—")),esc(ag2(x.timestamp)),lA(x.from),x.to?lA(x.to):(x.created_contract?esc(t("dCr"))+" "+lA(x.created_contract):"—"),ethS(x.value),bdg(x)]}))}
+/* panels */
+function pdraw(p){var b=p.el.querySelector(".dpb"),h=p.el.querySelector(".dpt");if(h&&p.ti)h.textContent=t(p.ti);
+  if(p.st==="ok")b.innerHTML=p.render(p.data,p);
+  else if(p.st==="err")b.innerHTML='<p class="msg">'+t("fail")+' <button class="pr" type="button" data-i="'+p.i+'">'+t("retry")+'</button></p>';
+  else b.innerHTML=skel(p.sk||3)}
+function pload(p){var g=pg;p.st="load";pdraw(p);
+  p.load().then(function(d){if(pg!==g)return;p.data=d;p.st="ok";pdraw(p);if(p.done)p.done(d)}).catch(function(e){if(pg!==g)return;
+    if(String(e&&e.message)==="404"&&p.n4){p.data=p.n4();p.st="ok";pdraw(p);if(p.done)p.done(p.data);return}p.st="err";pdraw(p)})}
+function pmore(p){var s=p.data,g=pg;if(!s||s.busy)return;
+  if(s.shown<s.it.length){s.shown+=p.step||25;pdraw(p);return}
+  if(!s.nx||s.pages>=5)return;s.busy=true;s.fail=false;pdraw(p);
+  cget(p.base+npq(s.nx)).then(function(j){if(pg!==g)return;s.it=s.it.concat((j&&j.items)||[]);s.nx=(j&&j.next_page_params)||null;s.pages++;s.shown+=p.step||25;s.busy=false;pdraw(p)}).catch(function(){if(pg!==g)return;s.busy=false;s.fail=true;pdraw(p)})}
+function moreBtn(p,s){var can=s.shown<s.it.length||(s.nx&&s.pages<5),o="";
+  if(s.fail)o+='<p class="err">'+t("fail")+'</p>';
+  if(can)o+='<p class="dmw"><button class="dbtn dmore" type="button" data-i="'+p.i+'"'+(s.busy?' disabled':'')+'>'+t(s.busy?"load":"dMore")+'</button></p>';
+  else if(s.nx)o+='<p class="pnote">'+fm(t("dLim"),{n:nf.format(s.it.length)})+' '+vbl(p.vb)+'</p>';
+  return o}
+function listPanel(ti,base,vb,empty,mk,cap){return{ti:ti,sk:5,base:base,vb:vb,
+  load:function(){return cget(base).then(function(j){return{it:(j&&Array.isArray(j.items))?j.items:[],nx:(j&&j.next_page_params)||null,pages:1,shown:25,busy:false,fail:false}})},
+  n4:function(){return{it:[],nx:null,pages:1,shown:25}},
+  render:function(s,p){if(!s.it.length)return'<p class="msg">'+t(empty)+'</p>';return mk(s.it.slice(0,s.shown),t(cap||ti))+moreBtn(p,s)}}}
+/* pages */
+var PG={};
+PG.address=function(a){return{head:function(){var d=pg.info,nm=d&&(d.name||(d.token&&d.token.name));
+    $("dk").textContent=t("dKA")+(d?" · "+(d.is_contract?t("ko"):t("wl")):"");
+    $("dh").innerHTML=nm?"<bdi>"+esc(nm)+"</bdi>":lt(esc(sh(a)));
+    $("dhx").innerHTML=hxrow(a,t("cpAd"))+'<div class="dact">'+favBtn(a)+vbl("/address/"+a)+'</div>';
+    document.title=(nm?String(nm):t("dKA")+" "+sh(a))+" – Sedotan"},
+  panels:[{sk:2,load:function(){return Promise.all([cget("/addresses/"+a),cget("/addresses/"+a+"/counters").catch(function(){return null})]).then(function(x){return{d:x[0]||{},c:x[1]}})},
+      n4:function(){return{nf:1}},done:function(x){if(x.d){pg.info=x.d;pg.head()}},
+      render:function(x){if(x.nf)return'<p class="msg">'+t("dNFa")+'</p>';var d=x.d,c=x.c||{};
+        return'<div class="pst"><div><small>'+t("bal")+'</small><b>'+ethS(d.coin_balance)+'</b></div><div><small>'+t("trx")+'</small><b>'+cnt(c.transactions_count)+'</b></div><div><small>'+t("tt")+'</small><b>'+cnt(c.token_transfers_count)+'</b></div></div>'}},
+    listPanel("trx","/addresses/"+a+"/transactions","/address/"+a,"dEmT",txTable),
+    {ti:"dTb",sk:4,load:function(){return cget("/addresses/"+a+"/token-balances").then(function(j){return Array.isArray(j)?j:((j&&j.items)||[])})},n4:function(){return[]},
+      render:function(l){l=l.filter(function(x){return x&&x.token}).slice(0,50);if(!l.length)return'<p class="msg">'+t("dEmB")+'</p>';
+        return tbl(t("dTb"),["ck","dAmt","ty"],l.map(function(x){var tk=x.token;return[tkName(tk),lt(esc((/^\d+$/.test(String(tk.decimals))&&(tk.type||"ERC-20")==="ERC-20"?fu(x.value,tk.decimals,6):fu(x.value,0,0))||t("na"))),lt(esc(typeof tk.type==="string"?tk.type:"ERC-20"))]}))}}]}};
+PG.tx=function(h){var open=false;return{head:function(){$("dk").textContent=t("dKT");$("dh").innerHTML=lt(esc(sh(h)));
+    $("dhx").innerHTML=hxrow(h,t("cpTx"))+'<div class="dact">'+(pg.info?bdg(pg.info):"")+vbl("/tx/"+h)+'</div>';document.title=t("dKT")+" "+sh(h)+" – Sedotan"},
+  panels:[{sk:6,load:function(){return cget("/transactions/"+h)},n4:function(){return{nf:1}},done:function(x){if(x&&!x.nf){pg.info=x;pg.head()}},
+      render:function(x,p){if(x.nf)return'<p class="msg">'+t("dNFt")+' <button class="dbk2" type="button">'+t("dBk")+'</button></p>';
+        var bn=x.block_number!=null?x.block_number:(x.block!=null&&typeof x.block!=="object"?x.block:(x.block&&x.block.number!=null?x.block.number:null));
+        var rs=x.status==="error"&&typeof x.result==="string"&&x.result!=="success"?x.result:"",rv=typeof x.revert_reason==="string"?x.revert_reason:(x.revert_reason&&typeof x.revert_reason.raw==="string"?x.revert_reason.raw:"");
+        var fee=x.fee&&x.fee.value!=null?fu(x.fee.value,18,8):(bi(x.gas_used)!==null&&bi(x.gas_price)!==null?fu(bi(x.gas_used)*bi(x.gas_price),18,8):null);
+        var gu=bi(x.gas_used),gl=bi(x.gas_limit),gp=fu(x.gas_price,9,4);
+        var inp=typeof x.raw_input==="string"?x.raw_input:(typeof x.input==="string"?x.input:""),big=inp.length>180;
+        var R=[[t("dSt"),bdg(x)+(rs?' <span class="err">'+esc(rs)+'</span>':"")],
+          rv?[t("dRs"),'<span class="err">'+lt(esc(rv.slice(0,300)))+'</span>']:null,
+          [t("ch"),lt(esc(h))+cpBtn(h,t("cpTx"))],
+          [t("cb"),bn!=null&&NUM.test(String(bn))?lt(bkl(bn,"#"+esc(nf.format(+bn)))):"—"],
+          [t("ct"),x.timestamp?esc(ag2(x.timestamp))+' · '+lt(esc(utc(x.timestamp))):"—"],
+          [t("dFrom"),lA(x.from,1)],
+          [t("dTo"),x.to?lA(x.to,1):(x.created_contract?esc(t("dCr"))+" "+lA(x.created_contract,1):"—")],
+          [t("cv"),ethS(x.value,18)],
+          [t("dFee"),fee===null?t("na"):lt(esc(fee)+" ETH")],
+          [t("dGU"),gu===null?t("na"):lt(nf.format(gu)+(gl?" / "+nf.format(gl)+" ("+dec(Number(gu*1000n/gl)/10,1)+"%)":""))],
+          [t("dGP"),gp===null?t("na"):lt(esc(gp)+" Gwei")],
+          [t("dNo"),x.nonce!=null&&bi(x.nonce)!==null?lt(nf.format(bi(x.nonce))):t("na")],
+          [t("cm"),lt(esc(typeof x.method==="string"&&x.method?x.method:"—"))],
+          [t("dIn"),inp?'<code class="inp">'+esc(open||!big?inp:inp.slice(0,180)+"…")+'</code>'+(big?'<button class="dbtn dshow" type="button">'+t(open?"dSL":"dSM")+'</button>':""):"—"]].filter(Boolean);
+        return'<dl class="kv">'+R.map(function(r){return'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("")+'</dl>'},
+      toggle:function(){open=!open}},
+    {ti:"tt",sk:3,load:function(){return cget("/transactions/"+h+"/token-transfers")},n4:function(){return{items:[]}},
+      render:function(j){var l=(j&&Array.isArray(j.items)?j.items:[]).slice(0,50);if(!l.length)return'<p class="msg">'+t("dEmR")+'</p>';
+        return tbl(t("tt"),["dFrom","dTo","dAmt","ck"],l.map(function(x){return[lA(x.from),lA(x.to),amt(x),tkName(x.token)]}))+(j.next_page_params?'<p class="pnote">'+vbl("/tx/"+h)+'</p>':"")}}]}};
+/* routing */
+function parseRoute(){var h=location.hash,m=/^#\/(address|tx)\/([^\/?#]+)\/?$/i.exec(h);
+  if(m){var k=m[1].toLowerCase(),id=m[2];try{id=decodeURIComponent(id)}catch(e){}
+    var ok=k==="tx"?HX.test(id):AD.test(id);return{k:k,id:id,bad:!ok}}
+  if(/^#\/?$/.test(h)||h==="#/?"||h==="")return null;
+  return/^#\//.test(h)?{k:"x",id:"",bad:true}:null}
+function pgKill(){pg=null}
+function dopen(r){pgKill();var v=$("dview");
+  var spec=r.bad?{head:function(){$("dk").textContent="";$("dh").textContent=t("dInvT");$("dhx").innerHTML="";document.title=t("dInvT")+" – Sedotan"},panels:[{sk:0,load:function(){return Promise.resolve(1)},render:function(){return'<p class="msg">'+t("dInv")+' <button class="dbk2" type="button">'+t("dBk")+'</button></p>'}}]}:PG[r.k](r.id);
+  pg={r:r,info:null,head:spec.head,panels:spec.panels};
+  v.innerHTML='<section class="card dp dhd"><p class="dk" id="dk"></p><h1 id="dh" tabindex="-1"></h1><div id="dhx"></div></section>';
+  pg.panels.forEach(function(p,i){p.i=i;var el=document.createElement("section");el.className="card dp";el.innerHTML=(p.ti?'<h2 class="dpt"></h2>':'')+'<div class="dpb"></div>';v.appendChild(el);p.el=el});
+  pg.head();pg.panels.forEach(pload);
+  window.scrollTo({top:0,left:0,behavior:"auto"});$("dh").focus({preventScroll:true})}
+function drawDet(){if(!pg)return;pg.head();pg.panels.forEach(function(p){if(p.st)pdraw(p)})}
+function leaveDetail(){inD=false;pgKill();document.body.classList.remove("dt");document.title=t("ttl");
+  var id=location.hash.slice(1),el=null;try{el=id?document.getElementById(decodeURIComponent(id)):null}catch(e){}
+  drawChart();drawPulse();
+  if(el)el.scrollIntoView();else window.scrollTo({top:homeY,left:0,behavior:"auto"});
+  if(Date.now()-lastM>15000)muat()}
+function onroute(init){var r=parseRoute();if(init!==true)navN++;
+  if(!r){if(inD)leaveDetail();return}
+  if(!inD){homeY=window.scrollY;inD=true;document.body.classList.add("dt")}
+  dopen(r)}
+function goBack(){if(navN>0)history.back();else location.hash="#/"}
+window.addEventListener("hashchange",function(){onroute()});
+$("det").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.id==="dbk"||b.classList.contains("dbk2")){goBack();return}
+  var p=pg&&b.dataset.i!=null?pg.panels[+b.dataset.i]:null;
+  if(b.classList.contains("pr")&&p)pload(p);
+  else if(b.classList.contains("dmore")&&p)pmore(p);
+  else if(b.classList.contains("dshow")){var q=pg&&pg.panels.filter(function(x){return x.toggle})[0];if(q){q.toggle();pdraw(q)}}});
+document.addEventListener("error",function(e){var i=e.target;if(i&&i.classList&&i.classList.contains("tlg")){var s=document.createElement("span");s.className="tlf";s.setAttribute("aria-hidden","true");s.textContent=i.dataset.f||"?";i.replaceWith(s)}},true);
 $("f").onsubmit=function(e){e.preventDefault();search()};
 document.addEventListener("click",function(e){var c=e.target.classList;if(!c)return;if(c.contains("rt"))muat();if(c.contains("rs"))search()});
 
-function muat(){loadStats();loadChart();loadBlocks();loadTx();loadTok()}
+function muat(){lastM=Date.now();loadStats();loadChart();loadBlocks();loadTx();loadTok()}
 $("ulang").onclick=muat;
-setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();drawSample();sumChart();drawFav();strip();muat();
-setInterval(function(){if(!document.hidden)loadStats()},30000);setInterval(function(){if(!document.hidden){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)muat()});
+setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();drawSample();sumChart();drawFav();strip();if(!parseRoute())muat();
+setInterval(function(){if(!document.hidden&&!inD)loadStats()},30000);setInterval(function(){if(!document.hidden&&!inD){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden&&!inD)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&!inD)muat()});
 
 /* pemilih bahasa */
 var lb=$("langb"),lp=$("langp"),ll=$("langl"),lOpen=false;
@@ -2584,7 +3014,7 @@ function langClose(back){if(!lOpen)return;lOpen=false;lp.hidden=true;lb.setAttri
 function railTxt(){if(typeof rs==="undefined"||!rs)return;rs.forEach(function(q){var h=q[0].querySelector("h2");if(h){q[1].setAttribute("aria-label",h.textContent);q[1].firstChild.textContent=h.textContent}})}
 function setLang(i){if(!LANGS[i])return;lpick(i);try{localStorage.setItem(LK,LCODE)}catch(e){}
   setLoc();applyStatic();setMenu(menu.classList.contains("open"));langUI();buildCards();setLive(live);heroStats();drawChart();rB();rX();rK();drawPulse();drawSample();drawFav();restamp();
-  if(resFn)resFn();if(rail)rail.setAttribute("aria-label",t("railL"));railTxt();if(tt)tt.setAttribute("aria-label",t("fTop"))}
+  if(resFn)resFn();drawDet();if(rail)rail.setAttribute("aria-label",t("railL"));railTxt();if(tt)tt.setAttribute("aria-label",t("fTop"))}
 lb.onclick=function(){lOpen?langClose(true):langOpen()};
 lb.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();langOpen()}else if(e.key==="ArrowUp"){e.preventDefault();langOpen("last")}});
 ll.addEventListener("click",function(e){var li=e.target.closest("li");if(li){setLang(+li.dataset.i);langClose(true)}});
@@ -2699,6 +3129,7 @@ if("IntersectionObserver" in window){var ro=new IntersectionObserver(function(es
 var tt=document.createElement("button");tt.className="totop";tt.type="button";tt.setAttribute("aria-label",t("fTop"));tt.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.appendChild(tt);
 tt.onclick=function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})};
 window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>900)},{passive:true});
+onroute(true);
 })();
 </script>
 </body>

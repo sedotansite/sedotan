@@ -96,10 +96,10 @@ test("429 is retried and Retry-After is honored", async () => {
 
 test("Cloudflare-style HTML 403 fails clearly without retry storms", async () => {
   let hits = 0;
-  const srv = http.createServer((req, res) => { hits++; res.writeHead(403, { "content-type": "text/html" }); res.end("<title>Just a moment...</title>"); });
+  const srv = http.createServer((req, res) => { hits++; res.writeHead(403, { "content-type": "text/html", server: "cloudflare", "cf-mitigated": "challenge", "cf-ray": "abc123-FRA" }); res.end("<title>Just a moment...</title>"); });
   await new Promise((r) => srv.listen(0, "127.0.0.1", r));
   const d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
-  await assert.rejects(run({ api: `http://127.0.0.1:${srv.address().port}/api/v2`, dataDir: d, now: new Date(), gapMs: 0, retryMs: 1, log: () => {} }), /bot challenge/);
+  await assert.rejects(run({ api: `http://127.0.0.1:${srv.address().port}/api/v2`, dataDir: d, now: new Date(), gapMs: 0, retryMs: 1, log: () => {} }), /cf-mitigated=challenge, cf-ray=abc123-FRA.*retrying will not help/);
   assert.equal(hits, 1); assert.deepEqual(await readdir(d), []);
   srv.closeAllConnections(); await new Promise((r) => srv.close(r));
 });

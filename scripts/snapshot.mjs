@@ -31,7 +31,11 @@ export function makeClient({ api, gapMs = 300, retryMs = 1000, retries = 3, log 
     catch (e) { throw new HttpError(0, "network error: " + (e.cause?.code || e.message)); }
     if (!res.ok) {
       const ct = res.headers.get("content-type") || "";
-      const e = new HttpError(res.status, `HTTP ${res.status} for ${p}` + (ct.includes("html") ? " (HTML response, probably a bot challenge)" : ""));
+      const h = (n) => res.headers.get(n);
+      const bits = [h("server") && `server=${h("server")}`, h("cf-mitigated") && `cf-mitigated=${h("cf-mitigated")}`, h("cf-ray") && `cf-ray=${h("cf-ray")}`].filter(Boolean);
+      const challenge = ct.includes("html") || h("cf-mitigated");
+      const e = new HttpError(res.status, `HTTP ${res.status} for ${p}` + (bits.length ? ` [${bits.join(", ")}]` : "") + (challenge ? " (HTML/bot-challenge response: the API host is refusing automated clients from this network; retrying will not help, the host owner must allow this client)" : ""));
+      e.challenge = !!challenge;
       const ra = Number(res.headers.get("retry-after"));
       if (Number.isFinite(ra) && ra >= 0) e.retryAfterMs = Math.min(ra, 60) * 1000;
       throw e;

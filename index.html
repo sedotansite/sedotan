@@ -404,19 +404,35 @@ function strip(){$("strip").textContent=t("srcA")+" "+t("upd")+": "+(last?tm(las
 function stamp(id){var e=$(id);e._t=new Date();last=e._t;e.textContent=t("upd")+" "+tm(e._t);strip()}
 function restamp(){["u1","u2","u3","u4","u5"].forEach(function(i){var e=$(i);if(e._t)e.textContent=t("upd")+" "+tm(e._t)});strip()}
 function lat(){return B&&B[0]?num(B[0].height):NaN}
+/* average gas price, with fallbacks: /stats gas_prices (Gwei) -> median base fee of latest blocks (wei) -> median gas price of latest transactions (wei) */
+function med(a){a=a.filter(function(x){return isFinite(x)&&x>0}).sort(function(p,q){return p-q});var n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):NaN}
+function gpGwei(x){if(x==null)return NaN;var v;
+  if(typeof x==="object"){v=num(x.price);if(v>0)return v;v=num(x.wei);return v>0?v/1e9:NaN}
+  v=num(x);return v>0?v:NaN}
+function gasPick(){var g=S&&S.gas_prices,ks=["average","fast","slow"],i,v,a;
+  if(g&&typeof g==="object")for(i=0;i<ks.length;i++){v=gpGwei(g[ks[i]]);if(v>0)return{v:v,h:ks[i]+" gas price reported by Blockscout"}}
+  if(BL&&BL.length){a=BL.slice(0,10).map(function(b){return num(b&&b.base_fee_per_gas)}).filter(function(x){return x>0});v=med(a);
+    if(v>0)return{v:v/1e9,h:"median base fee of the last "+a.length+" block"+(a.length>1?"s":"")}}
+  if(XL&&XL.length){a=XL.slice(0,25).map(function(x){return num(x&&x.gas_price)}).filter(function(x){return x>0});v=med(a);
+    if(v>0)return{v:v/1e9,h:"median gas price of the last "+a.length+" transaction"+(a.length>1?"s":"")}}
+  return null}
+function gasFmt(n){return(!(n>=0.0001)?"< "+dec(0.0001,4):n<1?dec(n,4):n<=100?dec(n,2):fi(n))+" Gwei"}
 var defs=[
  ["c1",function(j){return num(j.transactions_today)},fi,"c1h","S"],
  ["c2",function(j){return num(j.total_transactions)},fi,"c2h","S"],
  ["c3",function(j){return num(j.total_addresses)},fi,"c3h","S"],
  ["c9",function(){return lat()},fi,"c9h","B"],
  ["c4",function(j){return num(j.total_blocks)},fi,function(j){var a=lat(),b=num(j.total_blocks);return isFinite(a)&&isFinite(b)?t("c4d")+nf.format(a-b):t("c4h")},"S"],
- ["c5",function(j){return num(j.gas_prices.average.price)},function(n){return dec(n,3)+" Gwei"},"c5h","S"],
+ ["c5",function(){var p=gasPick();return p?p.v:NaN},gasFmt,function(){var p=gasPick();return p?p.h:t("c5h")},"G"],
  ["c6",function(j){return num(j.average_block_time)},function(n){return n>=1000?dec(n/1000,1)+t("sec"):Math.round(n)+" ms"},"c6h","S"],
  ["c7",function(j){return num(j.coin_price)},function(n){return usd.format(n)},function(j){var p=num(j.coin_price_change_percentage);return isFinite(p)?(p>=0?"+":"")+dec(p,2)+"% "+t("h24"):""},"S"],
  ["c8",function(j){return num(j.network_utilization_percentage)},function(n){return n<0.01?"<"+dec(0.01,2)+"%":dec(n,2)+"%"},"c8h","S"]];
-function refresh(anim){defs.forEach(function(d,i){var el=nums[i],v=NaN,src=d[4];
+function refresh(anim,only){defs.forEach(function(d,i){if(only&&d[0]!==only)return;var el=nums[i],v=NaN,src=d[4];
   try{v=d[1](S)}catch(e){}
-  var failed=src==="B"?B===null:(sFail&&!S),loaded=src==="B"?B!==undefined:!!S;
+  var failed,loaded;
+  if(src==="B"){failed=B===null;loaded=B!==undefined}
+  else if(src==="G"){loaded=(!!S||sFail)&&BL!==undefined&&XL!==undefined;failed=loaded&&!S&&!BL&&!XL}
+  else{failed=sFail&&!S;loaded=!!S}
   if(isFinite(v)){el.classList.remove("na");el.classList.toggle("long",String(d[2](v)).length>11);if(anim)countTo(el,v,d[2]);else{el._v=v;el.classList.remove("sk");el.textContent=d[2](v)}
     var h="";try{h=typeof d[3]==="function"?d[3](S):t(d[3])}catch(e){}hints[i].textContent=h}
   else if(failed||loaded){el.classList.remove("sk");el.classList.add("na");el.textContent=t("na");hints[i].textContent=failed?t("naH"):t("naS")}})}
@@ -489,9 +505,9 @@ function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_
 function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lnk("/tx/"+esc(x.hash),esc(sh(x.hash)))+cpBtn(x.hash,"Copy transaction hash"))+td(esc(x.method||"—"))+td(esc(ago(x.timestamp)))+td(eth(x.value))})}
 function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(lnk("/token/"+esc(a),esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":""))+(a?cpBtn(a,"Copy token address"):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?nf.format(+(x.holders_count!=null?x.holders_count:x.holders)):t("na"))+td(esc(x.type||"ERC-20"))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
-var BL,blOk=false,pAn=true;
+var BL,XL,blOk=false,pAn=true;
 function loadBlocks(){blOk=false;return ld("/blocks",function(){return B},function(v){B=v},rB,"u3",function(it){BL=it;blOk=true}).then(function(){refresh(true);heroStats();if(BL===undefined)BL=null;drawPulse();if(blOk)stamp("u6")})}
-function loadTx(){return ld("/transactions",function(){return X},function(v){X=v},rX,"u4")}
+function loadTx(){return ld("/transactions",function(){return X},function(v){X=v},rX,"u4",function(it){XL=it}).then(function(){if(XL===undefined)XL=null;refresh(true,"c5")})}
 function loadTok(){return ld("/tokens?type=ERC-20",function(){return K},function(v){K=v},rK,"u5")}
 
 function sumChart(){var c=$("csum");if(!c)return;

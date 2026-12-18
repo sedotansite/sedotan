@@ -26,10 +26,16 @@ If any request fails or the data looks invalid (empty sample, negative or sharpl
 | File | Content |
 | --- | --- |
 | `data/meta.json` | `updatedAt`, `trackingSince`, `source`, `sampleSize`, `schemaVersion` |
-| `data/daily.json` | Up to 400 days: `date`, `totalAddresses`, `newAddresses`, `transactions`, `avgGasGwei`, `ethUsd`, `snapshots`, `partial` |
-| `data/hourly.json` | Last 168 hours: `ts`, `totalAddresses`, `totalTransactions`, `gasGwei`, `ethUsd` |
+| `data/daily.json` | Up to 400 days: `date`, `totalAddresses`, `newAddresses`, `transactions`, `avgGasGwei`, `ethPrice`, `blockHeight`, `avgBlocksPerHour`, `snapshots`, `partial` |
+| `data/hourly.json` | Last 168 hours: `ts`, `totalAddresses`, `totalTransactions`, `gasGwei`, `ethPrice`, and for RPC rows `source`, `blockNumber`, `blockTs`, `blocksPerHour` |
 | `data/top-contracts.json` | `isSample: true`, `snapshots`, `windowHours`, and `contracts[]` with `address`, `name`, `sampledTx`, `sharePct` (7-day window) |
 | `data/samples.json` | Per-hour sample summaries used to build `top-contracts.json` |
+
+**Fallback to the official RPC.** The script first makes one light request to Blockscout `/stats`. If Blockscout answers with a Cloudflare challenge or HTTP 403, the script does not retry it and does not try to get around it; it switches to the official public Robinhood Chain RPC (`https://rpc.mainnet.chain.robinhood.com/`, from <https://docs.robinhood.com/chain/add-network-to-wallet>). It checks `eth_chainId` = `0x1237` (4663), then reads the block height, `eth_gasPrice`, and the latest 30 blocks with full transactions (300 ms apart, 15 s timeout, up to 3 retries for temporary errors; a challenge from the RPC is never retried). Arbitrum system transactions (type `0x6a`) are not counted. Receiving addresses are classified with `eth_getCode` (cached per run, at most 40 lookups).
+
+- Exact on-chain values: block height, gas price, blocks per hour (from consecutive snapshots, only when they are 10 min to 6 h apart).
+- Sample values (30 blocks, a few seconds of chain time): transactions per block, unique senders, busiest contracts. Block time is the average over that window, so it is coarse (block timestamps have 1 s resolution).
+- Not available from RPC, so stored as `null`: total addresses, new addresses, total transactions, daily transaction counts, ETH price. Rows written this way have `"source": "rpc"` in `hourly.json`; `meta.json` shows the latest source.
 
 Limits to keep in mind:
 
@@ -40,7 +46,7 @@ Limits to keep in mind:
 
 The data is open: free to use, please credit Sedotan.
 
-To run it yourself: `node scripts/snapshot.mjs` (add `--dry` to print without writing). Tests: `node --test scripts/snapshot.test.mjs`. Environment overrides: `SEDOTAN_API`, `SEDOTAN_DATA_DIR`, `SEDOTAN_PAGES`, `SEDOTAN_GAP_MS`, `SEDOTAN_RETRY_MS`.
+To run it yourself: `node scripts/snapshot.mjs` (add `--dry` to print without writing). Tests: `node --test scripts/snapshot.test.mjs`. Environment overrides: `SEDOTAN_API`, `SEDOTAN_RPC`, `SEDOTAN_DATA_DIR`, `SEDOTAN_PAGES`, `SEDOTAN_GAP_MS`, `SEDOTAN_RETRY_MS`.
 
 ## Links
 

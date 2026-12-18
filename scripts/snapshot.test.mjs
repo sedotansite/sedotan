@@ -1,4 +1,4 @@
-// Run with: node --test scripts/
+// Run with: node --test scripts/snapshot.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
@@ -94,14 +94,84 @@ test("429 is retried and Retry-After is honored", async () => {
   await m.close();
 });
 
-test("Cloudflare-style HTML 403 fails clearly without retry storms", async () => {
-  let hits = 0;
-  const srv = http.createServer((req, res) => { hits++; res.writeHead(403, { "content-type": "text/html", server: "cloudflare", "cf-mitigated": "challenge", "cf-ray": "abc123-FRA" }); res.end("<title>Just a moment...</title>"); });
-  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
-  const d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
-  await assert.rejects(run({ api: `http://127.0.0.1:${srv.address().port}/api/v2`, dataDir: d, now: new Date(), gapMs: 0, retryMs: 1, log: () => {} }), /cf-mitigated=challenge, cf-ray=abc123-FRA.*retrying will not help/);
-  assert.equal(hits, 1); assert.deepEqual(await readdir(d), []);
-  srv.closeAllConnections(); await new Promise((r) => srv.close(r));
+// --- official-RPC fallback ---------------------------------------------------------------
+const hx = (n) => "0x" + n.toString(16);
+function mockRpc(o = {}) {
+  const st = { calls: [], head: 5000, ts0: 1800000000, chain: "0x1237", mode: "ok", codeCalls: 0, ...o };
+  const srv = http.createServer((req, res) => {
+    let body = ""; req.on("data", (c) => (body += c)); req.on("end", () => {
+      const q = JSON.parse(body), send = (code, b, h = {}) => { res.writeHead(code, { "content-type": "application/json", ...h }); res.end(typeof b === "string" ? b : JSON.stringify(b)); };
+      st.calls.push(q.method);
+      if (st.mode === "challenge") return send(403, "<title>Just a moment...</title>", { "content-type": "text/html", "cf-mitigated": "challenge" });
+      if (st.mode === "500") return send(500, { error: "x" });
+      const ok = (result) => send(200, { jsonrpc: "2.0", id: q.id, result });
+      if (q.method === "eth_chainId") return ok(st.chain);
+      if (q.method === "eth_blockNumber") return ok(hx(st.head));
+      if (q.method === "eth_gasPrice") return ok("0x1319290"); // 20,000,000 wei = 0.02 Gwei
+      if (q.method === "eth_getBlockByNumber") {
+        const n = parseInt(q.params[0], 16), txs = [{ from: A(1), to: A(0xa4b05), type: "0x6a" }];
+        if (n % 2 === 0) { txs.push({ from: A(2 + (n % 3)), to: A(500), type: "0x2" }); txs.push({ from: A(2), to: A(600 + (n % 2)), type: "0x2" }); }
+        return ok({ number: q.params[0], timestamp: hx(st.ts0 + Math.floor((n - 5000) / 4)), transactions: txs });
+      }
+      if (q.method === "eth_getCode") { st.codeCalls++; return ok(parseInt(q.params[0], 16) === 500 ? "0x6080" : "0x"); }
+      send(200, { jsonrpc: "2.0", id: q.id, error: { code: -32601, message: "no" } });
+    });
+  });
+  open.add(() => { srv.closeAllConnections(); srv.close(); });
+  return new Promise((ok) => srv.listen(0, "127.0.0.1", () => ok({ st, url: `http://127.0.0.1:${srv.address().port}/` })));
+}
+const blocked = (st = {}) => mockApi({}).then((m) => { m.st.fail = (p, s, u, send) => { s.blocked = (s.blocked || 0) + 1; send(403, "<title>Just a moment...</title>", { "content-type": "text/html", "cf-mitigated": "challenge" }); return true; }; return m; });
+
+test("Blockscout challenged once -> falls back to the RPC, never retries Blockscout, labels the data", async () => {
+  const m = await blocked(), r = await mockRpc(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  const logs = [];
+  await run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url, log: (x) => logs.push(x) });
+  assert.equal(m.st.blocked, 1, "exactly one probe request to Blockscout");
+  assert.equal(m.st.calls.length, 1);
+  assert.ok(logs.some((x) => /falling back to the official public RPC/.test(x)));
+  const meta = await read(d, "meta.json"), hourly = await read(d, "hourly.json"), top = await read(d, "top-contracts.json"), samples = await read(d, "samples.json"), daily = await read(d, "daily.json");
+  assert.equal(meta.source, "Robinhood Chain public RPC"); assert.equal(meta.sampleBlocks, 30);
+  assert.equal(hourly[0].source, "rpc"); assert.equal(hourly[0].gasGwei, 0.02); assert.equal(hourly[0].blockNumber, 5000);
+  assert.equal(hourly[0].totalAddresses, null); assert.equal(hourly[0].ethPrice, null);
+  assert.equal(samples[0].blocks, 30); assert.equal(samples[0].n, 30, "15 even blocks x 2 user txs; Arbitrum internal txs excluded");
+  assert.equal(samples[0].txPerBlock, 1);
+  assert.equal(top.isSample, true); assert.deepEqual(top.contracts.map((c) => c.address), [A(500)], "only addresses with code count as contracts");
+  assert.equal(daily[0].totalAddresses, null); assert.equal(daily[0].newAddresses, null); assert.equal(daily[0].blockHeight, 5000);
+  assert.equal(r.st.calls.filter((c) => c === "eth_getBlockByNumber").length, 30);
+  assert.equal(r.st.codeCalls, 2, "eth_getCode once per distinct receiving address (cached)");
+});
+
+test("RPC history: blocks per hour from consecutive snapshots, block height may not go backwards", async () => {
+  const m = await blocked(), r = await mockRpc(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  await run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url });
+  r.st.head = 5000 + 4 * 3600; r.st.ts0 += 0; // timestamps advance 1 s per 4 blocks -> 3600 s later
+  await run({ ...opts(m, d, "2026-12-18T11:07:00Z"), rpcUrl: r.url });
+  const h = await read(d, "hourly.json");
+  assert.equal(h.length, 2); assert.equal(h[1].blocksPerHour, 14400);
+  const before = await readFile(path.join(d, "hourly.json"), "utf8");
+  r.st.head = 4000;
+  await assert.rejects(run({ ...opts(m, d, "2026-12-18T12:07:00Z"), rpcUrl: r.url }), /went backwards/);
+  assert.equal(await readFile(path.join(d, "hourly.json"), "utf8"), before);
+});
+
+test("RPC also challenged / wrong chain / server errors: fails clearly, files untouched, challenge not retried", async () => {
+  const m = await blocked(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  let r = await mockRpc({ mode: "challenge" });
+  await assert.rejects(run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url }), /bot challenge/);
+  assert.equal(r.st.calls.length, 1); assert.deepEqual(await readdir(d), []);
+  r = await mockRpc({ chain: "0x1" });
+  await assert.rejects(run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url }), /expected 0x1237/);
+  r = await mockRpc({ mode: "500" });
+  await assert.rejects(run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url }), /HTTP 500/);
+  assert.equal(r.st.calls.length, 4, "1 try + 3 retries");
+  assert.deepEqual(await readdir(d), []);
+});
+
+test("Blockscout 5xx is not treated as a block: no RPC fallback", async () => {
+  const m = await mockApi(), r = await mockRpc(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  m.st.fail = (p, s, u, send) => { send(503, { message: "down" }); return true; };
+  await assert.rejects(run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url }), /503/);
+  assert.equal(r.st.calls.length, 0); assert.deepEqual(await readdir(d), []);
 });
 
 test("validation rejects a big drop in totals and an empty sample", async () => {

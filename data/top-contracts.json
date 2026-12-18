@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T23:05:12Z",
+  "updatedAt": "2026-12-18T23:28:40Z",
   "windowHours": 168,
   "isSample": true,
   "snapshots": 1,
@@ -8,62 +8,62 @@
     {
       "address": "0x00000000000000000000000000000000000a4b05",
       "name": "ArbOS",
-      "sampledTx": 224,
-      "sharePct": 22.4
-    },
-    {
-      "address": "0xe844701934d9c6085b292e428f41b911cc0b3872",
-      "name": "CompressedOracleV1",
-      "sampledTx": 82,
-      "sharePct": 8.2
+      "sampledTx": 284,
+      "sharePct": 28.4
     },
     {
       "address": "0x8876789976decbfcbbbe364623c63652db8c0904",
       "name": "UniversalRouter",
-      "sampledTx": 67,
-      "sharePct": 6.7
+      "sampledTx": 195,
+      "sharePct": 19.5
     },
     {
-      "address": "0x520ed467860d840ec6ca20f1dacb9c0fa5168aa7",
-      "name": null,
-      "sampledTx": 43,
-      "sharePct": 4.3
-    },
-    {
-      "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
-      "name": null,
-      "sampledTx": 40,
-      "sharePct": 4
+      "address": "0xe844701934d9c6085b292e428f41b911cc0b3872",
+      "name": "CompressedOracleV1",
+      "sampledTx": 47,
+      "sharePct": 4.7
     },
     {
       "address": "0x9103c9b187ce57b16d2e837e3bf1d141fa62bb33",
       "name": null,
-      "sampledTx": 37,
-      "sharePct": 3.7
+      "sampledTx": 34,
+      "sharePct": 3.4
     },
     {
-      "address": "0x30cda0abbc9e71b3aff517ce6c73a84640be316c",
+      "address": "0x6fd428537244e007c5ef538c03c83ccd410fcf70",
       "name": null,
-      "sampledTx": 30,
-      "sharePct": 3
+      "sampledTx": 24,
+      "sharePct": 2.4
     },
     {
       "address": "0x131cbfe00724f6754908a30f0e111f886fde9bd2",
       "name": null,
-      "sampledTx": 27,
-      "sharePct": 2.7
+      "sampledTx": 16,
+      "sharePct": 1.6
     },
     {
-      "address": "0x29d8d0a5c38716ebb4ae1786a46cf0ab74d480db",
+      "address": "0x30cda0abbc9e71b3aff517ce6c73a84640be316c",
       "name": null,
-      "sampledTx": 17,
-      "sharePct": 1.7
-    },
-    {
-      "address": "0x30a88bf894d1b806125a23ebf23d715496fd7102",
-      "name": "PythOracle",
       "sampledTx": 15,
       "sharePct": 1.5
+    },
+    {
+      "address": "0x1f371b194be3ff15a7baf9e3f92d92b8a7a63dec",
+      "name": "Token",
+      "sampledTx": 14,
+      "sharePct": 1.4
+    },
+    {
+      "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+      "name": "EntryPoint",
+      "sampledTx": 14,
+      "sharePct": 1.4
+    },
+    {
+      "address": "0x80114879f80d156c8003676557324c518babd194",
+      "name": "TradeExecutor",
+      "sampledTx": 13,
+      "sharePct": 1.3
     }
   ]
 }

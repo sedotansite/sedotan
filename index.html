@@ -387,6 +387,9 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 @media (max-width:640px){.kv>div{grid-template-columns:minmax(0,1fr);gap:2px}.dp{padding:18px 16px}}
 .dbtn,.dbk2,.pr{font-weight:600}
 .dmw{text-align:center;margin:14px 0 0}
+.tlg,.tlf{width:40px;height:40px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:var(--line);object-fit:cover}
+.tlf{display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--acc)}
+.pst .nv{font-size:16px;color:var(--mute);font-weight:600}.pst .rs2{font-size:12px;margin-top:2px}
 .dtb table{min-width:520px}
 .dp .pst{margin:0}
 .dp .msg{padding:18px 0}
@@ -605,6 +608,18 @@ en:{"n1":"Overview",
 "dSM":"Show more",
 "dSL":"Show less",
 "dRs":"Reason",
+"dKK":"Token",
+"dNFk":"Token not found on Blockscout.",
+"dSup":"Total supply",
+"dTrn":"Transfers",
+"dPr":"Price",
+"dMc":"Market cap",
+"dVo":"24h volume",
+"dNP":"Not available",
+"dNPr":"Blockscout does not provide this for this token.",
+"dTop":"Top holders",
+"dRec":"Recent transfers",
+"dEmH":"No holder data available.",
 "ogD":"Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).",
 "n6":"How it works",
 "thm":"Toggle theme",
@@ -850,6 +865,18 @@ zh:{"n1":"概览",
 "dSM":"展开",
 "dSL":"收起",
 "dRs":"原因",
+"dKK":"代币",
+"dNFk":"在 Blockscout 上未找到该代币。",
+"dSup":"总供应量",
+"dTrn":"转账次数",
+"dPr":"价格",
+"dMc":"市值",
+"dVo":"24 小时成交量",
+"dNP":"暂无",
+"dNPr":"Blockscout 未提供该代币的此项数据。",
+"dTop":"持有量排名前列",
+"dRec":"最近转账",
+"dEmH":"暂无持有者数据。",
 "ogD":"Sedotan 是一个免费的社区追踪器，利用 Blockscout 的公开数据实时展示 Robinhood Chain 动态，无需登录，无需钱包（非 Robinhood 官方网站）。",
 "n6":"运作方式",
 "thm":"切换主题",
@@ -1095,6 +1122,18 @@ es:{"n1":"Resumen",
 "dSM":"Mostrar más",
 "dSL":"Mostrar menos",
 "dRs":"Motivo",
+"dKK":"Token",
+"dNFk":"Token no encontrado en Blockscout.",
+"dSup":"Suministro total",
+"dTrn":"Transferencias",
+"dPr":"Precio",
+"dMc":"Capitalización de mercado",
+"dVo":"Volumen 24 h",
+"dNP":"No disponible",
+"dNPr":"Blockscout no ofrece este dato para este token.",
+"dTop":"Principales holders",
+"dRec":"Transferencias recientes",
+"dEmH":"No hay datos de holders.",
 "ogD":"Sedotan es un rastreador gratuito de la comunidad con datos públicos de Blockscout sobre la actividad de Robinhood Chain en vivo, sin inicio de sesión ni wallet (no es un sitio oficial de Robinhood).",
 "n6":"Cómo funciona",
 "thm":"Cambiar tema",
@@ -1340,6 +1379,18 @@ ar:{"n1":"نظرة عامة",
 "dSM":"عرض المزيد",
 "dSL":"عرض أقل",
 "dRs":"السبب",
+"dKK":"Token",
+"dNFk":"لم يتم العثور على الـ token في Blockscout.",
+"dSup":"إجمالي المعروض",
+"dTrn":"التحويلات",
+"dPr":"السعر",
+"dMc":"القيمة السوقية",
+"dVo":"حجم 24 ساعة",
+"dNP":"غير متاح",
+"dNPr":"لا يوفّر Blockscout هذه المعلومة لهذا الـ token.",
+"dTop":"أكبر الحائزين",
+"dRec":"أحدث التحويلات",
+"dEmH":"لا توجد بيانات عن الحائزين.",
 "ogD":"Sedotan متتبّع مجتمعي مجاني يعرض نشاط Robinhood Chain المباشر من بيانات Blockscout العامة، بلا تسجيل دخول وبلا محفظة (وليس موقعًا رسميًا لـ Robinhood).",
 "n6":"كيف يعمل",
 "thm":"تبديل المظهر",
@@ -1585,6 +1636,18 @@ ru:{"n1":"Обзор",
 "dSM":"Показать больше",
 "dSL":"Свернуть",
 "dRs":"Причина",
+"dKK":"Токен",
+"dNFk":"Токен не найден в Blockscout.",
+"dSup":"Общее предложение",
+"dTrn":"Переводы",
+"dPr":"Цена",
+"dMc":"Рыночная капитализация",
+"dVo":"Объём за 24 ч",
+"dNP":"Недоступно",
+"dNPr":"Blockscout не предоставляет эти данные для этого токена.",
+"dTop":"Крупнейшие держатели",
+"dRec":"Последние переводы",
+"dEmH":"Нет данных о держателях.",
 "ogD":"Sedotan — бесплатный общественный трекер активности Robinhood Chain на публичных данных Blockscout, без входа и без кошелька (это не официальный сайт Robinhood).",
 "n6":"Как это работает",
 "thm":"Сменить тему",
@@ -1830,6 +1893,18 @@ ja:{"n1":"概要",
 "dSM":"もっと見る",
 "dSL":"閉じる",
 "dRs":"理由",
+"dKK":"トークン",
+"dNFk":"Blockscout にこのトークンが見つかりません。",
+"dSup":"総供給量",
+"dTrn":"転送数",
+"dPr":"価格",
+"dMc":"時価総額",
+"dVo":"24時間取引量",
+"dNP":"利用不可",
+"dNPr":"Blockscout はこのトークンについてこの情報を提供していません。",
+"dTop":"上位保有者",
+"dRec":"最近の転送",
+"dEmH":"保有者のデータがありません。",
 "ogD":"Sedotan は、Blockscout の公開データで Robinhood Chain のライブ動向を確認できる、無料のコミュニティ運営トラッカーです。ログインもウォレットも不要です（Robinhood の公式サイトではありません）。",
 "n6":"しくみ",
 "thm":"テーマを切り替え",
@@ -2075,6 +2150,18 @@ ko:{"n1":"개요",
 "dSM":"더 보기",
 "dSL":"접기",
 "dRs":"사유",
+"dKK":"토큰",
+"dNFk":"Blockscout에서 이 토큰을 찾을 수 없습니다.",
+"dSup":"총 공급량",
+"dTrn":"전송 수",
+"dPr":"가격",
+"dMc":"시가총액",
+"dVo":"24시간 거래량",
+"dNP":"제공되지 않음",
+"dNPr":"Blockscout가 이 토큰에 대해 이 정보를 제공하지 않습니다.",
+"dTop":"상위 보유자",
+"dRec":"최근 전송",
+"dEmH":"보유자 데이터가 없습니다.",
 "ogD":"Sedotan은 Blockscout의 공개 데이터로 Robinhood Chain 활동을 실시간으로 보여 주는 무료 커뮤니티 트래커이며, 로그인도 지갑도 필요 없습니다(Robinhood 공식 사이트가 아닙니다).",
 "n6":"작동 방식",
 "thm":"테마 전환",
@@ -2320,6 +2407,18 @@ vi:{"n1":"Tổng quan",
 "dSM":"Xem thêm",
 "dSL":"Thu gọn",
 "dRs":"Lý do",
+"dKK":"Token",
+"dNFk":"Không tìm thấy token trên Blockscout.",
+"dSup":"Tổng cung",
+"dTrn":"Số lần chuyển",
+"dPr":"Giá",
+"dMc":"Vốn hóa thị trường",
+"dVo":"Khối lượng 24 giờ",
+"dNP":"Không có",
+"dNPr":"Blockscout không cung cấp thông tin này cho token này.",
+"dTop":"Holder lớn nhất",
+"dRec":"Chuyển gần đây",
+"dEmH":"Không có dữ liệu holder.",
 "ogD":"Sedotan là công cụ theo dõi cộng đồng miễn phí, hiển thị hoạt động trực tiếp của Robinhood Chain từ dữ liệu công khai của Blockscout, không cần đăng nhập, không cần ví (không phải trang chính thức của Robinhood).",
 "n6":"Cách hoạt động",
 "thm":"Đổi giao diện",
@@ -2565,6 +2664,18 @@ tr:{"n1":"Genel Bakış",
 "dSM":"Daha fazla göster",
 "dSL":"Daha az göster",
 "dRs":"Neden",
+"dKK":"Token",
+"dNFk":"Token Blockscout’ta bulunamadı.",
+"dSup":"Toplam arz",
+"dTrn":"Transferler",
+"dPr":"Fiyat",
+"dMc":"Piyasa değeri",
+"dVo":"24 saatlik hacim",
+"dNP":"Mevcut değil",
+"dNPr":"Blockscout bu token için bu bilgiyi sağlamıyor.",
+"dTop":"En büyük sahipler",
+"dRec":"Son transferler",
+"dEmH":"Sahip verisi yok.",
 "ogD":"Sedotan, Blockscout’un herkese açık verileriyle Robinhood Chain etkinliğini canlı gösteren, giriş ve cüzdan gerektirmeyen ücretsiz bir topluluk takipçisidir (resmî bir Robinhood sitesi değildir).",
 "n6":"Nasıl çalışır",
 "thm":"Temayı değiştir",
@@ -2785,7 +2896,7 @@ var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el
 function td(x){return"<td>"+x+"</td>"}
 function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(lnk("/block/"+esc(b.height),"#"+nf.format(b.height))))+td(esc(ago(b.timestamp)))+td(c==null?t("na"):lt(nf.format(c)))})}
 function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx")))+td(lt(esc(x.method||"—")))+td(esc(ago(x.timestamp)))+td(lt(eth(x.value)))})}
-function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(lnk("/token/"+esc(a),"<bdi>"+esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")+"</bdi>")+(a?cpBtn(a,t("cpTk")):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?lt(nf.format(+(x.holders_count!=null?x.holders_count:x.holders))):t("na"))+td(lt(esc(x.type||"ERC-20")))})}
+function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(tkl(a,"<bdi>"+esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")+"</bdi>")+(a?cpBtn(a,t("cpTk")):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?lt(nf.format(+(x.holders_count!=null?x.holders_count:x.holders))):t("na"))+td(lt(esc(x.type||"ERC-20")))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,XL,blOk=false,pAn=true;
 function loadBlocks(){blOk=false;return ld("/blocks",function(){return B},function(v){B=v},rB,"u3",function(it){BL=it;blOk=true}).then(function(){refresh(true);heroStats();if(BL===undefined)BL=null;drawPulse();if(blOk)stamp("u6")})}
@@ -2878,7 +2989,7 @@ function vh(h){return typeof h==="string"&&HX.test(h)?h:""}
 function il(p,x){return'<a href="#/'+p+'">'+x+'</a>'}
 function txl(h,x){return vh(h)?il("tx/"+h,x):x}
 function adl(h,x){return va(h)?il("address/"+h,x):x}
-function tkl(h,x){return va(h)?lnk("/token/"+h,x):x}
+function tkl(h,x){return va(h)?il("token/"+h,x):x}
 function bkl(n,x){return NUM.test(String(n))?lnk("/block/"+n,x):x}
 function lA(o,cp){var h=va(o&&typeof o==="object"?(o.hash||o.address_hash||o.address):o);if(!h)return"—";
   var nm=o&&typeof o==="object"&&typeof o.name==="string"&&o.name?o.name:"";
@@ -2963,8 +3074,35 @@ PG.tx=function(h){var open=false;return{head:function(){$("dk").textContent=t("d
     {ti:"tt",sk:3,load:function(){return cget("/transactions/"+h+"/token-transfers")},n4:function(){return{items:[]}},
       render:function(j){var l=(j&&Array.isArray(j.items)?j.items:[]).slice(0,50);if(!l.length)return'<p class="msg">'+t("dEmR")+'</p>';
         return tbl(t("tt"),["dFrom","dTo","dAmt","ck"],l.map(function(x){return[lA(x.from),lA(x.to),amt(x),tkName(x.token)]}))+(j.next_page_params?'<p class="pnote">'+vbl("/tx/"+h)+'</p>':"")}}]}};
+var ccK="",cc2=null;
+function fc(v,d){var b=bi(v);if(b===null)return null;var dd=/^\d+$/.test(String(d))&&+d<=78?+d:0,s=10n**BigInt(dd),n=Number(b/s)+Number(b%s)/Number(s);if(!isFinite(n))return null;
+  if(ccK!==LOC){try{cc2=new Intl.NumberFormat(LOC,{notation:"compact",maximumFractionDigits:2})}catch(e){cc2=nf}ccK=LOC}return cc2.format(n)}
+function usdF(v,compact){var n=parseFloat(v);if(!isFinite(n))return null;var o={style:"currency",currency:"USD"};if(compact){o.notation="compact";o.maximumFractionDigits=2}else if(Math.abs(n)<.01&&n!==0)o.maximumSignificantDigits=4;
+  try{return new Intl.NumberFormat(L==="ar"?"en-US":LOC,o).format(n)}catch(e){return null}}
+function tcard(lab,val,title){return'<div><small>'+lab+'</small>'+(val===null||val===undefined?'<b class="nv">'+t("dNP")+'</b><small class="rs2">'+t("dNPr")+'</small>':'<b'+(title?' title="'+esc(title)+'"':'')+'>'+val+'</b>')+'</div>'}
+function pctOf(v,sup){var a=bi(v),b=bi(sup);if(a===null||b===null||b<=0n)return null;return dec(Number(a*10000n/b)/100,2)+"%"}
+function holdAmt(v,tk){var dc=tk&&/^\d+$/.test(String(tk.decimals))?tk.decimals:0,s=fu(v,dc,6);return s===null?t("na"):lt(esc(s))}
+PG.token=function(a){return{head:function(){var d=pg.info,nm=d&&typeof d.name==="string"&&d.name?d.name:"",sy=d&&typeof d.symbol==="string"&&d.symbol?d.symbol:"",
+      ic=d&&typeof d.icon_url==="string"&&/^https:\/\//i.test(d.icon_url)?d.icon_url:"",f=(sy||nm||"?").charAt(0).toUpperCase();
+    $("dk").textContent=t("dKK")+(d&&d.type?" · "+d.type:"");
+    $("dh").innerHTML=(d?(ic?'<img class="tlg" src="'+esc(ic)+'" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" data-f="'+esc(f)+'">':'<span class="tlf" aria-hidden="true">'+esc(f)+'</span>'):"")+(nm||sy?"<bdi>"+esc(nm||sy)+(nm&&sy?" ("+esc(sy)+")":"")+"</bdi>":lt(esc(sh(a))));
+    $("dhx").innerHTML=hxrow(a,t("cpTk"))+'<div class="dact">'+vbl("/token/"+a)+(va(a)?il("address/"+a,t("dKA")):"")+'</div>';
+    document.title=(nm||sy?(nm||sy)+(nm&&sy?" ("+sy+")":""):t("dKK")+" "+sh(a))+" – Sedotan"},
+  panels:[{sk:3,load:function(){return Promise.all([cget("/tokens/"+a),cget("/tokens/"+a+"/counters").catch(function(){return null})]).then(function(x){return{d:x[0]||{},c:x[1]}})},
+      n4:function(){return{nf:1}},done:function(x){if(x.d&&!x.nf){pg.info=x.d;pg.head()}},
+      render:function(x){if(x.nf)return'<p class="msg">'+t("dNFk")+' <button class="dbk2" type="button">'+t("dBk")+'</button></p>';var d=x.d,c=x.c||{};
+        var sup=fc(d.total_supply,d.decimals),hol=d.holders_count!=null?d.holders_count:(d.holders!=null?d.holders:(c.token_holders_count!=null?c.token_holders_count:null)),
+          tr=c.transfers_count!=null?c.transfers_count:null,pr=usdF(d.exchange_rate),mc=usdF(d.circulating_market_cap,1),vo=usdF(d.volume_24h,1);
+        return'<div class="pst">'+tcard(t("dSup"),sup===null?null:lt(esc(sup)),fu(d.total_supply,/^\d+$/.test(String(d.decimals))?d.decimals:0,18))+tcard(t("cho"),bi(hol)===null?null:cnt(hol))+tcard(t("dTrn"),bi(tr)===null?null:cnt(tr))+tcard(t("dPr"),pr===null?null:lt(esc(pr)))+tcard(t("dMc"),mc===null?null:lt(esc(mc)))+tcard(t("dVo"),vo===null?null:lt(esc(vo)))+'</div>'}},
+    {ti:"dTop",sk:4,load:function(){return Promise.all([cget("/tokens/"+a+"/holders"),cget("/tokens/"+a).catch(function(){return null})]).then(function(x){return{j:x[0],d:x[1]}})},n4:function(){return{j:{items:[]}}},
+      render:function(x){var l=(x.j&&Array.isArray(x.j.items)?x.j.items:[]).slice(0,10),d=x.d||pg.info||{};if(!l.length)return'<p class="msg">'+t("dEmH")+'</p>';
+        return tbl(t("dTop"),["dKA","dAmt","wc3"],l.map(function(h){var p=pctOf(h.value,d.total_supply);return[lA(h.address||h),holdAmt(h.value,d),p===null?"—":lt(esc(p))]}))}},
+    {ti:"dRec",sk:5,load:function(){return cget("/tokens/"+a+"/transfers")},n4:function(){return{items:[]}},
+      render:function(j){var l=(j&&Array.isArray(j.items)?j.items:[]).slice(0,20);if(!l.length)return'<p class="msg">'+t("dEmR")+'</p>';
+        return tbl(t("dRec"),["ch","ct","dFrom","dTo","dAmt"],l.map(function(x){var h=vh(x.transaction_hash||x.tx_hash);
+          return[h?lt(txl(h,esc(sh(h)))):"—",esc(ag2(x.timestamp)),lA(x.from),lA(x.to),amt(x.token?x:Object.assign({},x,{token:pg.info||{}}))]}))+(j.next_page_params?'<p class="pnote">'+vbl("/token/"+a)+'</p>':"")}}]}};
 /* routing */
-function parseRoute(){var h=location.hash,m=/^#\/(address|tx)\/([^\/?#]+)\/?$/i.exec(h);
+function parseRoute(){var h=location.hash,m=/^#\/(address|tx|token)\/([^\/?#]+)\/?$/i.exec(h);
   if(m){var k=m[1].toLowerCase(),id=m[2];try{id=decodeURIComponent(id)}catch(e){}
     var ok=k==="tx"?HX.test(id):AD.test(id);return{k:k,id:id,bad:!ok}}
   if(/^#\/?$/.test(h)||h==="#/?"||h==="")return null;

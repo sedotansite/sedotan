@@ -304,12 +304,11 @@ export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodc
   // Each source gets exactly one light probe (/stats). A refusal (bad key, 402/429, chain unsupported, 403/challenge) is logged and
   // the next source is tried; nothing is written until a source has delivered a complete, valid snapshot.
   let statsJson = null, sourceName = null;
-  const fall = (e) => e.challenge || e.auth || e.status === 403 || e.status === 404;
   if (apiKey) {
     const g = makeClient({ api: gatewayApi, apiKey, maxRequests, gapMs, retryMs, retries: 2, log });
     try { const j = await g.get("/stats", { probe: true }); parseStats(j); statsJson = j; c = g; sourceName = "Blockscout API (api.blockscout.com, chain 4663)"; }
     catch (e) {
-      if (!(fall(e) || /^\/stats:/.test(e.message))) throw e;
+      // any failure of the gateway probe (refusal, outage, unexpected shape) moves on to the next source
       log(`Blockscout API gateway unusable: ${e.message}; trying the public Blockscout host`);
     }
   } else log("BLOCKSCOUT_API_KEY not set; skipping the Blockscout API gateway");

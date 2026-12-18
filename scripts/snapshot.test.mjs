@@ -181,6 +181,7 @@ const gw = async (mode) => { const g = await mockApi(); g.st.credits = 99000; g.
   if (mode === "402") { send(402, { error: "Featured chain 4663 requires one of the following plans", source: "internal" }); return true; }
   if (mode === "429") { send(429, { error: "credits exhausted", source: "internal" }); return true; }
   if (mode === "404") { send(404, { error: "chain not supported", source: "internal" }); return true; }
+  if (mode === "500") { send(500, { error: "boom" }); return true; }
   if (mode === "shape" && p === "/stats") { send(200, { unexpected: true }); return true; }
   return false; }; return g; };
 const keyed = (g, m, d, now, extra = {}) => { const logs = []; return { logs, o: { ...opts(m, d, now), gatewayApi: g.api, apiKey: KEY, log: (x) => logs.push(x), ...extra } }; };
@@ -203,7 +204,7 @@ test("API key: at most 30 requests per run, sample stops early", async () => {
   assert.equal(g.st.calls.length, 30);
 });
 
-for (const mode of ["401", "402", "429", "404", "shape"]) test(`API key: gateway ${mode} -> clear message, falls back to the public host, key not leaked`, async () => {
+for (const mode of ["401", "402", "429", "404", "shape", "500"]) test(`API key: gateway ${mode} -> clear message, falls back to the public host, key not leaked`, async () => {
   const g = await gw(mode), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
   const { logs, o } = keyed(g, m, d, "2026-12-18T10:07:00Z"); await run(o);
   const l = logs.join("\n");
@@ -212,7 +213,7 @@ for (const mode of ["401", "402", "429", "404", "shape"]) test(`API key: gateway
   if (mode === "402") assert.match(l, /HTTP 402.*credits exhausted/);
   if (mode === "429") assert.match(l, /HTTP 429.*credits exhausted/);
   if (mode === "404") assert.match(l, /chain 4663 or this route is not available/);
-  assert.equal(g.st.calls.length, 1, "one probe only, no retries on a refusal");
+  assert.equal(g.st.calls.length, mode === "500" ? 3 : 1, "one probe only on a refusal; a 5xx gets the normal 2 retries");
   assert.equal((await read(d, "meta.json")).source, "Blockscout"); assert.ok(!l.includes("SECRETKEY")); await noKey(d);
 });
 

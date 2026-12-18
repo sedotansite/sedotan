@@ -10,12 +10,20 @@ A free, public tracker of [Robinhood Chain](https://docs.robinhood.com/chain) ac
 
 - A single static `index.html` with inline CSS and JavaScript. No framework, no build step, no analytics, no tracking.
 - Available in 9 languages (English, 简体中文, Español, العربية, Русский, 日本語, 한국어, Tiếng Việt, Türkçe). Translations were made with AI and may need review by native speakers.
+- **Fonts are self-hosted.** Sora and DM Sans are served from `fonts/` (woff2, `latin` and `latin-ext` subsets, only the weights the site uses), so visiting the site sends nothing to Google. Both fonts are licensed under the SIL Open Font License 1.1; the license texts are in `fonts/OFL-Sora.txt` and `fonts/OFL-DM-Sans.txt`. The files come from the npm packages `@fontsource/sora` and `@fontsource/dm-sans`. These fonts have no separate Vietnamese subset, so Vietnamese letters with stacked diacritics use the system fallback fonts.
+- **Translations are loaded on demand.** English is embedded in `index.html` (default language, search engines, fallback). The other eight languages live in `i18n/<code>.json` (`zh`, `es`, `ar`, `ru`, `ja`, `ko`, `vi`, `tr`) and are fetched once, only when the language is chosen or stored in `localStorage` (`sedotan.lang`). If a file cannot be loaded the current language stays and a small notice appears next to the language button.
 - The only data stored in your browser (localStorage) is your saved addresses and your language choice.
 - Hosted on GitHub Pages; the custom domain is set in `CNAME`.
 
+## Editing translations
+
+1. Add or change the English text in the `T.en` object in `index.html`, and the same keys in every `i18n/*.json`.
+2. Run `node scripts/check-i18n.mjs`. It reports missing keys, extra keys, non-string values and `{placeholder}` mismatches in every language file (exit code 1 on any problem). It also runs in `node --test scripts/i18n.test.mjs`.
+3. **Bump `I18N_V`** (a single constant at the top of the head script in `index.html`) whenever any `i18n/*.json` file changes. It is added to the file URLs (`i18n/es.json?v=1`) so browsers do not keep serving an old translation from their cache.
+
 ## Run locally
 
-Serve the folder with any static server, e.g. `python3 -m http.server`. (Opening `index.html` directly works, except that Trends needs `fetch` of `data/*.json`, which browsers block on `file://`.)
+Serve the folder with any static server, e.g. `python3 -m http.server`. Opening `index.html` directly from disk shows English only: browsers block `fetch` on `file://`, which the translation files and Trends (`data/*.json`) need.
 
 ## Hourly snapshots and open data
 

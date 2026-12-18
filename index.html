@@ -359,6 +359,7 @@ html:lang(ar) .fg h3,html:lang(ar) .csum small{text-transform:none}
 [dir=rtl] .num,[dir=rtl] .hst dd{unicode-bidi:plaintext;text-align:right}
 [dir=rtl] th,[dir=rtl] td{text-align:right}
 [dir=rtl] .pst b{unicode-bidi:plaintext;text-align:right}
+.wsub{font-weight:600;margin:6px 0 4px}.wtb table{min-width:0}.wtb th,.wtb td{padding-inline:8px}.wtb th:first-child,.wtb td:first-child{white-space:normal;overflow-wrap:anywhere;padding-inline-start:0}.wtb th:not(:first-child),.wtb td:not(:first-child){white-space:nowrap;width:1%}
 </style>
 </head>
 <body>
@@ -399,6 +400,7 @@ html:lang(ar) .fg h3,html:lang(ar) .csum small{text-transform:none}
 <section class="s rv" id="grafik"><h2 data-t="s2"></h2><p class="hint"><span data-t="s2h"></span><span class="upd" id="u2"></span></p>
 <div class="card" style="padding:18px"><div class="tabs" role="group"><button data-d="7" aria-pressed="false" data-t="d7"></button><button data-d="14" aria-pressed="false" data-t="d14"></button><button data-d="30" aria-pressed="true" data-t="d30"></button></div><div id="chart"></div><p class="legend"><span><i></i><b data-t="lg1"></b></span><span><i class="ln"></i><b data-t="lg2"></b></span></p><div class="csum" id="csum" aria-live="polite"></div></div></section>
 <section class="s rv" id="pulse"><h2 data-t="pT"></h2><p class="hint"><span data-t="pH"></span><span class="upd" id="u6"></span></p><div class="card pulse" id="pulsebox"></div></section>
+<section class="s rv" id="active"><h2 data-t="wT"></h2><p class="hint"><span data-t="wH"></span><span class="upd" id="u7"></span></p><div class="card pulse wbox" id="wbox"></div></section>
 <section class="s rv" id="aktivitas"><h2 data-t="s3"></h2><p class="hint"><span data-t="s3h"></span><span class="upd" id="u3"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="blocks"></div></div></section>
 <section class="s rv" id="transaksi"><h2 data-t="s4"></h2><p class="hint"><span data-t="s4h"></span><span class="upd" id="u4"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="txs"></div></div></section>
 <section class="s rv" id="token"><h2 data-t="s5"></h2><p class="hint"><span data-t="s5h"></span><span class="upd" id="u5"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="toks"></div></div></section>
@@ -422,8 +424,8 @@ lpick(lload());
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var T={
 en:{"n1":"Overview",
-"q5":"Why aren’t active wallets, new wallets or protocol rankings shown?",
-"a5":"Those metrics need a dedicated indexing service that recomputes transaction history. Blockscout’s public summary does not include them, and Sedotan does not show estimated numbers.",
+"q5":"Why aren’t new wallets or protocol rankings shown?",
+"a5":"Active wallets appear only for a short sample of recent transactions (see “Who is active right now”). New wallets, daily active wallets and protocol rankings need a dedicated indexing service that recomputes transaction history. Blockscout’s public summary does not include them, and Sedotan does not show estimated numbers.",
 "fAbout":"A community tracker for public Robinhood Chain data. Read-only, no wallet needed.",
 "fNav":"Explore",
 "fRes":"Resources",
@@ -599,6 +601,21 @@ en:{"n1":"Overview",
 "pn2":"Timestamps are in whole seconds and the window is short, so treat the interval as a rough estimate.",
 "pn3":"{n} blocks had no transaction count and are left out of the average.",
 "pnt":"Each bar is one block and its height is the number of transactions in that block. Bars are evenly spaced and do not show exact timing. Source: Blockscout, the latest {n} blocks (#{a} to #{b}). Values describe this sample only and are not a health rating.",
+"wT":"Who is active right now",
+"wH":"Wallet activity in the latest transactions, calculated in your browser from Blockscout data.",
+"wl1":"Active wallets in sample",
+"wl2":"Transactions in sample",
+"wl3":"Transactions per wallet",
+"wl4":"Time covered",
+"wsub":"Busiest contracts",
+"wc1":"Contract",
+"wc2":"Transactions",
+"wc3":"Share",
+"wNone":"No contract transactions in this sample.",
+"wFew":"Blockscout returned only {n} usable transactions. At least 10 are needed.",
+"wNote":"Calculated from the {n} most recent transactions returned by Blockscout, so it only describes a short time window, not daily or all-time totals. Source: Blockscout.",
+"cpCt":"Copy contract address",
+"wMin":" min",
 "fvH":"Saved addresses",
 "fvS":"Stored only in this browser. Never sent anywhere.",
 "fvN":"No saved addresses yet. Search an address, then choose Save.",
@@ -610,8 +627,8 @@ en:{"n1":"Overview",
 "kTx":"Transaction",
 "kBl":"Block"},
 zh:{"n1":"概览",
-"q5":"为什么不显示活跃钱包、新增钱包或协议排名？",
-"a5":"这些指标需要专门的索引服务来重新计算交易历史。Blockscout 的公开摘要不包含这些数据，Sedotan 也不会显示估算数字。",
+"q5":"为什么不显示新增钱包或协议排名？",
+"a5":"活跃钱包仅根据一小段最新交易样本显示（见“现在谁最活跃”）。新增钱包、每日活跃钱包和协议排名需要专门的索引服务来重新计算交易历史。Blockscout 的公开摘要不包含这些数据，Sedotan 也不会显示估算数字。",
 "fAbout":"Robinhood Chain 公开数据的社区追踪器。只读，无需钱包。",
 "fNav":"浏览",
 "fRes":"资源",
@@ -787,6 +804,21 @@ zh:{"n1":"概览",
 "pn2":"时间戳精确到整秒且时间窗口较短，请将该间隔视为粗略估计。",
 "pn3":"有 {n} 个区块没有交易数，已从平均值中剔除。",
 "pnt":"每根柱子代表一个区块，高度为该区块的交易数。柱子等距排列，不代表精确的时间。来源：Blockscout，最新 {n} 个区块（#{a} 至 #{b}）。数值仅描述此样本，不构成健康评级。",
+"wT":"现在谁最活跃",
+"wH":"根据最新交易统计的钱包活动，数据来自 Blockscout，在你的浏览器中计算。",
+"wl1":"样本中的活跃钱包",
+"wl2":"样本中的交易",
+"wl3":"每个钱包的交易数",
+"wl4":"覆盖时间",
+"wsub":"最繁忙的合约",
+"wc1":"合约",
+"wc2":"交易",
+"wc3":"占比",
+"wNone":"此样本中没有合约交易。",
+"wFew":"Blockscout 仅返回了 {n} 笔可用交易，至少需要 10 笔。",
+"wNote":"根据 Blockscout 返回的最近 {n} 笔交易计算，因此只反映很短的时间窗口，不代表每日或历史总量。来源：Blockscout。",
+"cpCt":"复制合约地址",
+"wMin":" 分钟",
 "fvH":"已保存的地址",
 "fvS":"仅保存在此浏览器中，不会发送到任何地方。",
 "fvN":"还没有保存的地址。搜索一个地址，然后点击保存。",
@@ -798,8 +830,8 @@ zh:{"n1":"概览",
 "kTx":"交易",
 "kBl":"区块"},
 es:{"n1":"Resumen",
-"q5":"¿Por qué no se muestran las wallets activas, las wallets nuevas ni los rankings de protocolos?",
-"a5":"Esas métricas requieren un servicio de indexación dedicado que recalcule el historial de transacciones. El resumen público de Blockscout no las incluye, y Sedotan no muestra cifras estimadas.",
+"q5":"¿Por qué no se muestran las wallets nuevas ni los rankings de protocolos?",
+"a5":"Las wallets activas solo aparecen para una muestra corta de transacciones recientes (consulta «Quién está activo ahora»). Las wallets nuevas, las wallets activas diarias y los rankings de protocolos requieren un servicio de indexación dedicado que recalcule el historial de transacciones. El resumen público de Blockscout no los incluye y Sedotan no muestra cifras estimadas.",
 "fAbout":"Un rastreador comunitario de datos públicos de Robinhood Chain. Solo lectura, sin necesidad de wallet.",
 "fNav":"Explorar",
 "fRes":"Recursos",
@@ -975,6 +1007,21 @@ es:{"n1":"Resumen",
 "pn2":"Las marcas de tiempo están en segundos enteros y la ventana es corta, así que toma el intervalo como una estimación aproximada.",
 "pn3":"{n} bloques no tenían número de transacciones y se dejan fuera del promedio.",
 "pnt":"Cada barra es un bloque y su altura es el número de transacciones de ese bloque. Las barras están igualmente espaciadas y no muestran el momento exacto. Fuente: Blockscout, los últimos {n} bloques (#{a} a #{b}). Los valores describen solo esta muestra y no son una calificación de salud.",
+"wT":"Quién está activo ahora",
+"wH":"Actividad de wallets en las últimas transacciones, calculada en tu navegador con datos de Blockscout.",
+"wl1":"Wallets activas en la muestra",
+"wl2":"Transacciones en la muestra",
+"wl3":"Transacciones por wallet",
+"wl4":"Tiempo cubierto",
+"wsub":"Contratos más activos",
+"wc1":"Contrato",
+"wc2":"Transacciones",
+"wc3":"Porcentaje",
+"wNone":"No hay transacciones de contratos en esta muestra.",
+"wFew":"Blockscout solo devolvió {n} transacciones utilizables. Se necesitan al menos 10.",
+"wNote":"Calculado a partir de las {n} transacciones más recientes que devuelve Blockscout, así que solo describe una ventana de tiempo corta, no totales diarios ni históricos. Fuente: Blockscout.",
+"cpCt":"Copiar dirección del contrato",
+"wMin":" min",
 "fvH":"Direcciones guardadas",
 "fvS":"Se guardan solo en este navegador. Nunca se envían a ningún sitio.",
 "fvN":"Aún no hay direcciones guardadas. Busca una dirección y elige Guardar.",
@@ -986,8 +1033,8 @@ es:{"n1":"Resumen",
 "kTx":"Transacción",
 "kBl":"Bloque"},
 ar:{"n1":"نظرة عامة",
-"q5":"لماذا لا تُعرض المحافظ النشطة أو المحافظ الجديدة أو ترتيب البروتوكولات؟",
-"a5":"تتطلب هذه المؤشرات خدمة فهرسة مخصصة تعيد احتساب سجل المعاملات. الملخص العام في Blockscout لا يتضمنها، ولا يعرض Sedotan أرقامًا تقديرية.",
+"q5":"لماذا لا تُعرض المحافظ الجديدة أو ترتيب البروتوكولات؟",
+"a5":"تظهر المحافظ النشطة لعيّنة قصيرة فقط من أحدث المعاملات (انظر «من النشط الآن»). أما المحافظ الجديدة والمحافظ النشطة يوميًا وترتيب البروتوكولات فتحتاج إلى خدمة فهرسة مخصصة تعيد حساب سجل المعاملات. لا يتضمنها الملخص العام لـ Blockscout، ولا يعرض Sedotan أرقامًا تقديرية.",
 "fAbout":"متتبّع مجتمعي لبيانات Robinhood Chain العامة. للقراءة فقط ولا يحتاج إلى محفظة.",
 "fNav":"استكشف",
 "fRes":"مصادر",
@@ -1163,6 +1210,21 @@ ar:{"n1":"نظرة عامة",
 "pn2":"الطوابع الزمنية بالثواني الكاملة والنافذة قصيرة، لذا اعتبر الفاصل تقديرًا تقريبيًا.",
 "pn3":"عدد الكتل التي لا تتوفر لها أعداد المعاملات: {n}، وقد استُبعدت من المتوسط.",
 "pnt":"كل عمود يمثّل كتلة واحدة، وارتفاعه هو عدد المعاملات في تلك الكتلة. الأعمدة متباعدة بالتساوي ولا تعرض التوقيت الدقيق. المصدر: Blockscout، أحدث الكتل (العدد: {n}، من #{a} إلى #{b}). القيم تصف هذه العيّنة فقط وليست تقييمًا لصحة الشبكة.",
+"wT":"من النشط الآن",
+"wH":"نشاط المحافظ في أحدث المعاملات، يُحسب في متصفحك من بيانات Blockscout.",
+"wl1":"المحافظ النشطة في العيّنة",
+"wl2":"المعاملات في العيّنة",
+"wl3":"المعاملات لكل محفظة",
+"wl4":"المدة التي تغطيها العيّنة",
+"wsub":"أكثر العقود نشاطًا",
+"wc1":"العقد",
+"wc2":"المعاملات",
+"wc3":"النسبة",
+"wNone":"لا توجد معاملات عقود في هذه العيّنة.",
+"wFew":"أعاد Blockscout {n} معاملة صالحة فقط، ويلزم 10 على الأقل.",
+"wNote":"تُحسب من أحدث {n} معاملة أعادها Blockscout، لذا فهي تصف نافذة زمنية قصيرة فقط وليست إجمالي اليوم أو الإجمالي التاريخي. المصدر: Blockscout.",
+"cpCt":"نسخ عنوان العقد",
+"wMin":" د",
 "fvH":"العناوين المحفوظة",
 "fvS":"تُحفظ في هذا المتصفح فقط ولا تُرسل إلى أي مكان.",
 "fvN":"لا توجد عناوين محفوظة بعد. ابحث عن عنوان ثم اختر حفظ.",
@@ -1174,8 +1236,8 @@ ar:{"n1":"نظرة عامة",
 "kTx":"معاملة",
 "kBl":"كتلة"},
 ru:{"n1":"Обзор",
-"q5":"Почему не показаны активные кошельки, новые кошельки и рейтинги протоколов?",
-"a5":"Для таких метрик нужен отдельный сервис индексации, который пересчитывает историю транзакций. В публичной сводке Blockscout их нет, а Sedotan не показывает оценочные цифры.",
+"q5":"Почему не показаны новые кошельки и рейтинги протоколов?",
+"a5":"Активные кошельки показаны только для короткой выборки последних транзакций (см. «Кто активен прямо сейчас»). Для новых кошельков, ежедневно активных кошельков и рейтингов протоколов нужен отдельный сервис индексации, который пересчитывает историю транзакций. В публичной сводке Blockscout этих данных нет, а Sedotan не показывает приблизительные числа.",
 "fAbout":"Общественный трекер публичных данных Robinhood Chain. Только чтение, кошелёк не нужен.",
 "fNav":"Разделы",
 "fRes":"Ресурсы",
@@ -1351,6 +1413,21 @@ ru:{"n1":"Обзор",
 "pn2":"Отметки времени указаны в целых секундах, а окно короткое, поэтому считайте интервал грубой оценкой.",
 "pn3":"Блоков без числа транзакций: {n}. Они не учтены в среднем значении.",
 "pnt":"Каждый столбец — один блок, а его высота — число транзакций в этом блоке. Столбцы расположены равномерно и не показывают точное время. Источник: Blockscout, последние блоки (всего: {n}; с #{a} по #{b}). Значения описывают только эту выборку и не являются оценкой состояния сети.",
+"wT":"Кто активен прямо сейчас",
+"wH":"Активность кошельков по последним транзакциям: расчёт выполняется в вашем браузере по данным Blockscout.",
+"wl1":"Активные кошельки в выборке",
+"wl2":"Транзакции в выборке",
+"wl3":"Транзакций на кошелёк",
+"wl4":"Охваченный период",
+"wsub":"Самые загруженные контракты",
+"wc1":"Контракт",
+"wc2":"Транзакции",
+"wc3":"Доля",
+"wNone":"В этой выборке нет транзакций с контрактами.",
+"wFew":"Blockscout вернул только {n} подходящих транзакций. Нужно не менее 10.",
+"wNote":"Рассчитано по {n} последним транзакциям, которые вернул Blockscout, поэтому это лишь короткий период, а не итоги за день или всё время. Источник: Blockscout.",
+"cpCt":"Копировать адрес контракта",
+"wMin":" мин",
 "fvH":"Сохранённые адреса",
 "fvS":"Хранятся только в этом браузере. Никуда не отправляются.",
 "fvN":"Сохранённых адресов пока нет. Найдите адрес и нажмите «Сохранить».",
@@ -1362,8 +1439,8 @@ ru:{"n1":"Обзор",
 "kTx":"Транзакция",
 "kBl":"Блок"},
 ja:{"n1":"概要",
-"q5":"アクティブウォレット、新規ウォレット、プロトコルのランキングが表示されないのはなぜですか？",
-"a5":"これらの指標には、取引履歴を再計算する専用のインデックスサービスが必要です。Blockscout の公開サマリーには含まれておらず、Sedotan も推定値は表示しません。",
+"q5":"新規ウォレットやプロトコルのランキングが表示されないのはなぜですか？",
+"a5":"アクティブウォレットは、直近のトランザクションの短いサンプルについてのみ表示します（「いま誰がアクティブか」を参照）。新規ウォレット、日次アクティブウォレット、プロトコルのランキングには、取引履歴を再計算する専用のインデックスサービスが必要です。Blockscout の公開サマリーには含まれておらず、Sedotan は推定値を表示しません。",
 "fAbout":"Robinhood Chain の公開データを追うコミュニティ向けトラッカー。閲覧専用で、ウォレットは不要です。",
 "fNav":"メニュー",
 "fRes":"リソース",
@@ -1539,6 +1616,21 @@ ja:{"n1":"概要",
 "pn2":"タイムスタンプは秒単位で、対象期間も短いため、間隔はおおよその目安として見てください。",
 "pn3":"{n} 個のブロックにはトランザクション数がなく、平均から除外しています。",
 "pnt":"棒1本が1ブロックで、高さはそのブロックのトランザクション数です。棒は等間隔に並んでおり、正確な時刻は表していません。ソース：Blockscout、最新 {n} ブロック（#{a} 〜 #{b}）。値はこのサンプルのみを表すもので、健全性の評価ではありません。",
+"wT":"いま誰がアクティブか",
+"wH":"最新トランザクションにおけるウォレットの動きを、Blockscout のデータからお使いのブラウザ上で計算しています。",
+"wl1":"サンプル内のアクティブウォレット",
+"wl2":"サンプル内のトランザクション",
+"wl3":"ウォレットあたりのトランザクション",
+"wl4":"対象期間",
+"wsub":"最も利用されているコントラクト",
+"wc1":"コントラクト",
+"wc2":"トランザクション",
+"wc3":"割合",
+"wNone":"このサンプルにはコントラクトのトランザクションがありません。",
+"wFew":"Blockscout が返した利用可能なトランザクションは {n} 件のみです。最低 10 件必要です。",
+"wNote":"Blockscout が返した直近 {n} 件のトランザクションから計算しているため、短い時間枠のみを表し、1日や全期間の合計ではありません。出典：Blockscout。",
+"cpCt":"コントラクトアドレスをコピー",
+"wMin":" 分",
 "fvH":"保存したアドレス",
 "fvS":"このブラウザにのみ保存され、どこにも送信されません。",
 "fvN":"保存したアドレスはまだありません。アドレスを検索して「保存」を選んでください。",
@@ -1550,8 +1642,8 @@ ja:{"n1":"概要",
 "kTx":"トランザクション",
 "kBl":"ブロック"},
 ko:{"n1":"개요",
-"q5":"활성 지갑, 신규 지갑, 프로토콜 순위가 표시되지 않는 이유는 무엇인가요?",
-"a5":"이 지표들은 거래 내역을 다시 계산하는 전용 인덱싱 서비스가 필요합니다. Blockscout의 공개 요약에는 포함되어 있지 않으며, Sedotan은 추정치를 표시하지 않습니다.",
+"q5":"신규 지갑이나 프로토콜 순위가 표시되지 않는 이유는 무엇인가요?",
+"a5":"활성 지갑은 최근 트랜잭션의 짧은 샘플에 대해서만 표시됩니다(‘지금 누가 활동 중인가’ 참고). 신규 지갑, 일일 활성 지갑, 프로토콜 순위는 거래 내역을 다시 계산하는 전용 인덱싱 서비스가 필요합니다. Blockscout의 공개 요약에는 포함되어 있지 않으며, Sedotan은 추정 수치를 표시하지 않습니다.",
 "fAbout":"Robinhood Chain 공개 데이터를 보여주는 커뮤니티 트래커입니다. 읽기 전용이며 지갑이 필요 없습니다.",
 "fNav":"둘러보기",
 "fRes":"리소스",
@@ -1727,6 +1819,21 @@ ko:{"n1":"개요",
 "pn2":"타임스탬프가 초 단위이고 구간도 짧으므로, 간격은 대략적인 추정치로 보세요.",
 "pn3":"{n}개 블록은 트랜잭션 수가 없어 평균에서 제외했습니다.",
 "pnt":"막대 하나가 블록 하나이고, 높이는 해당 블록의 트랜잭션 수입니다. 막대는 일정한 간격으로 배치되어 정확한 시간을 나타내지 않습니다. 출처: Blockscout, 최신 블록 {n}개(#{a} ~ #{b}). 이 값은 이 표본만 설명하며 네트워크 상태 평가가 아닙니다.",
+"wT":"지금 누가 활동 중인가",
+"wH":"최신 트랜잭션의 지갑 활동을 Blockscout 데이터로 브라우저에서 계산합니다.",
+"wl1":"샘플의 활성 지갑",
+"wl2":"샘플의 트랜잭션",
+"wl3":"지갑당 트랜잭션",
+"wl4":"포함된 시간",
+"wsub":"가장 활발한 컨트랙트",
+"wc1":"컨트랙트",
+"wc2":"트랜잭션",
+"wc3":"비율",
+"wNone":"이 샘플에는 컨트랙트 트랜잭션이 없습니다.",
+"wFew":"Blockscout가 사용 가능한 트랜잭션을 {n}건만 반환했습니다. 최소 10건이 필요합니다.",
+"wNote":"Blockscout가 반환한 최근 트랜잭션 {n}건으로 계산하므로 짧은 시간대만 보여 주며, 일별 또는 전체 기간 합계가 아닙니다. 출처: Blockscout.",
+"cpCt":"컨트랙트 주소 복사",
+"wMin":" 분",
 "fvH":"저장한 주소",
 "fvS":"이 브라우저에만 저장되며 어디로도 전송되지 않습니다.",
 "fvN":"저장한 주소가 아직 없습니다. 주소를 검색한 뒤 저장을 선택하세요.",
@@ -1738,8 +1845,8 @@ ko:{"n1":"개요",
 "kTx":"트랜잭션",
 "kBl":"블록"},
 vi:{"n1":"Tổng quan",
-"q5":"Vì sao không hiển thị ví đang hoạt động, ví mới hay bảng xếp hạng giao thức?",
-"a5":"Các chỉ số này cần một dịch vụ lập chỉ mục riêng để tính lại lịch sử giao dịch. Bản tóm tắt công khai của Blockscout không có chúng, và Sedotan không hiển thị số liệu ước tính.",
+"q5":"Vì sao không hiển thị ví mới hay bảng xếp hạng giao thức?",
+"a5":"Ví hoạt động chỉ xuất hiện cho một mẫu ngắn các giao dịch gần đây (xem “Ai đang hoạt động ngay lúc này”). Ví mới, ví hoạt động hằng ngày và bảng xếp hạng giao thức cần một dịch vụ lập chỉ mục riêng để tính lại lịch sử giao dịch. Bản tóm tắt công khai của Blockscout không có các số liệu này và Sedotan không hiển thị số ước tính.",
 "fAbout":"Công cụ theo dõi cộng đồng cho dữ liệu công khai của Robinhood Chain. Chỉ đọc, không cần ví.",
 "fNav":"Khám phá",
 "fRes":"Tài nguyên",
@@ -1915,6 +2022,21 @@ vi:{"n1":"Tổng quan",
 "pn2":"Dấu thời gian tính theo giây nguyên và khoảng thời gian ngắn, nên hãy xem khoảng cách này là ước tính sơ bộ.",
 "pn3":"{n} khối không có số giao dịch và bị loại khỏi giá trị trung bình.",
 "pnt":"Mỗi cột là một khối và chiều cao là số giao dịch trong khối đó. Các cột cách đều nhau và không thể hiện thời điểm chính xác. Nguồn: Blockscout, {n} khối mới nhất (#{a} đến #{b}). Các giá trị chỉ mô tả mẫu này và không phải đánh giá sức khỏe mạng.",
+"wT":"Ai đang hoạt động ngay lúc này",
+"wH":"Hoạt động của ví trong các giao dịch mới nhất, được tính ngay trên trình duyệt của bạn từ dữ liệu Blockscout.",
+"wl1":"Ví hoạt động trong mẫu",
+"wl2":"Giao dịch trong mẫu",
+"wl3":"Giao dịch mỗi ví",
+"wl4":"Khoảng thời gian bao phủ",
+"wsub":"Contract bận rộn nhất",
+"wc1":"Contract",
+"wc2":"Giao dịch",
+"wc3":"Tỷ lệ",
+"wNone":"Mẫu này không có giao dịch contract nào.",
+"wFew":"Blockscout chỉ trả về {n} giao dịch dùng được. Cần ít nhất 10 giao dịch.",
+"wNote":"Được tính từ {n} giao dịch gần nhất mà Blockscout trả về, nên chỉ phản ánh một khoảng thời gian ngắn, không phải tổng theo ngày hay toàn thời gian. Nguồn: Blockscout.",
+"cpCt":"Sao chép địa chỉ contract",
+"wMin":" phút",
 "fvH":"Địa chỉ đã lưu",
 "fvS":"Chỉ lưu trong trình duyệt này. Không bao giờ gửi đi đâu.",
 "fvN":"Chưa có địa chỉ nào được lưu. Hãy tìm một địa chỉ rồi chọn Lưu.",
@@ -1926,8 +2048,8 @@ vi:{"n1":"Tổng quan",
 "kTx":"Giao dịch",
 "kBl":"Khối"},
 tr:{"n1":"Genel Bakış",
-"q5":"Aktif cüzdanlar, yeni cüzdanlar veya protokol sıralamaları neden gösterilmiyor?",
-"a5":"Bu metrikler, işlem geçmişini yeniden hesaplayan özel bir dizinleme hizmeti gerektirir. Blockscout'un herkese açık özeti bunları içermez ve Sedotan tahmini rakamlar göstermez.",
+"q5":"Yeni cüzdanlar veya protokol sıralamaları neden gösterilmiyor?",
+"a5":"Aktif cüzdanlar yalnızca son işlemlerin kısa bir örneklemi için gösterilir (bkz. “Şu anda kim aktif”). Yeni cüzdanlar, günlük aktif cüzdanlar ve protokol sıralamaları, işlem geçmişini yeniden hesaplayan özel bir dizinleme hizmeti gerektirir. Blockscout’un herkese açık özeti bunları içermez ve Sedotan tahmini sayılar göstermez.",
 "fAbout":"Robinhood Chain'in herkese açık verileri için topluluk takipçisi. Salt okunur, cüzdan gerekmez.",
 "fNav":"Keşfet",
 "fRes":"Kaynaklar",
@@ -2103,6 +2225,21 @@ tr:{"n1":"Genel Bakış",
 "pn2":"Zaman damgaları tam saniye cinsinden ve pencere kısa olduğundan aralığı kaba bir tahmin olarak değerlendirin.",
 "pn3":"{n} bloğun işlem sayısı yoktu ve ortalamanın dışında bırakıldı.",
 "pnt":"Her sütun bir bloktur ve yüksekliği o bloktaki işlem sayısıdır. Sütunlar eşit aralıklıdır ve kesin zamanlamayı göstermez. Kaynak: Blockscout, son {n} blok (#{a} – #{b}). Değerler yalnızca bu örneklemi anlatır ve bir sağlık derecelendirmesi değildir.",
+"wT":"Şu anda kim aktif",
+"wH":"Son işlemlerdeki cüzdan etkinliği, Blockscout verilerinden tarayıcınızda hesaplanır.",
+"wl1":"Örneklemdeki aktif cüzdanlar",
+"wl2":"Örneklemdeki işlemler",
+"wl3":"Cüzdan başına işlem",
+"wl4":"Kapsanan süre",
+"wsub":"En yoğun kontratlar",
+"wc1":"Kontrat",
+"wc2":"İşlemler",
+"wc3":"Pay",
+"wNone":"Bu örneklemde kontrat işlemi yok.",
+"wFew":"Blockscout yalnızca {n} kullanılabilir işlem döndürdü. En az 10 gerekir.",
+"wNote":"Blockscout’un döndürdüğü en son {n} işlemden hesaplanır; bu yüzden yalnızca kısa bir zaman aralığını gösterir, günlük veya tüm zamanların toplamını değil. Kaynak: Blockscout.",
+"cpCt":"Kontrat adresini kopyala",
+"wMin":" dk",
 "fvH":"Kayıtlı adresler",
 "fvS":"Yalnızca bu tarayıcıda saklanır. Hiçbir yere gönderilmez.",
 "fvN":"Henüz kayıtlı adres yok. Bir adres arayın, sonra Kaydet'i seçin.",
@@ -2137,7 +2274,7 @@ var fi=function(n){return nf.format(Math.round(n))};
 function tm(d){return d.toLocaleTimeString(LOC,{hourCycle:"h23",timeZoneName:"short"})}
 function strip(){$("strip").textContent=t("srcA")+" "+t("upd")+": "+(last?tm(last):t("nup"))+"."}
 function stamp(id){var e=$(id);e._t=new Date();last=e._t;e.textContent=t("upd")+" "+tm(e._t);strip()}
-function restamp(){["u1","u2","u3","u4","u5","u6"].forEach(function(i){var e=$(i);if(e._t)e.textContent=t("upd")+" "+tm(e._t)});strip()}
+function restamp(){["u1","u2","u3","u4","u5","u6","u7"].forEach(function(i){var e=$(i);if(e._t)e.textContent=t("upd")+" "+tm(e._t)});strip()}
 function lat(){return B&&B[0]?num(B[0].height):NaN}
 /* average gas price, with fallbacks: /stats gas_prices (Gwei) -> median base fee of latest blocks (wei) -> median gas price of latest transactions (wei) */
 function med(a){a=a.filter(function(x){return isFinite(x)&&x>0}).sort(function(p,q){return p-q});var n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):NaN}
@@ -2243,7 +2380,7 @@ function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,XL,blOk=false,pAn=true;
 function loadBlocks(){blOk=false;return ld("/blocks",function(){return B},function(v){B=v},rB,"u3",function(it){BL=it;blOk=true}).then(function(){refresh(true);heroStats();if(BL===undefined)BL=null;drawPulse();if(blOk)stamp("u6")})}
-function loadTx(){return ld("/transactions",function(){return X},function(v){X=v},rX,"u4",function(it){XL=it}).then(function(){if(XL===undefined)XL=null;refresh(true,"c5")})}
+function loadTx(){return ld("/transactions",function(){return X},function(v){X=v},rX,"u4",function(it){XL=it}).then(function(){if(XL===undefined)XL=null;refresh(true,"c5");drawSample();if(Array.isArray(XL))stamp("u7")})}
 function loadTok(){return ld("/tokens?type=ERC-20",function(){return K},function(v){K=v},rK,"u5")}
 
 function sumChart(){var c=$("csum");if(!c)return;
@@ -2275,6 +2412,19 @@ function drawPulse(){var el=$("pulsebox");
   el.className="card pulse"+(pAn?"":" nox");pAn=false;
   el.innerHTML='<div class="pst"><div><small>'+t("pl1")+'</small><b>'+iv+'</b></div><div><small>'+t("pl2")+'</small><b>'+(isFinite(avgT)?dec(avgT,avgT<10?1:0):t("naB"))+'</b></div><div><small>'+t("pl3")+'</small><b>'+fm(t("pBk"),{n:it.length})+'</b></div><div><small>'+t("pl4")+'</small><b>'+win+'</b></div></div>'+o+
   '<p class="pnote">'+fm(t("pnt"),{n:it.length,a:nf.format(l.h),b:nf.format(f.h)})+'</p>'+(notes.length?'<p class="pnote">'+notes.join(" ")+'</p>':'')}
+function drawSample(){var el=$("wbox");
+  if(XL===undefined){el.innerHTML=msg("load");return}
+  if(XL===null){el.innerHTML=msg("fail",1);return}
+  var it=XL.filter(function(x){return x&&x.from&&x.from.hash});
+  if(it.length<10){el.innerHTML='<p class="msg">'+fm(t("wFew"),{n:nf.format(it.length)})+'</p>';return}
+  var w={},cs={},ts=[];
+  it.forEach(function(x){var f=String(x.from.hash).toLowerCase();w[f]=1;var m=Date.parse(x.timestamp);if(isFinite(m))ts.push(m);
+    if(x.to&&x.to.is_contract===true&&x.to.hash){var a=String(x.to.hash).toLowerCase(),c=cs[a]||(cs[a]={a:String(x.to.hash),nm:x.to.name,n:0});if(!c.nm&&x.to.name)c.nm=x.to.name;c.n++}});
+  var nw=Object.keys(w).length,n=it.length,span=ts.length>1?Math.max.apply(null,ts)-Math.min.apply(null,ts):NaN;
+  var cov=!isFinite(span)?t("naB"):span<90000?dec(Math.round(span/1000),0)+t("sec"):dec(span/60000,1)+t("wMin");
+  var top=Object.keys(cs).map(function(k){return cs[k]}).sort(function(a,b){return b.n-a.n||(a.a<b.a?-1:1)}).slice(0,5),pf=new Intl.NumberFormat(LOC,{style:"percent",maximumFractionDigits:0});
+  var tb=top.length?'<p class="wsub">'+t("wsub")+'</p><div class="tw wtb"><table><caption class="sr">'+t("wsub")+'</caption><thead><tr><th scope="col">'+t("wc1")+'</th><th scope="col">'+t("wc2")+'</th><th scope="col">'+t("wc3")+'</th></tr></thead><tbody>'+top.map(function(c){return"<tr>"+td(lnk("/address/"+esc(c.a),c.nm?"<bdi>"+esc(c.nm)+"</bdi>":lt(esc(sh(c.a))))+cpBtn(c.a,t("cpCt")))+td(lt(nf.format(c.n)))+td(lt(pf.format(c.n/n)))+"</tr>"}).join("")+'</tbody></table></div>':'<p class="msg">'+t("wNone")+'</p>';
+  el.innerHTML='<div class="pst"><div><small>'+t("wl1")+'</small><b>'+nf.format(nw)+'</b></div><div><small>'+t("wl2")+'</small><b>'+nf.format(n)+'</b></div><div><small>'+t("wl3")+'</small><b>'+dec(n/nw,1)+'</b></div><div><small>'+t("wl4")+'</small><b>'+cov+'</b></div></div>'+tb+'<p class="pnote">'+fm(t("wNote"),{n:nf.format(n)})+'</p>'}
 var FK="sedotan.favs",favOK=true,favNote="";
 var AD=/^0x[0-9a-fA-F]{40}$/;
 function favGet(){try{var a=JSON.parse(localStorage.getItem(FK)||"[]");return Array.isArray(a)?a.filter(function(x){return AD.test(x)}).slice(0,10):[]}catch(e){return[]}}
@@ -2311,7 +2461,7 @@ document.addEventListener("click",function(e){var c=e.target.classList;if(!c)ret
 
 function muat(){loadStats();loadChart();loadBlocks();loadTx();loadTok()}
 $("ulang").onclick=muat;
-setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();sumChart();drawFav();strip();muat();
+setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();drawSample();sumChart();drawFav();strip();muat();
 setInterval(function(){if(!document.hidden)loadStats()},30000);setInterval(function(){if(!document.hidden){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)muat()});
 
 /* pemilih bahasa */
@@ -2323,7 +2473,7 @@ function langOpen(f){lOpen=true;lp.hidden=false;lb.setAttribute("aria-expanded",
 function langClose(back){if(!lOpen)return;lOpen=false;lp.hidden=true;lb.setAttribute("aria-expanded","false");nav.classList.remove("lo");if(back)lb.focus()}
 function railTxt(){if(typeof rs==="undefined"||!rs)return;rs.forEach(function(q){var h=q[0].querySelector("h2");if(h){q[1].setAttribute("aria-label",h.textContent);q[1].firstChild.textContent=h.textContent}})}
 function setLang(i){if(!LANGS[i])return;lpick(i);try{localStorage.setItem(LK,LCODE)}catch(e){}
-  setLoc();applyStatic();setMenu(menu.classList.contains("open"));langUI();buildCards();setLive(live);heroStats();drawChart();rB();rX();rK();drawPulse();drawFav();restamp();
+  setLoc();applyStatic();setMenu(menu.classList.contains("open"));langUI();buildCards();setLive(live);heroStats();drawChart();rB();rX();rK();drawPulse();drawSample();drawFav();restamp();
   if(resFn)resFn();if(rail)rail.setAttribute("aria-label",t("railL"));railTxt();if(tt)tt.setAttribute("aria-label",t("fTop"))}
 lb.onclick=function(){lOpen?langClose(true):langOpen()};
 lb.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();langOpen()}else if(e.key==="ArrowUp"){e.preventDefault();langOpen("last")}});

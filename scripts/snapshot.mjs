@@ -9,6 +9,10 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const UA = "SedotanSnapshot/1.0 (+https://sedotan.site)";
 const MAX_DAYS = 400, MAX_HOURS = 168, PAGES = 20, TOP_N = 10;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+// Fallback source: the official public Robinhood Chain mainnet RPC (chain id 4663 = 0x1237), listed as "Default RPC URL" on
+// https://docs.robinhood.com/chain/add-network-to-wallet (see also https://docs.robinhood.com/chain/connecting).
+const RPC_URL = "https://rpc.mainnet.chain.robinhood.com/", CHAIN_ID = "0x1237";
+const RPC_BLOCKS = 30, RPC_MAX_CODE_LOOKUPS = 40, RPC_TIMEOUT_MS = 15000, ARB_INTERNAL_TX = "0x6a"; // Arbitrum system transactions are not user activity
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const num = (v) => {
@@ -23,6 +27,84 @@ const dayOf = (iso) => iso.slice(0, 10);
 const prevDay = (d) => new Date(Date.parse(d + "T00:00:00Z") - 864e5).toISOString().slice(0, 10);
 
 class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+
+const hexN = (h) => (typeof h === "string" && /^0x[0-9a-fA-F]+$/.test(h) ? Number(BigInt(h)) : null);
+
+// Minimal JSON-RPC client. A Cloudflare challenge / 403 is reported once and never retried; only 429, 5xx, timeouts and
+// network errors are retried (max `retries`, growing delay, Retry-After honored).
+export function makeRpc({ url, gapMs = 300, retryMs = 1000, retries = 3, timeoutMs = RPC_TIMEOUT_MS, log = () => {} }) {
+  let id = 0;
+  async function once(method, params) {
+    let res;
+    try {
+      res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": UA },
+        body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method, params }), signal: AbortSignal.timeout(timeoutMs) });
+    } catch (e) { throw new HttpError(0, `RPC ${method}: ` + (e.name === "TimeoutError" ? `timeout after ${timeoutMs} ms` : "network error: " + (e.cause?.code || e.message))); }
+    if (!res.ok) {
+      const ct = res.headers.get("content-type") || "", cf = res.headers.get("cf-mitigated");
+      const e = new HttpError(res.status, `RPC ${method}: HTTP ${res.status}` + (cf || ct.includes("html") ? " (bot challenge: the RPC host refuses this client, not retrying)" : ""));
+      e.challenge = !!(cf || ct.includes("html"));
+      const ra = Number(res.headers.get("retry-after")); if (Number.isFinite(ra) && ra >= 0) e.retryAfterMs = Math.min(ra, 60) * 1000;
+      throw e;
+    }
+    let j; try { j = await res.json(); } catch { throw new HttpError(res.status, `RPC ${method}: invalid JSON`); }
+    if (j && j.error) { const e = new HttpError(j.error.code === -32005 ? 429 : 400, `RPC ${method}: error ${j.error.code} ${j.error.message}`); throw e; }
+    if (!j || !("result" in j)) throw new HttpError(res.status, `RPC ${method}: response has no result`);
+    return j.result;
+  }
+  async function call(method, params = []) {
+    for (let i = 0; ; i++) {
+      try { return await once(method, params); }
+      catch (e) {
+        const retryable = !e.challenge && (e.status === 0 || e.status === 429 || e.status >= 500);
+        if (!retryable || i >= retries) throw e;
+        const wait = e.retryAfterMs ?? retryMs * 2 ** i;
+        log(`retry ${i + 1}/${retries} for ${method} in ${wait} ms (${e.message})`);
+        await sleep(wait);
+      }
+    }
+  }
+  return { call, sleep: () => sleep(gapMs) };
+}
+
+// Exact on-chain values + a sample of the latest `blocks` blocks (full transactions). Everything from the sample is labelled as such.
+export async function fetchRpc(rpc, { blocks = RPC_BLOCKS, maxCodeLookups = RPC_MAX_CODE_LOOKUPS, log = () => {} } = {}) {
+  const chain = await rpc.call("eth_chainId");
+  if (String(chain).toLowerCase() !== CHAIN_ID) throw new Error(`RPC reports chain id ${chain}, expected ${CHAIN_ID} (Robinhood Chain 4663)`);
+  await rpc.sleep();
+  const head = hexN(await rpc.call("eth_blockNumber"));
+  if (head === null || head < blocks) throw new Error("RPC: invalid block number");
+  await rpc.sleep();
+  const gasWei = await rpc.call("eth_gasPrice"), gw = hexN(gasWei);
+  if (gw === null) throw new Error("RPC: invalid gas price");
+  const got = [];
+  for (let n = head - blocks + 1; n <= head; n++) {
+    await rpc.sleep();
+    const b = await rpc.call("eth_getBlockByNumber", ["0x" + n.toString(16), true]);
+    if (!b || !Array.isArray(b.transactions) || hexN(b.timestamp) === null) throw new Error(`RPC: block ${n} has an unexpected shape`);
+    got.push({ number: n, ts: hexN(b.timestamp), txs: b.transactions.filter((t) => t && typeof t.from === "string" && String(t.type).toLowerCase() !== ARB_INTERNAL_TX) });
+  }
+  const first = got[0], last = got[got.length - 1], span = last.ts - first.ts;
+  const senders = new Set(), toCount = new Map(); let n = 0;
+  for (const b of got) for (const t of b.txs) {
+    n++; senders.add(t.from.toLowerCase());
+    if (typeof t.to === "string" && t.to) { const a = t.to.toLowerCase(); toCount.set(a, (toCount.get(a) || 0) + 1); }
+  }
+  const codeCache = new Map(); let lookups = 0, skipped = 0;
+  const ranked = [...toCount.entries()].sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1));
+  for (const [a] of ranked) {
+    if (lookups >= maxCodeLookups) { skipped++; continue; }
+    await rpc.sleep(); lookups++;
+    const code = await rpc.call("eth_getCode", [a, "latest"]);
+    codeCache.set(a, typeof code === "string" && code !== "0x" && code !== "0x0");
+  }
+  const contracts = ranked.filter(([a]) => codeCache.get(a)).slice(0, TOP_N).map(([a, c]) => ({ a, name: null, n: c }));
+  if (skipped) log(`note: ${skipped} receiving addresses not checked with eth_getCode (limit ${maxCodeLookups})`);
+  return {
+    blockNumber: head, blockTs: last.ts, gasGwei: gw / 1e9, blockTimeMs: span > 0 ? Math.round((span * 1000) / (got.length - 1)) : null,
+    sample: { n, senders: senders.size, contracts, blocks: got.length, windowSec: span, txPerBlock: r(n / got.length, 2), codeLookups: lookups, unchecked: skipped },
+  };
+}
 
 export function makeClient({ api, gapMs = 300, retryMs = 1000, retries = 3, log = () => {} }) {
   async function once(p) {
@@ -106,8 +188,10 @@ export function update(state, snap, sample, charts, nowIso) {
   const hourly = [...keepHours(state.hourly), {
     ts: nowIso, totalAddresses: snap.totalAddresses, totalTransactions: snap.totalTransactions,
     gasGwei: r(snap.gasGwei, 4), ethPrice: r(snap.ethPrice, 4), utilizationPct: r(snap.utilizationPct, 2), blockTimeMs: r(snap.blockTimeMs, 0),
+    ...(snap.source === "rpc" ? { source: "rpc", blockNumber: snap.blockNumber, blockTs: snap.blockTs, blocksPerHour: snap.blocksPerHour ?? null } : {}),
   }].sort((a, b) => (a.ts < b.ts ? -1 : 1)).slice(-MAX_HOURS);
-  const samples = [...keepHours(state.samples), { ts: nowIso, n: sample.n, senders: sample.senders, contracts: sample.contracts }]
+  const samples = [...keepHours(state.samples), { ts: nowIso, n: sample.n, senders: sample.senders, contracts: sample.contracts,
+    ...(snap.source === "rpc" ? { source: "rpc", blocks: sample.blocks, windowSec: sample.windowSec, txPerBlock: sample.txPerBlock } : {}) }]
     .sort((a, b) => (a.ts < b.ts ? -1 : 1)).slice(-MAX_HOURS);
 
   const trackingSince = (state.meta && DAY.test(state.meta.trackingSince || "")) ? state.meta.trackingSince : today;
@@ -122,7 +206,9 @@ export function update(state, snap, sample, charts, nowIso) {
     if (e.snapshots >= hs.length) continue; // never replace a day with fewer snapshots than we already summarized
     const mean = (k, dg) => { const v = hs.map((h) => h[k]).filter((x) => x !== null && x !== undefined); return v.length ? r(v.reduce((a, b) => a + b, 0) / v.length, dg) : null; };
     const last = hs[hs.length - 1], lastPrice = [...hs].reverse().map((h) => h.ethPrice).find((x) => x !== null && x !== undefined);
-    e.totalAddresses = last.totalAddresses; e.totalTransactions = last.totalTransactions;
+    const lastNN = (k) => { const h = [...hs].reverse().find((x) => x[k] !== null && x[k] !== undefined); return h ? h[k] : null; };
+    e.totalAddresses = lastNN("totalAddresses"); e.totalTransactions = lastNN("totalTransactions");
+    e.blockHeight = lastNN("blockNumber"); e.avgBlocksPerHour = mean("blocksPerHour", 0);
     e.avgGasGwei = mean("gasGwei", 4); e.avgUtilizationPct = mean("utilizationPct", 2);
     if (lastPrice !== undefined) e.ethPrice = lastPrice;
     e.snapshots = hs.length;
@@ -136,7 +222,7 @@ export function update(state, snap, sample, charts, nowIso) {
     const na = d.totalAddresses != null && p && p.totalAddresses != null && d.totalAddresses >= p.totalAddresses ? d.totalAddresses - p.totalAddresses : null;
     const o = {
       date: d.date, totalAddresses: d.totalAddresses ?? null, newAddresses: na, totalTransactions: d.totalTransactions ?? null,
-      transactions: d.transactions ?? null, avgGasGwei: d.avgGasGwei ?? null, ethPrice: d.ethPrice ?? null, avgUtilizationPct: d.avgUtilizationPct ?? null,
+      transactions: d.transactions ?? null, blockHeight: d.blockHeight ?? null, avgBlocksPerHour: d.avgBlocksPerHour ?? null, avgGasGwei: d.avgGasGwei ?? null, ethPrice: d.ethPrice ?? null, avgUtilizationPct: d.avgUtilizationPct ?? null,
     };
     if (d.snapshots) o.snapshots = d.snapshots;
     if (d.date === today || d.date === trackingSince) o.partial = true;
@@ -152,13 +238,21 @@ export function update(state, snap, sample, charts, nowIso) {
   const contracts = [...agg.values()].sort((a, b) => b.sampledTx - a.sampledTx || (a.address < b.address ? -1 : 1)).slice(0, TOP_N)
     .map((c) => ({ ...c, sharePct: total ? r((c.sampledTx / total) * 100, 1) : null }));
   const top = { updatedAt: nowIso, windowHours: MAX_HOURS, isSample: true, snapshots: used, totalSample: total, contracts };
-  const meta = { updatedAt: nowIso, trackingSince, source: "Blockscout", sampleSize: sample.n, schemaVersion: 1 };
+  const meta = { updatedAt: nowIso, trackingSince, source: snap.source === "rpc" ? "Robinhood Chain public RPC" : "Blockscout", sampleSize: sample.n, ...(snap.source === "rpc" ? { sampleBlocks: sample.blocks, sampleWindowSec: sample.windowSec } : {}), schemaVersion: 1 };
   return { meta, daily, hourly, samples, top };
 }
 
 export function validate(prevHourly, snap, sample) {
-  if (!(sample.n > 0)) throw new Error("validation: transaction sample is empty");
   const p = prevHourly[prevHourly.length - 1];
+  if (snap.source === "rpc") {
+    // A quiet chain can legitimately have no user transactions in a short window, but the blocks themselves must have been read.
+    if (!(sample.blocks >= Math.floor(RPC_BLOCKS * 0.8))) throw new Error(`validation: only ${sample.blocks} blocks were read`);
+    if (!(snap.gasGwei >= 0) || !Number.isFinite(snap.gasGwei)) throw new Error("validation: gas price invalid");
+    const pb = [...prevHourly].reverse().find((x) => typeof x.blockNumber === "number");
+    if (pb && snap.blockNumber < pb.blockNumber) throw new Error(`validation: block height went backwards (${pb.blockNumber} -> ${snap.blockNumber})`);
+    return;
+  }
+  if (!(sample.n > 0)) throw new Error("validation: transaction sample is empty");
   if (p) for (const k of ["totalAddresses", "totalTransactions"]) if (typeof p[k] === "number" && p[k] > 0 && snap[k] < p[k] * 0.95)
     throw new Error(`validation: ${k} dropped from ${p[k]} to ${snap[k]} (more than 5%), refusing to write`);
 }
@@ -172,7 +266,7 @@ async function readJson(f, fallback) {
 
 export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodchain.blockscout.com/api/v2", dataDir = process.env.SEDOTAN_DATA_DIR || path.join(HERE, "..", "data"),
   now = new Date(), pages = Number(process.env.SEDOTAN_PAGES) || PAGES, gapMs = process.env.SEDOTAN_GAP_MS !== undefined ? Number(process.env.SEDOTAN_GAP_MS) : 300,
-  retryMs = process.env.SEDOTAN_RETRY_MS !== undefined ? Number(process.env.SEDOTAN_RETRY_MS) : 1000, dry = false, log = console.log } = {}) {
+  retryMs = process.env.SEDOTAN_RETRY_MS !== undefined ? Number(process.env.SEDOTAN_RETRY_MS) : 1000, rpcUrl = process.env.SEDOTAN_RPC || RPC_URL, dry = false, log = console.log } = {}) {
   const nowIso = new Date(Math.floor(now.getTime() / 1000) * 1000).toISOString().replace(".000Z", "Z");
   const c = makeClient({ api, gapMs, retryMs, log });
   const state = {
@@ -180,21 +274,38 @@ export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodc
     hourly: await readJson(path.join(dataDir, "hourly.json"), []), samples: await readJson(path.join(dataDir, "samples.json"), []),
   };
   if (![state.daily, state.hourly, state.samples].every(Array.isArray)) throw new Error("existing data files have an unexpected shape");
-  const snap = parseStats(await c.get("/stats"));
-  const tx = parseTxChart(await c.get("/stats/charts/transactions", { optional404: true }));
-  const pr = parsePriceChart(await c.get("/stats/charts/market", { optional404: true }));
-  const items = []; let q = "/transactions";
-  for (let i = 0; i < pages; i++) {
-    const j = await c.get(q);
-    if (!j || !Array.isArray(j.items)) throw new Error("/transactions: unexpected response");
-    items.push(...j.items);
-    if (!j.next_page_params) break;
-    q = "/transactions" + qs(j.next_page_params);
-    await c.sleep();
+  // One light probe of Blockscout. If the host answers with a challenge / 403 we do NOT try again and do not work around it:
+  // we use the official public RPC instead.
+  let statsJson = null;
+  try { statsJson = await c.get("/stats"); }
+  catch (e) {
+    if (!(e.challenge || e.status === 403)) throw e;
+    log(`Blockscout is not available to this client (${e.message}); falling back to the official public RPC`);
   }
-  const sample = summarizeSample(items);
+  let snap, sample, charts = {};
+  if (statsJson) {
+    snap = parseStats(statsJson);
+    charts = { tx: parseTxChart(await c.get("/stats/charts/transactions", { optional404: true })), price: parsePriceChart(await c.get("/stats/charts/market", { optional404: true })) };
+    const items = []; let q = "/transactions";
+    for (let i = 0; i < pages; i++) {
+      const j = await c.get(q);
+      if (!j || !Array.isArray(j.items)) throw new Error("/transactions: unexpected response");
+      items.push(...j.items);
+      if (!j.next_page_params) break;
+      q = "/transactions" + qs(j.next_page_params);
+      await c.sleep();
+    }
+    sample = summarizeSample(items);
+  } else {
+    const f = await fetchRpc(makeRpc({ url: rpcUrl, gapMs, retryMs, log }), { log });
+    const pb = [...state.hourly].reverse().find((x) => x.source === "rpc" && typeof x.blockNumber === "number" && typeof x.blockTs === "number");
+    const dt = pb ? f.blockTs - pb.blockTs : 0;
+    snap = { source: "rpc", totalAddresses: null, totalTransactions: null, gasGwei: f.gasGwei, ethPrice: null, utilizationPct: null, blockTimeMs: f.blockTimeMs, transactionsToday: null,
+      blockNumber: f.blockNumber, blockTs: f.blockTs, blocksPerHour: pb && dt >= 600 && dt <= 6 * 3600 && f.blockNumber > pb.blockNumber ? Math.round(((f.blockNumber - pb.blockNumber) * 3600) / dt) : null };
+    sample = f.sample;
+  }
   validate(state.hourly, snap, sample);
-  const out = update(state, snap, sample, { tx, price: pr }, nowIso);
+  const out = update(state, snap, sample, charts, nowIso);
   const files = { "meta.json": jsonObj(out.meta), "daily.json": jsonArr(out.daily), "hourly.json": jsonArr(out.hourly), "samples.json": jsonArr(out.samples), "top-contracts.json": jsonObj(out.top) };
   if (!dry) {
     await mkdir(dataDir, { recursive: true });
@@ -202,7 +313,9 @@ export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodc
     for (const [f, body] of Object.entries(files)) { const t = path.join(dataDir, f + ".tmp"); await writeFile(t, body); tmp.push([t, path.join(dataDir, f)]); }
     for (const [t, f] of tmp) await rename(t, f);
   }
-  log(`ok: ${nowIso} addresses=${snap.totalAddresses} tx=${snap.totalTransactions} sample=${sample.n} pages<=${pages} days=${out.daily.length} hours=${out.hourly.length}`);
+  log(snap.source === "rpc"
+    ? `ok (RPC): ${nowIso} block=${snap.blockNumber} gas=${r(snap.gasGwei, 4)} Gwei sample=${sample.n} tx in ${sample.blocks} blocks days=${out.daily.length} hours=${out.hourly.length}`
+    : `ok: ${nowIso} addresses=${snap.totalAddresses} tx=${snap.totalTransactions} sample=${sample.n} pages<=${pages} days=${out.daily.length} hours=${out.hourly.length}`);
   return out;
 }
 

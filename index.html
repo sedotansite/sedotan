@@ -340,7 +340,7 @@ svg.lgo{width:34px;height:34px;flex:none}
 /* ===== text direction and scripts ===== */
 .ltr{direction:ltr;unicode-bidi:isolate}
 .ra code{direction:ltr;unicode-bidi:isolate}
-#chart,#pulsebox svg{direction:ltr}
+#chart,#pulsebox svg,#trbox svg{direction:ltr}
 h1,h2,h3{overflow-wrap:break-word}
 html:lang(vi) body{line-height:1.7}
 html:lang(vi) h1,html:lang(ar) h1,html:lang(zh) h1,html:lang(ja) h1,html:lang(ko) h1,html:lang(ru) h1{line-height:1.25}
@@ -394,6 +394,15 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 .dtb table{min-width:520px}
 .dp .pst{margin:0}
 .dp .msg{padding:18px 0}
+/* trends */
+.trtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.trcards{margin:0 0 6px}.trcards .cmp{font-size:13px;margin-top:2px;color:var(--mute)}.trcards .cmp.up{color:var(--ok)}.trcards .cmp.dn{color:var(--err)}
+.trc{min-width:0;margin-top:18px}.trc h3,.trbox .wsub{font-size:16px;margin:0 0 8px}.trbox .wsub{margin-top:24px}
+.trg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 24px}
+.trbox svg{display:block;width:100%;height:auto;overflow:visible}
+.tbase{stroke:var(--line);stroke-width:1}.tb{fill:url(#tbg)}.tb.p{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
+.tln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tpt{fill:var(--acc);stroke:var(--panel);stroke-width:1}
+.trf a{color:var(--acc)}.trw{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -436,12 +445,13 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 <div class="card" style="padding:18px"><div class="tabs" role="group"><button data-d="7" aria-pressed="false" data-t="d7"></button><button data-d="14" aria-pressed="false" data-t="d14"></button><button data-d="30" aria-pressed="true" data-t="d30"></button></div><div id="chart"></div><p class="legend"><span><i></i><b data-t="lg1"></b></span><span><i class="ln"></i><b data-t="lg2"></b></span></p><div class="csum" id="csum" aria-live="polite"></div></div></section>
 <section class="s rv" id="pulse"><h2 data-t="pT"></h2><p class="hint"><span data-t="pH"></span><span class="upd" id="u6"></span></p><div class="card pulse" id="pulsebox"></div></section>
 <section class="s rv" id="active"><h2 data-t="wT"></h2><p class="hint"><span data-t="wH"></span><span class="upd" id="u7"></span></p><div class="card pulse wbox" id="wbox"></div></section>
+<section class="s rv" id="trends"><h2 data-t="trT"></h2><p class="hint" data-t="trH"></p><div class="card trbox" id="trbox"></div></section>
 <section class="s rv" id="aktivitas"><h2 data-t="s3"></h2><p class="hint"><span data-t="s3h"></span><span class="upd" id="u3"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="blocks"></div></div></section>
 <section class="s rv" id="transaksi"><h2 data-t="s4"></h2><p class="hint"><span data-t="s4h"></span><span class="upd" id="u4"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="txs"></div></div></section>
 <section class="s rv" id="token"><h2 data-t="s5"></h2><p class="hint"><span data-t="s5h"></span><span class="upd" id="u5"></span></p><div class="card" style="padding:10px 18px"><div class="rows" id="toks"></div></div></section>
 <section class="s rv" id="cara"><h2 data-t="hwT"></h2><p class="hint" data-t="hwH"></p><div class="hw"><div class="hwl" aria-hidden="true"></div><div class="hstep"><span class="hn" aria-hidden="true">1</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><h3>Robinhood Chain</h3><p data-t="w1p"></p></div><div class="hstep"><span class="hn" aria-hidden="true">2</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><h3>Blockscout</h3><p data-t="w2p"></p></div><div class="hstep"><span class="hn" aria-hidden="true">3</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 7h.01M10 7h.01"/></svg><h3 data-t="w3h"></h3><p data-t="w3p"></p></div><div class="hstep"><span class="hn" aria-hidden="true">4</span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg><h3 data-t="w4h"></h3><p data-t="w4p"></p></div></div><div class="hinfos"><div class="card hinfo"><h3 data-t="i1h"></h3><p data-t="i1p"></p></div><div class="card hinfo"><h3 data-t="i2h"></h3><p data-t="i2p"></p></div><div class="card hinfo"><h3 data-t="i3h"></h3><p data-t="i3p"></p></div></div></section>
 <section class="s rv about" id="tentang"><h2 data-t="s7"></h2><p data-t="ab"></p>
-<details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><div class="tr" id="transp"><h3 data-t="tH"></h3><ul class="tl"><li class="card"><b data-t="t1h"></b><span data-t="t1p"></span></li><li class="card"><b data-t="t2h"></b><span data-t="t2p"></span></li><li class="card"><b data-t="t3h"></b><span data-t="t3p"></span></li><li class="card"><b data-t="t4h"></b><span data-t="t4p"></span><span class="tk"><a href="https://github.com/sedotansite/sedotan" target="_blank" rel="noopener" data-t="tSrc"></a><a href="https://x.com/usesedotan" target="_blank" rel="noopener" data-t="tX"></a></span></li></ul></div></section>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details><div class="tr" id="transp"><h3 data-t="tH"></h3><ul class="tl"><li class="card"><b data-t="t1h"></b><span data-t="t1p"></span></li><li class="card"><b data-t="t2h"></b><span data-t="t2p"></span></li><li class="card"><b data-t="t3h"></b><span data-t="t3p"></span></li><li class="card"><b data-t="t4h"></b><span data-t="t4p"></span><span class="tk"><a href="https://github.com/sedotansite/sedotan" target="_blank" rel="noopener" data-t="tSrc"></a><a href="https://x.com/usesedotan" target="_blank" rel="noopener" data-t="tX"></a></span></li><li class="card"><b data-t="t5h"></b><span data-t="t5p"></span><span class="tk"><a href="data/daily.json" target="_blank" rel="noopener">daily.json</a><a href="data/hourly.json" target="_blank" rel="noopener">hourly.json</a><a href="data/top-contracts.json" target="_blank" rel="noopener">top-contracts.json</a></span></li></ul></div></section>
 </div>
 </main>
 
@@ -625,6 +635,34 @@ en:{"n1":"Overview",
 "dFi":"Showing the first {n} transactions. See the rest on Blockscout:",
 "dGUs":"Gas used",
 "dGLm":"Gas limit",
+"trT":"Trends",
+"trH":"Sedotan’s own history, built from hourly snapshots of public Blockscout data.",
+"trRL":"Time range",
+"trR7":"7 days",
+"trR30":"30 days",
+"trRA":"All",
+"trNone":"Trend data is not available yet. Sedotan’s hourly snapshots may not have started.",
+"trWait":"Sedotan started tracking on {d}. Trends appear after the first full day.",
+"trNA":"New addresses per day",
+"trGas":"Average gas price (Gwei)",
+"trEth":"ETH price (USD)",
+"trNoP":"Not enough price history yet.",
+"trCT":"Transactions today",
+"trCA":"New addresses today",
+"trCmp":"{p} vs 7-day average",
+"trToday":"Today is still in progress, so today’s figures and its chart bar are partial.",
+"trPart":"partial day",
+"trSB":"{n} days shown. Highest: {h} on {d}. Average: {a} per day.",
+"trSL":"{n} days shown. Latest: {l}. Range: {lo} to {hi}.",
+"trTop":"Busiest contracts this week (sampled)",
+"trTopN":"Estimated from {n} hourly samples of recent transactions, not exact totals.",
+"trTopE":"No contract activity in the samples yet.",
+"trTS":"Sampled transactions",
+"trUpd":"Data updated {t} · tracked since {d}",
+"trOD":"Open data",
+"trDelay":"Snapshots are delayed. The latest numbers may be a few hours old.",
+"t5h":"Open data",
+"t5p":"The JSON files in /data/ are free to use if you credit Sedotan as the source. They hold daily and hourly counters from Blockscout and a list of busy contracts estimated from samples. Anything based on a sample is labeled as such.",
 "ogD":"Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).",
 "n6":"How it works",
 "thm":"Toggle theme",
@@ -885,6 +923,34 @@ zh:{"n1":"概览",
 "dFi":"显示前 {n} 笔交易，其余请在 Blockscout 上查看：",
 "dGUs":"已用 Gas",
 "dGLm":"Gas 上限",
+"trT":"趋势",
+"trH":"Sedotan 自己的历史数据，由 Blockscout 公开数据的每小时快照整理而成。",
+"trRL":"时间范围",
+"trR7":"7 天",
+"trR30":"30 天",
+"trRA":"全部",
+"trNone":"暂无趋势数据。Sedotan 的每小时快照可能尚未开始。",
+"trWait":"Sedotan 从 {d} 开始记录。第一个完整日结束后会显示趋势。",
+"trNA":"每日新增地址",
+"trGas":"平均 gas 价格 (Gwei)",
+"trEth":"ETH 价格 (USD)",
+"trNoP":"价格历史尚不足。",
+"trCT":"今日交易",
+"trCA":"今日新增地址",
+"trCmp":"较 7 日均值 {p}",
+"trToday":"今天尚未结束，因此今日数据和图中的柱子都是部分数据。",
+"trPart":"未完整的一天",
+"trSB":"共 {n} 天。最高：{d} 的 {h}。日均：{a}。",
+"trSL":"共 {n} 天。最新：{l}。范围：{lo} 至 {hi}。",
+"trTop":"本周最繁忙的合约（抽样）",
+"trTopN":"根据最近交易的 {n} 次每小时抽样估算，并非精确总数。",
+"trTopE":"抽样中暂无合约活动。",
+"trTS":"抽样交易数",
+"trUpd":"数据更新于 {t} · 记录始于 {d}",
+"trOD":"开放数据",
+"trDelay":"快照有延迟，最新数字可能已落后数小时。",
+"t5h":"开放数据",
+"t5p":"只要注明 Sedotan 为来源，/data/ 中的 JSON 文件可自由使用。其中包含来自 Blockscout 的每日和每小时计数，以及根据抽样估算的繁忙合约列表。凡基于抽样的数据均有标注。",
 "ogD":"Sedotan 是一个免费的社区追踪器，利用 Blockscout 的公开数据实时展示 Robinhood Chain 动态，无需登录，无需钱包（非 Robinhood 官方网站）。",
 "n6":"运作方式",
 "thm":"切换主题",
@@ -1145,6 +1211,34 @@ es:{"n1":"Resumen",
 "dFi":"Mostrando las primeras {n} transacciones. Consulta el resto en Blockscout:",
 "dGUs":"Gas usado",
 "dGLm":"Límite de gas",
+"trT":"Tendencias",
+"trH":"El historial propio de Sedotan, creado a partir de instantáneas horarias de datos públicos de Blockscout.",
+"trRL":"Rango de tiempo",
+"trR7":"7 días",
+"trR30":"30 días",
+"trRA":"Todo",
+"trNone":"Aún no hay datos de tendencias. Puede que las instantáneas horarias de Sedotan no hayan empezado.",
+"trWait":"Sedotan empezó a registrar el {d}. Las tendencias aparecen tras el primer día completo.",
+"trNA":"Direcciones nuevas por día",
+"trGas":"Precio medio del gas (Gwei)",
+"trEth":"Precio de ETH (USD)",
+"trNoP":"Aún no hay suficiente historial de precios.",
+"trCT":"Transacciones de hoy",
+"trCA":"Direcciones nuevas de hoy",
+"trCmp":"{p} frente a la media de 7 días",
+"trToday":"Hoy aún no ha terminado, así que las cifras de hoy y su barra son parciales.",
+"trPart":"día parcial",
+"trSB":"{n} días. Máximo: {h} el {d}. Media: {a} por día.",
+"trSL":"{n} días. Último: {l}. Rango: de {lo} a {hi}.",
+"trTop":"Contratos más activos esta semana (muestreo)",
+"trTopN":"Estimado a partir de {n} muestras horarias de transacciones recientes, no son totales exactos.",
+"trTopE":"Aún no hay actividad de contratos en las muestras.",
+"trTS":"Transacciones muestreadas",
+"trUpd":"Datos actualizados {t} · registro desde {d}",
+"trOD":"Datos abiertos",
+"trDelay":"Las instantáneas se están retrasando. Las cifras más recientes pueden tener unas horas de antigüedad.",
+"t5h":"Datos abiertos",
+"t5p":"Los archivos JSON de /data/ son de uso libre si citas a Sedotan como fuente. Contienen contadores diarios y horarios de Blockscout y una lista de contratos activos estimada a partir de muestras. Todo lo basado en una muestra se indica como tal.",
 "ogD":"Sedotan es un rastreador gratuito de la comunidad con datos públicos de Blockscout sobre la actividad de Robinhood Chain en vivo, sin inicio de sesión ni wallet (no es un sitio oficial de Robinhood).",
 "n6":"Cómo funciona",
 "thm":"Cambiar tema",
@@ -1405,6 +1499,34 @@ ar:{"n1":"نظرة عامة",
 "dFi":"عرض أول {n} معاملة. شاهد الباقي على Blockscout:",
 "dGUs":"Gas المستخدم",
 "dGLm":"حد الـ gas",
+"trT":"الاتجاهات",
+"trH":"سجلّ Sedotan الخاص، مبني على لقطات كل ساعة من بيانات Blockscout العامة.",
+"trRL":"النطاق الزمني",
+"trR7":"7 أيام",
+"trR30":"30 يومًا",
+"trRA":"الكل",
+"trNone":"بيانات الاتجاهات غير متاحة بعد. ربما لم تبدأ لقطات Sedotan الساعية.",
+"trWait":"بدأ Sedotan التتبّع في {d}. تظهر الاتجاهات بعد اليوم الكامل الأول.",
+"trNA":"العناوين الجديدة يوميًا",
+"trGas":"متوسط سعر الـ gas (Gwei)",
+"trEth":"سعر ETH (USD)",
+"trNoP":"لا يوجد سجل أسعار كافٍ بعد.",
+"trCT":"معاملات اليوم",
+"trCA":"العناوين الجديدة اليوم",
+"trCmp":"{p} مقارنة بمتوسط 7 أيام",
+"trToday":"اليوم لم ينتهِ بعد، لذا فأرقام اليوم وعموده في الرسم جزئية.",
+"trPart":"يوم جزئي",
+"trSB":"عدد الأيام: {n}. الأعلى: {h} في {d}. المتوسط: {a} يوميًا.",
+"trSL":"عدد الأيام: {n}. الأحدث: {l}. النطاق: من {lo} إلى {hi}.",
+"trTop":"أكثر العقود نشاطًا هذا الأسبوع (بالعيّنة)",
+"trTopN":"تقدير من {n} عيّنة ساعية من أحدث المعاملات، وليست إجماليات دقيقة.",
+"trTopE":"لا يوجد نشاط للعقود في العيّنات بعد.",
+"trTS":"المعاملات في العيّنات",
+"trUpd":"آخر تحديث للبيانات {t} · التتبّع منذ {d}",
+"trOD":"بيانات مفتوحة",
+"trDelay":"لقطات البيانات متأخرة. قد تكون أحدث الأرقام قديمة ببضع ساعات.",
+"t5h":"بيانات مفتوحة",
+"t5p":"ملفات JSON في /data/ حرة الاستخدام إذا ذكرت Sedotan كمصدر. تتضمن عدّادات يومية وساعية من Blockscout وقائمة بالعقود النشطة مقدَّرة من عيّنات. وكل ما يعتمد على عيّنة يُشار إليه بذلك.",
 "ogD":"Sedotan متتبّع مجتمعي مجاني يعرض نشاط Robinhood Chain المباشر من بيانات Blockscout العامة، بلا تسجيل دخول وبلا محفظة (وليس موقعًا رسميًا لـ Robinhood).",
 "n6":"كيف يعمل",
 "thm":"تبديل المظهر",
@@ -1665,6 +1787,34 @@ ru:{"n1":"Обзор",
 "dFi":"Показаны первые {n} транзакций. Остальные — в Blockscout:",
 "dGUs":"Использовано gas",
 "dGLm":"Лимит gas",
+"trT":"Тренды",
+"trH":"Собственная история Sedotan: почасовые снимки публичных данных Blockscout.",
+"trRL":"Период",
+"trR7":"7 дней",
+"trR30":"30 дней",
+"trRA":"Всё время",
+"trNone":"Данных о трендах пока нет. Возможно, почасовые снимки Sedotan ещё не начались.",
+"trWait":"Sedotan начал отслеживание {d}. Тренды появятся после первого полного дня.",
+"trNA":"Новые адреса по дням",
+"trGas":"Средняя цена gas (Gwei)",
+"trEth":"Цена ETH (USD)",
+"trNoP":"Истории цен пока недостаточно.",
+"trCT":"Транзакции сегодня",
+"trCA":"Новые адреса сегодня",
+"trCmp":"{p} к среднему за 7 дней",
+"trToday":"Сегодняшний день ещё не закончился, поэтому цифры за сегодня и столбец на графике неполные.",
+"trPart":"неполный день",
+"trSB":"Показано дней: {n}. Максимум: {h} ({d}). В среднем: {a} в день.",
+"trSL":"Показано дней: {n}. Последнее: {l}. Диапазон: от {lo} до {hi}.",
+"trTop":"Самые загруженные контракты недели (по выборке)",
+"trTopN":"Оценка по {n} почасовым выборкам недавних транзакций, а не точные итоги.",
+"trTopE":"В выборках пока нет активности контрактов.",
+"trTS":"Транзакции в выборках",
+"trUpd":"Данные обновлены {t} · отслеживание с {d}",
+"trOD":"Открытые данные",
+"trDelay":"Снимки запаздывают. Последние цифры могут быть старше на несколько часов.",
+"t5h":"Открытые данные",
+"t5p":"JSON-файлы в /data/ можно свободно использовать, указывая Sedotan как источник. В них — дневные и почасовые счётчики Blockscout и список загруженных контрактов, оценённый по выборкам. Всё, что основано на выборке, помечено как таковое.",
 "ogD":"Sedotan — бесплатный общественный трекер активности Robinhood Chain на публичных данных Blockscout, без входа и без кошелька (это не официальный сайт Robinhood).",
 "n6":"Как это работает",
 "thm":"Сменить тему",
@@ -1925,6 +2075,34 @@ ja:{"n1":"概要",
 "dFi":"最初の {n} 件を表示しています。残りは Blockscout でご覧ください：",
 "dGUs":"使用 gas",
 "dGLm":"gas 上限",
+"trT":"トレンド",
+"trH":"公開されている Blockscout データの毎時スナップショットから作った、Sedotan 独自の履歴です。",
+"trRL":"期間",
+"trR7":"7日間",
+"trR30":"30日間",
+"trRA":"すべて",
+"trNone":"トレンドのデータはまだありません。Sedotan の毎時スナップショットが始まっていない可能性があります。",
+"trWait":"Sedotan は {d} から記録を始めました。最初の1日が終わるとトレンドが表示されます。",
+"trNA":"1日あたりの新規アドレス",
+"trGas":"平均 gas 価格（Gwei）",
+"trEth":"ETH 価格（USD）",
+"trNoP":"価格の履歴がまだ足りません。",
+"trCT":"今日のトランザクション",
+"trCA":"今日の新規アドレス",
+"trCmp":"7日平均比 {p}",
+"trToday":"今日はまだ終わっていないため、今日の数値とグラフの棒は途中経過です。",
+"trPart":"途中の日",
+"trSB":"{n} 日分を表示。最大：{d} の {h}。平均：1日 {a}。",
+"trSL":"{n} 日分を表示。最新：{l}。範囲：{lo} ～ {hi}。",
+"trTop":"今週最も利用されたコントラクト（サンプル）",
+"trTopN":"直近のトランザクションの毎時サンプル {n} 回からの推定であり、正確な合計ではありません。",
+"trTopE":"サンプルにはまだコントラクトの動きがありません。",
+"trTS":"サンプル内のトランザクション",
+"trUpd":"データ更新 {t} · 記録開始 {d}",
+"trOD":"オープンデータ",
+"trDelay":"スナップショットが遅れています。最新の数値は数時間前のものかもしれません。",
+"t5h":"オープンデータ",
+"t5p":"/data/ の JSON ファイルは、Sedotan を出典として明記すれば自由に使えます。Blockscout の日次・毎時カウンターと、サンプルから推定した利用の多いコントラクトの一覧が入っています。サンプルに基づくものにはその旨を表示しています。",
 "ogD":"Sedotan は、Blockscout の公開データで Robinhood Chain のライブ動向を確認できる、無料のコミュニティ運営トラッカーです。ログインもウォレットも不要です（Robinhood の公式サイトではありません）。",
 "n6":"しくみ",
 "thm":"テーマを切り替え",
@@ -2185,6 +2363,34 @@ ko:{"n1":"개요",
 "dFi":"처음 {n}건의 트랜잭션을 표시했습니다. 나머지는 Blockscout에서 확인하세요:",
 "dGUs":"사용 gas",
 "dGLm":"gas 한도",
+"trT":"트렌드",
+"trH":"공개 Blockscout 데이터를 매시간 저장한 스냅샷으로 만든 Sedotan 자체 기록입니다.",
+"trRL":"기간",
+"trR7":"7일",
+"trR30":"30일",
+"trRA":"전체",
+"trNone":"아직 트렌드 데이터가 없습니다. Sedotan의 시간별 스냅샷이 아직 시작되지 않았을 수 있습니다.",
+"trWait":"Sedotan은 {d}부터 기록을 시작했습니다. 첫 번째 하루가 지나면 트렌드가 표시됩니다.",
+"trNA":"일별 신규 주소",
+"trGas":"평균 gas 가격 (Gwei)",
+"trEth":"ETH 가격 (USD)",
+"trNoP":"가격 기록이 아직 충분하지 않습니다.",
+"trCT":"오늘 트랜잭션",
+"trCA":"오늘 신규 주소",
+"trCmp":"7일 평균 대비 {p}",
+"trToday":"오늘은 아직 끝나지 않아 오늘 수치와 차트 막대는 일부만 반영됩니다.",
+"trPart":"진행 중인 날",
+"trSB":"{n}일 표시. 최고: {d}에 {h}. 평균: 하루 {a}.",
+"trSL":"{n}일 표시. 최근: {l}. 범위: {lo} ~ {hi}.",
+"trTop":"이번 주 가장 활발한 컨트랙트 (샘플)",
+"trTopN":"최근 트랜잭션의 시간별 샘플 {n}회로 추정한 값이며 정확한 합계가 아닙니다.",
+"trTopE":"샘플에 컨트랙트 활동이 아직 없습니다.",
+"trTS":"샘플 트랜잭션",
+"trUpd":"데이터 업데이트 {t} · 기록 시작 {d}",
+"trOD":"오픈 데이터",
+"trDelay":"스냅샷이 지연되고 있습니다. 최신 수치가 몇 시간 늦을 수 있습니다.",
+"t5h":"오픈 데이터",
+"t5p":"/data/의 JSON 파일은 Sedotan을 출처로 밝히면 자유롭게 사용할 수 있습니다. Blockscout의 일별·시간별 카운터와 샘플로 추정한 활발한 컨트랙트 목록이 들어 있으며, 샘플 기반 수치에는 그렇게 표시되어 있습니다.",
 "ogD":"Sedotan은 Blockscout의 공개 데이터로 Robinhood Chain 활동을 실시간으로 보여 주는 무료 커뮤니티 트래커이며, 로그인도 지갑도 필요 없습니다(Robinhood 공식 사이트가 아닙니다).",
 "n6":"작동 방식",
 "thm":"테마 전환",
@@ -2445,6 +2651,34 @@ vi:{"n1":"Tổng quan",
 "dFi":"Đang hiển thị {n} giao dịch đầu tiên. Xem phần còn lại trên Blockscout:",
 "dGUs":"Gas đã dùng",
 "dGLm":"Giới hạn gas",
+"trT":"Xu hướng",
+"trH":"Lịch sử riêng của Sedotan, tạo từ các ảnh chụp theo giờ của dữ liệu công khai Blockscout.",
+"trRL":"Khoảng thời gian",
+"trR7":"7 ngày",
+"trR30":"30 ngày",
+"trRA":"Tất cả",
+"trNone":"Chưa có dữ liệu xu hướng. Có thể các ảnh chụp theo giờ của Sedotan chưa bắt đầu.",
+"trWait":"Sedotan bắt đầu theo dõi từ {d}. Xu hướng sẽ xuất hiện sau ngày đầy đủ đầu tiên.",
+"trNA":"Địa chỉ mới mỗi ngày",
+"trGas":"Giá gas trung bình (Gwei)",
+"trEth":"Giá ETH (USD)",
+"trNoP":"Chưa đủ lịch sử giá.",
+"trCT":"Giao dịch hôm nay",
+"trCA":"Địa chỉ mới hôm nay",
+"trCmp":"{p} so với trung bình 7 ngày",
+"trToday":"Hôm nay chưa kết thúc nên số liệu hôm nay và cột trên biểu đồ chỉ là một phần.",
+"trPart":"ngày chưa đủ",
+"trSB":"Hiển thị {n} ngày. Cao nhất: {h} vào {d}. Trung bình: {a} mỗi ngày.",
+"trSL":"Hiển thị {n} ngày. Mới nhất: {l}. Khoảng: từ {lo} đến {hi}.",
+"trTop":"Contract bận rộn nhất tuần này (lấy mẫu)",
+"trTopN":"Ước tính từ {n} mẫu theo giờ của các giao dịch gần đây, không phải tổng chính xác.",
+"trTopE":"Chưa có hoạt động contract nào trong các mẫu.",
+"trTS":"Giao dịch được lấy mẫu",
+"trUpd":"Dữ liệu cập nhật {t} · theo dõi từ {d}",
+"trOD":"Dữ liệu mở",
+"trDelay":"Các ảnh chụp đang bị chậm. Số liệu mới nhất có thể cũ vài giờ.",
+"t5h":"Dữ liệu mở",
+"t5p":"Các tệp JSON trong /data/ được tự do sử dụng nếu bạn ghi nguồn là Sedotan. Chúng gồm bộ đếm theo ngày và theo giờ từ Blockscout cùng danh sách contract bận rộn ước tính từ mẫu. Mọi số liệu dựa trên mẫu đều được ghi rõ.",
 "ogD":"Sedotan là công cụ theo dõi cộng đồng miễn phí, hiển thị hoạt động trực tiếp của Robinhood Chain từ dữ liệu công khai của Blockscout, không cần đăng nhập, không cần ví (không phải trang chính thức của Robinhood).",
 "n6":"Cách hoạt động",
 "thm":"Đổi giao diện",
@@ -2705,6 +2939,34 @@ tr:{"n1":"Genel Bakış",
 "dFi":"İlk {n} işlem gösteriliyor. Geri kalanı Blockscout’ta:",
 "dGUs":"Kullanılan gas",
 "dGLm":"Gas limiti",
+"trT":"Trendler",
+"trH":"Sedotan’ın kendi geçmişi; herkese açık Blockscout verilerinin saatlik anlık görüntülerinden oluşturulur.",
+"trRL":"Zaman aralığı",
+"trR7":"7 gün",
+"trR30":"30 gün",
+"trRA":"Tümü",
+"trNone":"Trend verisi henüz yok. Sedotan’ın saatlik anlık görüntüleri henüz başlamamış olabilir.",
+"trWait":"Sedotan {d} tarihinde takibe başladı. Trendler ilk tam günden sonra görünür.",
+"trNA":"Günlük yeni adresler",
+"trGas":"Ortalama gas fiyatı (Gwei)",
+"trEth":"ETH fiyatı (USD)",
+"trNoP":"Henüz yeterli fiyat geçmişi yok.",
+"trCT":"Bugünkü işlemler",
+"trCA":"Bugünkü yeni adresler",
+"trCmp":"7 günlük ortalamaya göre {p}",
+"trToday":"Bugün henüz bitmedi; bu yüzden bugünün rakamları ve grafikteki sütunu kısmidir.",
+"trPart":"kısmi gün",
+"trSB":"{n} gün gösteriliyor. En yüksek: {d} günü {h}. Ortalama: günde {a}.",
+"trSL":"{n} gün gösteriliyor. Son: {l}. Aralık: {lo} – {hi}.",
+"trTop":"Bu haftanın en yoğun kontratları (örneklemeli)",
+"trTopN":"Son işlemlerden alınan {n} saatlik örnekten tahmin edilmiştir; kesin toplamlar değildir.",
+"trTopE":"Örneklerde henüz kontrat etkinliği yok.",
+"trTS":"Örneklenen işlemler",
+"trUpd":"Veriler {t} güncellendi · {d} tarihinden beri takip",
+"trOD":"Açık veri",
+"trDelay":"Anlık görüntüler gecikiyor. En son rakamlar birkaç saat eski olabilir.",
+"t5h":"Açık veri",
+"t5p":"/data/ içindeki JSON dosyalarını Sedotan’ı kaynak göstererek serbestçe kullanabilirsiniz. Blockscout’tan günlük ve saatlik sayaçları ve örneklerden tahmin edilen yoğun kontratlar listesini içerir. Örnekleme dayanan her şey bu şekilde etiketlenir.",
 "ogD":"Sedotan, Blockscout’un herkese açık verileriyle Robinhood Chain etkinliğini canlı gösteren, giriş ve cüzdan gerektirmeyen ücretsiz bir topluluk takipçisidir (resmî bir Robinhood sitesi değildir).",
 "n6":"Nasıl çalışır",
 "thm":"Temayı değiştir",
@@ -2997,6 +3259,61 @@ function search(){var a=$("a").value.trim(),r=$("res");
   var k=/^0x[0-9a-fA-F]{64}$/.test(a)?"tx/":/^0x[0-9a-fA-F]{40}$/.test(a)?"address/":/^\d{1,12}$/.test(a)?"block/":"";
   if(k){r.innerHTML="";resFn=null;location.hash="#/"+k+a;return}
   setRes(function(){r.innerHTML='<span class="err">'+t("bad")+'</span>'})}
+/* ---- Trends: reads data/*.json written hourly by scripts/snapshot.mjs ---- */
+var TR,trRange="30",trAt=0,trBusy=false,DAYRE=/^\d{4}-\d{2}-\d{2}$/;
+function fin(v){return typeof v==="number"&&isFinite(v)?v:null}
+function trFetch(f){return fetch("data/"+f,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function loadTrends(force){if(trBusy||(!force&&TR&&Date.now()-trAt<6e5))return;trBusy=true;
+  Promise.all([trFetch("meta.json"),trFetch("daily.json"),trFetch("top-contracts.json").catch(function(){return null})]).then(function(x){
+    var m=x[0],d=x[1];if(!m||typeof m!=="object"||!DAYRE.test(m.trackingSince||"")||!isFinite(Date.parse(m.updatedAt))||!Array.isArray(d))throw new Error("shape");
+    TR={meta:m,top:x[2]&&Array.isArray(x[2].contracts)?x[2]:null,daily:d.filter(function(r){return r&&typeof r.date==="string"&&DAYRE.test(r.date)}).map(function(r){return{date:r.date,na:fin(r.newAddresses),tx:fin(r.transactions),gas:fin(r.avgGasGwei),eth:fin(r.ethPrice),partial:r.partial===true}}).sort(function(a,b){return a.date<b.date?-1:1})};
+  }).catch(function(){if(!TR)TR=null}).then(function(){trAt=Date.now();trBusy=false;drawTrends()})}
+function dlf(s){return new Date(s+"T00:00:00Z").toLocaleDateString(LOC,{dateStyle:"medium",timeZone:"UTC"})}
+function trAdd(s,n){return new Date(Date.parse(s+"T00:00:00Z")+n*864e5).toISOString().slice(0,10)}
+function trW(half){var b=$("trbox"),w=b&&b.clientWidth?b.clientWidth-44:600;if(half&&w>=600)w=(w-24)/2;return Math.floor(Math.max(240,Math.min(1000,w)))}
+function trBars(rows){var W=trW(),H=150,pb=22,pt=16,n=rows.length,bw=W/n,mx=Math.max.apply(null,rows.map(function(r){return r.v}).concat(1));
+  var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(t("trNA"))+'"><defs><linearGradient id="tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".95"/><stop offset="1" style="stop-color:var(--acc2)" stop-opacity=".35"/></linearGradient></defs><line class="tbase" x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'"/><text class="axis" x="0" y="11">'+esc(nf.format(mx))+'</text>';
+  rows.forEach(function(r,i){var h=Math.max(r.v>0?2:0,r.v/mx*(H-pb-pt));o+='<rect class="tb'+(r.partial?' p':'')+'" x="'+(i*bw+bw*.15).toFixed(1)+'" y="'+(H-pb-h).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2"><title>'+esc(dl(r.date)+": "+nf.format(r.v)+(r.partial?" ("+t("trPart")+")":""))+'</title></rect>'});
+  return o+'<text class="axis" x="0" y="'+(H-5)+'">'+esc(dl(rows[0].date))+'</text><text class="axis" x="'+W+'" y="'+(H-5)+'" text-anchor="end">'+esc(dl(rows[n-1].date))+'</text></svg>'}
+function trLine(rows,fv,gid,lab){var W=trW(1),H=150,pb=22,pt=16,n=rows.length,vs=rows.map(function(r){return r.v}),lo=Math.min.apply(null,vs),hi=Math.max.apply(null,vs),pad=(hi-lo)*.1||Math.abs(hi)*.1||1;lo-=pad;hi+=pad;
+  var X=function(i){return 8+(n>1?i/(n-1):0)*(W-16)},Y=function(v){return pt+(1-(v-lo)/(hi-lo))*(H-pb-pt)};
+  var d=rows.map(function(r,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(r.v).toFixed(1)}).join(" ");
+  var o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lab)+'"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></linearGradient></defs><line class="tbase" x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'"/>'+
+   '<path class="ta" style="fill:url(#'+gid+')" d="'+d+' L'+X(n-1).toFixed(1)+' '+(H-pb)+' L'+X(0).toFixed(1)+' '+(H-pb)+' Z"/><path class="tln" d="'+d+'"/>';
+  rows.forEach(function(r,i){if(n<=40||i===n-1)o+='<circle class="tpt" cx="'+X(i).toFixed(1)+'" cy="'+Y(r.v).toFixed(1)+'" r="'+(i===n-1?3.5:2.2)+'"><title>'+esc(dl(r.date)+": "+fv(r.v))+'</title></circle>'});
+  return o+'<text class="axis" x="0" y="'+(H-5)+'">'+esc(dl(rows[0].date))+'</text><text class="axis" x="'+W+'" y="'+(H-5)+'" text-anchor="end">'+esc(dl(rows[n-1].date))+'</text></svg>'}
+function trSumL(rows,fv){var vs=rows.map(function(r){return r.v});return fm(t("trSL"),{n:nf.format(rows.length),l:fv(vs[vs.length-1]),lo:fv(Math.min.apply(null,vs)),hi:fv(Math.max.apply(null,vs))})}
+function trCmp(all,k,lab){var last=all[all.length-1];if(!last||last[k]===null)return"";
+  var ref=all.filter(function(r){return r.date<last.date&&r.date>=trAdd(last.date,-7)&&!r.partial&&r[k]!==null}).map(function(r){return r[k]});
+  var h='<div><small>'+lab+'</small><b>'+lt(esc(nf.format(last[k])))+'</b>';
+  if(ref.length>=3){var avg=ref.reduce(function(a,b){return a+b},0)/ref.length;
+    if(avg>0){var q=last[k]/avg-1,s=new Intl.NumberFormat(LOC,{style:"percent",maximumFractionDigits:0,signDisplay:"exceptZero"}).format(q);
+      h+='<small class="cmp '+(q>0?"up":q<0?"dn":"")+'"><span aria-hidden="true">'+(q>0?"▲ ":q<0?"▼ ":"")+'</span>'+fm(t("trCmp"),{p:lt(esc(s))})+'</small>'}}
+  return h+'</div>'}
+function drawTrends(){var el=$("trbox");if(!el)return;
+  if(TR===undefined){el.innerHTML=skel(4);return}
+  if(TR===null){el.innerHTML='<p class="msg">'+t("trNone")+' <button class="trr" type="button">'+t("retry")+'</button></p>';return}
+  var meta=TR.meta,all=TR.daily,since=meta.trackingSince,cut=trRange==="all"?since:trAdd(dayOf2(meta.updatedAt),-(+trRange-1)),
+    rows=all.filter(function(r){return r.date>=cut}),pick=function(k){return rows.filter(function(r){return r[k]!==null}).map(function(r){return{date:r.date,v:r[k],partial:r.partial}})};
+  var na=pick("na"),gs=pick("gas"),ep=pick("eth"),wait=function(){return'<p class="msg">'+fm(t("trWait"),{d:esc(dlf(since))})+'</p>'};
+  var last=all[all.length-1],cards=trCmp(all,"tx",t("trCT"))+trCmp(all,"na",t("trCA")),
+    tabs='<div class="trtabs" role="group" aria-label="'+esc(t("trRL"))+'">'+[["7","trR7"],["30","trR30"],["all","trRA"]].map(function(x){return'<button type="button" data-r="'+x[0]+'" aria-pressed="'+(trRange===x[0])+'">'+t(x[1])+'</button>'}).join("")+'</div>';
+  var h=tabs+(cards?'<div class="pst trcards">'+cards+'</div>':"")+(last&&last.partial&&last.date===dayOf2(meta.updatedAt)?'<p class="pnote">'+t("trToday")+'</p>':"");
+  h+='<div class="trc"><h3>'+t("trNA")+'</h3>'+(na.length>=2?trBars(na)+'<p class="pnote">'+fm(t("trSB"),{n:nf.format(na.length),h:nf.format(na.reduce(function(a,b){return b.v>a.v?b:a}).v),d:dl(na.reduce(function(a,b){return b.v>a.v?b:a}).date),a:nf.format(Math.round(na.reduce(function(a,b){return a+b.v},0)/na.length))})+(na[na.length-1].partial?" "+t("trPart")+".":"")+'</p>':wait())+'</div>';
+  h+='<div class="trg"><div class="trc"><h3>'+t("trGas")+'</h3>'+(gs.length>=2?trLine(gs,gasFmt,"tlg1",t("trGas"))+'<p class="pnote">'+trSumL(gs,gasFmt)+'</p>':wait())+'</div>'+
+     '<div class="trc"><h3>'+t("trEth")+'</h3>'+(ep.length>=2?trLine(ep,function(v){return usdF(v)||nf.format(v)},"tlg2",t("trEth"))+'<p class="pnote">'+trSumL(ep,function(v){return usdF(v)||nf.format(v)})+'</p>':'<p class="msg">'+t("trNoP")+'</p>')+'</div></div>';
+  var tp=TR.top,cs=tp&&tp.contracts.filter(function(c){return c&&typeof c.sampledTx==="number"}).slice(0,10)||[];
+  h+='<h3 class="wsub">'+t("trTop")+'</h3>'+(cs.length?tbl(t("trTop"),["wc1","trTS","wc3"],cs.map(function(c){var a=typeof c.address==="string"?c.address:"";return[adl(a,c.name?"<bdi>"+esc(c.name)+"</bdi>":lt(esc(sh(a))))+(va(a)?cpBtn(a,t("cpCt")):""),lt(nf.format(c.sampledTx)),c.sharePct!=null&&isFinite(c.sharePct)?lt(esc(dec(c.sharePct,1)+"%")):"—"]})).replace('class="tw dtb"','class="tw dtb wtb"')+'<p class="pnote">'+fm(t("trTopN"),{n:nf.format(tp.snapshots||0)})+'</p>':'<p class="msg">'+t("trTopE")+'</p>');
+  var age=Date.now()-Date.parse(meta.updatedAt);
+  h+='<p class="pnote trf">'+fm(t("trUpd"),{t:esc(ag2(meta.updatedAt)),d:esc(dlf(since))})+' · '+t("trOD")+': <a href="data/daily.json" target="_blank" rel="noopener">'+lt("/data/daily.json")+'</a></p>'+(age>108e5?'<p class="pnote trw">'+t("trDelay")+'</p>':"");
+  var f=document.activeElement&&document.activeElement.dataset&&el.contains(document.activeElement)?document.activeElement.dataset.r:null;
+  el.innerHTML=h;if(f){var b=el.querySelector('[data-r="'+f+'"]');if(b)b.focus()}}
+function dayOf2(iso){return new Date(Date.parse(iso)).toISOString().slice(0,10)}
+$("trbox").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.dataset.r){trRange=b.dataset.r;drawTrends()}else if(b.classList.contains("trr")){TR=undefined;drawTrends();loadTrends(true)}});
+var trw0=0;window.addEventListener("resize",function(){var w=$("trbox").clientWidth;if(TR&&Math.abs(w-trw0)>40&&!inD){trw0=w;drawTrends()}});
+setInterval(function(){if(!document.hidden&&!inD)loadTrends()},6e5);
+
 /* ---- in-site detail pages (hash routing, read-only) ---- */
 var HX=/^0x[0-9a-fA-F]{64}$/,NUM=/^\d{1,12}$/,pg=null,inD=false,navN=0,homeY=0,lastM=0,dca=new Map();
 function cget(p){var c=dca.get(p);if(c)return c;if(dca.size>300)dca.delete(dca.keys().next().value);
@@ -3163,7 +3480,7 @@ function dopen(r){pgKill();var v=$("dview");
 function drawDet(){if(!pg)return;pg.head();pg.panels.forEach(function(p){if(p.st)pdraw(p)})}
 function leaveDetail(){inD=false;pgKill();document.body.classList.remove("dt");document.title=t("ttl");
   var id=location.hash.slice(1),el=null;try{el=id?document.getElementById(decodeURIComponent(id)):null}catch(e){}
-  drawChart();drawPulse();
+  drawChart();drawPulse();drawTrends();
   if(el)el.scrollIntoView();else window.scrollTo({top:homeY,left:0,behavior:"auto"});
   if(Date.now()-lastM>15000)muat()}
 function onroute(init){var r=parseRoute();if(init!==true)navN++;
@@ -3182,9 +3499,9 @@ document.addEventListener("error",function(e){var i=e.target;if(i&&i.classList&&
 $("f").onsubmit=function(e){e.preventDefault();search()};
 document.addEventListener("click",function(e){var c=e.target.classList;if(!c)return;if(c.contains("rt"))muat();if(c.contains("rs"))search()});
 
-function muat(){lastM=Date.now();loadStats();loadChart();loadBlocks();loadTx();loadTok()}
+function muat(){lastM=Date.now();loadTrends();loadStats();loadChart();loadBlocks();loadTx();loadTok()}
 $("ulang").onclick=muat;
-setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();drawSample();sumChart();drawFav();strip();if(!parseRoute())muat();
+setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();drawPulse();drawSample();drawTrends();sumChart();drawFav();strip();if(!parseRoute())muat();
 setInterval(function(){if(!document.hidden&&!inD)loadStats()},30000);setInterval(function(){if(!document.hidden&&!inD){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden&&!inD)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&!inD)muat()});
 
 /* pemilih bahasa */
@@ -3196,7 +3513,7 @@ function langOpen(f){lOpen=true;lp.hidden=false;lb.setAttribute("aria-expanded",
 function langClose(back){if(!lOpen)return;lOpen=false;lp.hidden=true;lb.setAttribute("aria-expanded","false");nav.classList.remove("lo");if(back)lb.focus()}
 function railTxt(){if(typeof rs==="undefined"||!rs)return;rs.forEach(function(q){var h=q[0].querySelector("h2");if(h){q[1].setAttribute("aria-label",h.textContent);q[1].firstChild.textContent=h.textContent}})}
 function setLang(i){if(!LANGS[i])return;lpick(i);try{localStorage.setItem(LK,LCODE)}catch(e){}
-  setLoc();applyStatic();setMenu(menu.classList.contains("open"));langUI();buildCards();setLive(live);heroStats();drawChart();rB();rX();rK();drawPulse();drawSample();drawFav();restamp();
+  setLoc();applyStatic();setMenu(menu.classList.contains("open"));langUI();buildCards();setLive(live);heroStats();drawChart();rB();rX();rK();drawPulse();drawSample();drawTrends();drawFav();restamp();
   if(resFn)resFn();drawDet();if(rail)rail.setAttribute("aria-label",t("railL"));railTxt();if(tt)tt.setAttribute("aria-label",t("fTop"))}
 lb.onclick=function(){lOpen?langClose(true):langOpen()};
 lb.addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();langOpen()}else if(e.key==="ArrowUp"){e.preventDefault();langOpen("last")}});

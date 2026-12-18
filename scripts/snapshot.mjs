@@ -106,11 +106,31 @@ export async function fetchRpc(rpc, { blocks = RPC_BLOCKS, maxCodeLookups = RPC_
   };
 }
 
-export function makeClient({ api, gapMs = 300, retryMs = 1000, retries = 3, log = () => {} }) {
+// Blockscout developer API (https://docs.blockscout.com/devs/blockscout-api-responses-and-routes.md): the key is passed as the
+// `apikey` query parameter on https://api.blockscout.com/{chainId}/api/v2/...; replies carry x-credits-remaining / x-ratelimit-* headers.
+// The key is only ever added to the request URL here; it is never put into a message, log line or file.
+const GATEWAY_API = "https://api.blockscout.com/4663/api/v2", MAX_REQUESTS = 30;
+const authHint = (status, p) => ({
+  401: `API key rejected (HTTP 401) for ${p}: check the BLOCKSCOUT_API_KEY secret`,
+  402: `HTTP 402 for ${p}: credits exhausted, or the plan/chain/endpoint is not allowed for this key`,
+  404: `HTTP 404 for ${p}: chain 4663 or this route is not available through the API gateway`,
+  429: `HTTP 429 for ${p}: rate limit or free-plan credits exhausted`,
+}[status]);
+export function makeClient({ api, apiKey = "", maxRequests = Infinity, gapMs = 300, retryMs = 1000, retries = 3, log = () => {} }) {
+  const stat = { requests: 0, creditsRemaining: null };
   async function once(p) {
     let res;
-    try { res = await fetch(api + p, { headers: { "User-Agent": UA, Accept: "application/json" } }); }
-    catch (e) { throw new HttpError(0, "network error: " + (e.cause?.code || e.message)); }
+    if (stat.requests >= maxRequests) throw new HttpError(0, `request budget of ${maxRequests} per run used up`);
+    stat.requests++;
+    const url = api + p + (apiKey ? (p.includes("?") ? "&" : "?") + "apikey=" + encodeURIComponent(apiKey) : "");
+    try { res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" } }); }
+    catch (e) { throw new HttpError(0, "network error: " + (e.cause?.code || "fetch failed")); }
+    const cr = Number(res.headers.get("x-credits-remaining")); if (res.headers.get("x-credits-remaining") !== null && Number.isFinite(cr)) stat.creditsRemaining = cr;
+    if (!res.ok && apiKey && authHint(res.status, p) && !(res.headers.get("content-type") || "").includes("html")) {
+      const e = new HttpError(res.status, authHint(res.status, p));
+      const ra = Number(res.headers.get("retry-after")); if (Number.isFinite(ra) && ra >= 0) e.retryAfterMs = Math.min(ra, 60) * 1000;
+      e.auth = true; throw e;
+    }
     if (!res.ok) {
       const ct = res.headers.get("content-type") || "";
       const h = (n) => res.headers.get(n);
@@ -124,12 +144,12 @@ export function makeClient({ api, gapMs = 300, retryMs = 1000, retries = 3, log 
     }
     try { return await res.json(); } catch { throw new HttpError(res.status, "invalid JSON for " + p); }
   }
-  async function get(p, { optional404 = false } = {}) {
+  async function get(p, { optional404 = false, probe = false } = {}) {
     for (let i = 0; ; i++) {
       try { return await once(p); }
       catch (e) {
-        if (e.status === 404 && optional404) return null;
-        const retryable = e.status === 0 || e.status === 429 || e.status >= 500;
+        if (e.status === 404 && optional404 && !e.auth) return null;
+        const retryable = (e.status === 0 && !/budget/.test(e.message)) || (e.status === 429 && !probe) || e.status >= 500;
         if (!retryable || i >= retries) throw e;
         const wait = e.retryAfterMs ?? retryMs * 2 ** i;
         log(`retry ${i + 1}/${retries} for ${p} in ${wait} ms (${e.message})`);
@@ -137,12 +157,13 @@ export function makeClient({ api, gapMs = 300, retryMs = 1000, retries = 3, log 
       }
     }
   }
-  return { get, sleep: () => sleep(gapMs) };
+  return { get, sleep: () => sleep(gapMs), stat, left: () => maxRequests - stat.requests };
 }
 
 const qs = (o) => { const q = Object.entries(o || {}).filter(([, v]) => typeof v === "string" || typeof v === "number").map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`); return q.length ? "?" + q.join("&") : ""; };
 
 export function parseStats(j) {
+  if (j && typeof j === "object" && j.total_addresses === undefined && j.data && typeof j.data === "object") j = j.data; // tolerate a wrapped body
   if (!j || typeof j !== "object") throw new Error("/stats: unexpected response");
   const s = {
     totalAddresses: num(j.total_addresses), totalTransactions: num(j.total_transactions), totalBlocks: num(j.total_blocks),
@@ -238,7 +259,7 @@ export function update(state, snap, sample, charts, nowIso) {
   const contracts = [...agg.values()].sort((a, b) => b.sampledTx - a.sampledTx || (a.address < b.address ? -1 : 1)).slice(0, TOP_N)
     .map((c) => ({ ...c, sharePct: total ? r((c.sampledTx / total) * 100, 1) : null }));
   const top = { updatedAt: nowIso, windowHours: MAX_HOURS, isSample: true, snapshots: used, totalSample: total, contracts };
-  const meta = { updatedAt: nowIso, trackingSince, source: snap.source === "rpc" ? "Robinhood Chain public RPC" : "Blockscout", sampleSize: sample.n, ...(snap.source === "rpc" ? { sampleBlocks: sample.blocks, sampleWindowSec: sample.windowSec } : {}), schemaVersion: 1 };
+  const meta = { updatedAt: nowIso, trackingSince, source: snap.source === "rpc" ? "Robinhood Chain public RPC" : snap.sourceName || "Blockscout", sampleSize: sample.n, ...(snap.source === "rpc" ? { sampleBlocks: sample.blocks, sampleWindowSec: sample.windowSec } : {}), schemaVersion: 1 };
   return { meta, daily, hourly, samples, top };
 }
 
@@ -266,9 +287,12 @@ async function readJson(f, fallback) {
 
 export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodchain.blockscout.com/api/v2", dataDir = process.env.SEDOTAN_DATA_DIR || path.join(HERE, "..", "data"),
   now = new Date(), pages = Number(process.env.SEDOTAN_PAGES) || PAGES, gapMs = process.env.SEDOTAN_GAP_MS !== undefined ? Number(process.env.SEDOTAN_GAP_MS) : 300,
-  retryMs = process.env.SEDOTAN_RETRY_MS !== undefined ? Number(process.env.SEDOTAN_RETRY_MS) : 1000, rpcUrl = process.env.SEDOTAN_RPC || RPC_URL, dry = false, log = console.log } = {}) {
+  retryMs = process.env.SEDOTAN_RETRY_MS !== undefined ? Number(process.env.SEDOTAN_RETRY_MS) : 1000, rpcUrl = process.env.SEDOTAN_RPC || RPC_URL, apiKey = (process.env.BLOCKSCOUT_API_KEY || "").trim(), gatewayApi = process.env.SEDOTAN_GATEWAY || GATEWAY_API,
+  maxRequests = MAX_REQUESTS, dry = false, log: log0 = console.log } = {}) {
+  const redact = (m) => (apiKey ? String(m).split(apiKey).join("***").split(encodeURIComponent(apiKey)).join("***") : String(m));
+  const log = (m) => log0(redact(m));
   const nowIso = new Date(Math.floor(now.getTime() / 1000) * 1000).toISOString().replace(".000Z", "Z");
-  const c = makeClient({ api, gapMs, retryMs, log });
+  let c = makeClient({ api, gapMs, retryMs, log });
   const state = {
     meta: await readJson(path.join(dataDir, "meta.json"), null), daily: await readJson(path.join(dataDir, "daily.json"), []),
     hourly: await readJson(path.join(dataDir, "hourly.json"), []), samples: await readJson(path.join(dataDir, "samples.json"), []),
@@ -276,24 +300,40 @@ export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodc
   if (![state.daily, state.hourly, state.samples].every(Array.isArray)) throw new Error("existing data files have an unexpected shape");
   // One light probe of Blockscout. If the host answers with a challenge / 403 we do NOT try again and do not work around it:
   // we use the official public RPC instead.
-  let statsJson = null;
-  try { statsJson = await c.get("/stats"); }
-  catch (e) {
-    if (!(e.challenge || e.status === 403)) throw e;
-    log(`Blockscout is not available to this client (${e.message}); falling back to the official public RPC`);
+  // Source order: (a) Blockscout developer API with key, (b) public Blockscout host without key, (c) official public RPC.
+  // Each source gets exactly one light probe (/stats). A refusal (bad key, 402/429, chain unsupported, 403/challenge) is logged and
+  // the next source is tried; nothing is written until a source has delivered a complete, valid snapshot.
+  let statsJson = null, sourceName = null;
+  if (apiKey) {
+    const g = makeClient({ api: gatewayApi, apiKey, maxRequests, gapMs, retryMs, retries: 2, log });
+    try { const j = await g.get("/stats", { probe: true }); parseStats(j); statsJson = j; c = g; sourceName = "Blockscout API (api.blockscout.com, chain 4663)"; }
+    catch (e) {
+      // any failure of the gateway probe (refusal, outage, unexpected shape) moves on to the next source
+      log(`Blockscout API gateway unusable: ${e.message}; trying the public Blockscout host`);
+    }
+  } else log("BLOCKSCOUT_API_KEY not set; skipping the Blockscout API gateway");
+  if (!statsJson) {
+    try { if (apiKey) await c.sleep(); statsJson = await c.get("/stats"); sourceName = "Blockscout"; }
+    catch (e) {
+      if (!(e.challenge || e.status === 403)) throw e;
+      log(`Blockscout is not available to this client (${e.message}); falling back to the official public RPC`);
+    }
   }
   let snap, sample, charts = {};
   if (statsJson) {
-    snap = parseStats(statsJson);
-    charts = { tx: parseTxChart(await c.get("/stats/charts/transactions", { optional404: true })), price: parsePriceChart(await c.get("/stats/charts/market", { optional404: true })) };
+    snap = parseStats(statsJson); snap.sourceName = sourceName;
+    await c.sleep();
+    charts = { tx: parseTxChart(await c.get("/stats/charts/transactions", { optional404: true })) }; await c.sleep();
+    charts.price = parsePriceChart(await c.get("/stats/charts/market", { optional404: true }));
     const items = []; let q = "/transactions";
     for (let i = 0; i < pages; i++) {
+      await c.sleep();
+      if (i > 0 && c.left() <= 0) { log("request budget reached, stopping the transaction sample early"); break; }
       const j = await c.get(q);
       if (!j || !Array.isArray(j.items)) throw new Error("/transactions: unexpected response");
       items.push(...j.items);
       if (!j.next_page_params) break;
       q = "/transactions" + qs(j.next_page_params);
-      await c.sleep();
     }
     sample = summarizeSample(items);
   } else {
@@ -315,10 +355,11 @@ export async function run({ api = process.env.SEDOTAN_API || "https://robinhoodc
   }
   log(snap.source === "rpc"
     ? `ok (RPC): ${nowIso} block=${snap.blockNumber} gas=${r(snap.gasGwei, 4)} Gwei sample=${sample.n} tx in ${sample.blocks} blocks days=${out.daily.length} hours=${out.hourly.length}`
-    : `ok: ${nowIso} addresses=${snap.totalAddresses} tx=${snap.totalTransactions} sample=${sample.n} pages<=${pages} days=${out.daily.length} hours=${out.hourly.length}`);
+    : `ok (${snap.sourceName}): requests=${c.stat.requests}${c.stat.creditsRemaining !== null ? ` credits_remaining=${c.stat.creditsRemaining}` : ""} ${nowIso} addresses=${snap.totalAddresses} tx=${snap.totalTransactions} sample=${sample.n} pages<=${pages} days=${out.daily.length} hours=${out.hourly.length}`);
   return out;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  run({ dry: process.argv.includes("--dry") }).catch((e) => { console.error("snapshot failed, data files untouched: " + e.message); process.exit(1); });
+  const key = (process.env.BLOCKSCOUT_API_KEY || "").trim();
+  run({ dry: process.argv.includes("--dry") }).catch((e) => { console.error("snapshot failed, data files untouched: " + (key ? String(e.message).split(key).join("***") : e.message)); process.exit(1); });
 }

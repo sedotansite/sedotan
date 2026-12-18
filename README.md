@@ -31,6 +31,14 @@ If any request fails or the data looks invalid (empty sample, negative or sharpl
 | `data/top-contracts.json` | `isSample: true`, `snapshots`, `windowHours`, and `contracts[]` with `address`, `name`, `sampledTx`, `sharePct` (7-day window) |
 | `data/samples.json` | Per-hour sample summaries used to build `top-contracts.json` |
 
+**Data sources, in order.** Each source gets one light probe (`/stats`); a refusal is logged with a clear message and the next source is tried. Nothing is written until one source has delivered a complete, valid snapshot, and the source used is recorded in `data/meta.json` (`source`).
+
+1. **Blockscout developer API with a key** (used only when `BLOCKSCOUT_API_KEY` is set): `https://api.blockscout.com/4663/api/v2/...?apikey=...`, see <https://docs.blockscout.com/devs/blockscout-api-responses-and-routes.md>. A wrong key (401), exhausted credits or a plan/chain restriction (402/429) or an unsupported chain (404) fall through to the next source. At most 30 requests per run (about 600 credits at the default 20 credits per call, against 100K free credits per day), 300 ms between requests; the log shows the request count and `x-credits-remaining` when the API sends it.
+2. **Public Blockscout host without a key** (`robinhoodchain.blockscout.com`): one probe, never repeated on 403 or a Cloudflare challenge.
+3. **Official public RPC** (below).
+
+Setting the key: in the GitHub repository go to *Settings → Secrets and variables → Actions* and add a repository secret named `BLOCKSCOUT_API_KEY` (free key from <https://dev.blockscout.com/>). The workflow passes it to the script as an environment variable. The key is only used by this script on the runner: it is never printed, never written to `data/`, and never part of `index.html`; the website in the browser keeps using the public host without a key. Locally: `BLOCKSCOUT_API_KEY=... node scripts/snapshot.mjs --dry`.
+
 **Fallback to the official RPC.** The script first makes one light request to Blockscout `/stats`. If Blockscout answers with a Cloudflare challenge or HTTP 403, the script does not retry it and does not try to get around it; it switches to the official public Robinhood Chain RPC (`https://rpc.mainnet.chain.robinhood.com/`, from <https://docs.robinhood.com/chain/add-network-to-wallet>). It checks `eth_chainId` = `0x1237` (4663), then reads the block height, `eth_gasPrice`, and the latest 30 blocks with full transactions (300 ms apart, 15 s timeout, up to 3 retries for temporary errors; a challenge from the RPC is never retried). Arbitrum system transactions (type `0x6a`) are not counted. Receiving addresses are classified with `eth_getCode` (cached per run, at most 40 lookups).
 
 - Exact on-chain values: block height, gas price, blocks per hour (from consecutive snapshots, only when they are 10 min to 6 h apart).
@@ -46,7 +54,7 @@ Limits to keep in mind:
 
 The data is open: free to use, please credit Sedotan.
 
-To run it yourself: `node scripts/snapshot.mjs` (add `--dry` to print without writing). Tests: `node --test scripts/snapshot.test.mjs`. Environment overrides: `SEDOTAN_API`, `SEDOTAN_RPC`, `SEDOTAN_DATA_DIR`, `SEDOTAN_PAGES`, `SEDOTAN_GAP_MS`, `SEDOTAN_RETRY_MS`.
+To run it yourself: `node scripts/snapshot.mjs` (add `--dry` to print without writing). Tests: `node --test scripts/snapshot.test.mjs`. Environment overrides: `BLOCKSCOUT_API_KEY`, `SEDOTAN_GATEWAY`, `SEDOTAN_API`, `SEDOTAN_RPC`, `SEDOTAN_DATA_DIR`, `SEDOTAN_PAGES`, `SEDOTAN_GAP_MS`, `SEDOTAN_RETRY_MS`.
 
 ## Links
 

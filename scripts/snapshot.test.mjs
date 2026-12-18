@@ -15,7 +15,7 @@ function mockApi(opts = {}) {
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url, "http://x"), p = u.pathname.replace(/^\/api\/v2/, "");
     st.calls.push(req.url);
-    const send = (code, body, h = {}) => { res.writeHead(code, { "content-type": "application/json", ...h }); res.end(typeof body === "string" ? body : JSON.stringify(body)); };
+    const send = (code, body, h = {}) => { res.writeHead(code, { "content-type": "application/json", ...(st.credits !== undefined ? { "x-credits-remaining": String(st.credits) } : {}), ...h }); res.end(typeof body === "string" ? body : JSON.stringify(body)); };
     if (st.fail && st.fail(p, st, u, send)) return;
     if (p === "/stats") return send(200, st.stats);
     if (p === "/stats/charts/transactions") return send(200, { chart_data: [{ date: "2026-12-16", transactions_count: "100" }, { date: "2026-12-17", transactions_count: 200 }, { date: "bad", transactions_count: 1 }] });
@@ -172,6 +172,78 @@ test("Blockscout 5xx is not treated as a block: no RPC fallback", async () => {
   m.st.fail = (p, s, u, send) => { send(503, { message: "down" }); return true; };
   await assert.rejects(run({ ...opts(m, d, "2026-12-18T10:07:00Z"), rpcUrl: r.url }), /503/);
   assert.equal(r.st.calls.length, 0); assert.deepEqual(await readdir(d), []);
+});
+
+// --- Blockscout developer API (key) ---------------------------------------------------------
+const KEY = "proapi_SECRETKEY123";
+const gw = async (mode) => { const g = await mockApi(); g.st.credits = 99000; g.st.fail = (p, st, u, send) => {
+  if (mode === "401" || u.searchParams.get("apikey") !== KEY && mode === "ok") { send(401, { error: "invalid api key " + u.searchParams.get("apikey"), source: "internal" }); return true; }
+  if (mode === "402") { send(402, { error: "Featured chain 4663 requires one of the following plans", source: "internal" }); return true; }
+  if (mode === "429") { send(429, { error: "credits exhausted", source: "internal" }); return true; }
+  if (mode === "404") { send(404, { error: "chain not supported", source: "internal" }); return true; }
+  if (mode === "shape" && p === "/stats") { send(200, { unexpected: true }); return true; }
+  return false; }; return g; };
+const keyed = (g, m, d, now, extra = {}) => { const logs = []; return { logs, o: { ...opts(m, d, now), gatewayApi: g.api, apiKey: KEY, log: (x) => logs.push(x), ...extra } }; };
+const noKey = async (d) => { for (const f of await readdir(d)) assert.ok(!(await readFile(path.join(d, f), "utf8")).includes("SECRETKEY"), f + " must not contain the key"); };
+
+test("API key: gateway is the main source, key sent as apikey, credits logged, key never in logs or files", async () => {
+  const g = await gw("ok"), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  const { logs, o } = keyed(g, m, d, "2026-12-18T10:07:00Z"); await run(o);
+  assert.equal(m.st.calls.length, 0, "public host not touched");
+  assert.ok(g.st.calls.length >= 4 && g.st.calls.length <= 30);
+  assert.ok(g.st.calls.every((c) => c.includes("apikey=" + KEY)));
+  assert.equal((await read(d, "meta.json")).source, "Blockscout API (api.blockscout.com, chain 4663)");
+  assert.ok(logs.some((x) => /requests=\d+ credits_remaining=99000/.test(x)), logs.join("\n"));
+  assert.ok(!logs.join("\n").includes("SECRETKEY")); await noKey(d);
+});
+
+test("API key: at most 30 requests per run, sample stops early", async () => {
+  const g = await gw("ok"), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-")); g.st.pages = 100;
+  const { o } = keyed(g, m, d, "2026-12-18T10:07:00Z", { pages: 100 }); await run(o);
+  assert.equal(g.st.calls.length, 30);
+});
+
+for (const mode of ["401", "402", "429", "404", "shape"]) test(`API key: gateway ${mode} -> clear message, falls back to the public host, key not leaked`, async () => {
+  const g = await gw(mode), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  const { logs, o } = keyed(g, m, d, "2026-12-18T10:07:00Z"); await run(o);
+  const l = logs.join("\n");
+  assert.match(l, /Blockscout API gateway unusable: .+trying the public Blockscout host/);
+  if (mode === "401") assert.match(l, /API key rejected \(HTTP 401\)/);
+  if (mode === "402") assert.match(l, /HTTP 402.*credits exhausted/);
+  if (mode === "429") assert.match(l, /HTTP 429.*credits exhausted/);
+  if (mode === "404") assert.match(l, /chain 4663 or this route is not available/);
+  assert.equal(g.st.calls.length, 1, "one probe only, no retries on a refusal");
+  assert.equal((await read(d, "meta.json")).source, "Blockscout"); assert.ok(!l.includes("SECRETKEY")); await noKey(d);
+});
+
+test("API key: gateway refused and public host challenged -> RPC; everything refused -> files untouched", async () => {
+  const g = await gw("402"), m = await blocked(), r = await mockRpc(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  const { logs, o } = keyed(g, m, d, "2026-12-18T10:07:00Z", { rpcUrl: r.url }); await run(o);
+  assert.equal(m.st.blocked, 1); assert.equal((await read(d, "meta.json")).source, "Robinhood Chain public RPC");
+  assert.ok(!logs.join("\n").includes("SECRETKEY"));
+  const d2 = await mkdtemp(path.join(os.tmpdir(), "sed-")), r2 = await mockRpc({ mode: "challenge" }), k = keyed(g, m, d2, "2026-12-18T10:07:00Z", { rpcUrl: r2.url });
+  await assert.rejects(run(k.o), (e) => /bot challenge/.test(e.message) && !e.message.includes("SECRETKEY"));
+  assert.deepEqual(await readdir(d2), []);
+});
+
+test("API key: a failure mid-run (credits run out on page 2) leaves existing data untouched", async () => {
+  const g = await gw("ok"), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-"));
+  const k = keyed(g, m, d, "2026-12-18T10:07:00Z"); await run(k.o);
+  const before = await readFile(path.join(d, "hourly.json"), "utf8");
+  const ok = g.st.fail; g.st.fail = (p, st, u, send) => { if (/page=2/.test(u.search) || u.searchParams.get("page") === "2") { send(429, { error: "credits exhausted" }); return true; } return ok(p, st, u, send); };
+  await assert.rejects(run(keyed(g, m, d, "2026-12-18T11:07:00Z").o), /HTTP 429/);
+  assert.equal(await readFile(path.join(d, "hourly.json"), "utf8"), before);
+});
+
+test("no key set: the gateway is never contacted; index.html and the workflow handle the secret correctly", async () => {
+  const g = await gw("ok"), m = await mockApi(), d = await mkdtemp(path.join(os.tmpdir(), "sed-")), logs = [];
+  await run({ ...opts(m, d, "2026-12-18T10:07:00Z"), gatewayApi: g.api, apiKey: "", log: (x) => logs.push(x) });
+  assert.equal(g.st.calls.length, 0); assert.ok(logs.some((x) => /BLOCKSCOUT_API_KEY not set/.test(x)));
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+  const html = await readFile(path.join(root, "index.html"), "utf8");
+  assert.ok(!/BLOCKSCOUT_API_KEY|api\.blockscout\.com|apikey|proapi_/i.test(html), "index.html must not mention the key or the gateway");
+  const wf = await readFile(path.join(root, ".github/workflows/snapshot.yml"), "utf8");
+  assert.match(wf, /BLOCKSCOUT_API_KEY: \$\{\{ secrets\.BLOCKSCOUT_API_KEY \}\}/);
 });
 
 test("validation rejects a big drop in totals and an empty sample", async () => {

@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 20
       - name: Take snapshot
+        env:
+          BLOCKSCOUT_API_KEY: ${{ secrets.BLOCKSCOUT_API_KEY }}
         run: node scripts/snapshot.mjs
       - name: Commit data if it changed
         run: |

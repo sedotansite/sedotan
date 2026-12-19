@@ -2,5 +2,6 @@
 {"ts":"2026-12-18T23:28:40Z","totalAddresses":38507651,"totalTransactions":1390338693,"gasGwei":0.02,"ethPrice":1516.12,"utilizationPct":0,"blockTimeMs":121},
 {"ts":"2026-12-19T00:52:43Z","totalAddresses":38510383,"totalTransactions":1390338693,"gasGwei":0.03,"ethPrice":1542.42,"utilizationPct":0,"blockTimeMs":101},
 {"ts":"2026-12-19T01:51:52Z","totalAddresses":38511889,"totalTransactions":1390338693,"gasGwei":0.08,"ethPrice":1568.3,"utilizationPct":0,"blockTimeMs":111},
-{"ts":"2026-12-19T02:42:08Z","totalAddresses":38514103,"totalTransactions":1390338761,"gasGwei":0.02,"ethPrice":1564.52,"utilizationPct":0,"blockTimeMs":101}
+{"ts":"2026-12-19T02:42:08Z","totalAddresses":38514103,"totalTransactions":1390338761,"gasGwei":0.02,"ethPrice":1564.52,"utilizationPct":0,"blockTimeMs":101},
+{"ts":"2026-12-19T03:39:10Z","totalAddresses":38514103,"totalTransactions":1390338761,"gasGwei":0.02,"ethPrice":1556.06,"utilizationPct":0,"blockTimeMs":101}
 ]

@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sedotan.site/#website", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "inLanguage": ["en", "zh-CN", "es", "ar", "ru", "ja", "ko", "vi", "tr"], "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}, {"@type": "WebApplication", "@id": "https://sedotan.site/#app", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@id": "https://sedotan.site/#website"}, "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}]}</script>
 <script>/* I18N_V: bump this number whenever any i18n/*.json file changes (it busts the browser cache of the translation files) */
-var I18N_V="4";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
+var I18N_V="5";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
 if(__f&&window.fetch){__h.classList.add("i18nw");setTimeout(function(){__h.classList.remove("i18nw")},300);window.__i18n=[__f,fetch("i18n/"+__f+".json?v="+I18N_V).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})]}}catch(e){}</script>
 <style>
 @font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/sora-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -178,7 +178,7 @@ h2{position:relative}
 .fb p{max-width:34ch;margin:12px 0 0}
 .fbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
 .fbar a{color:var(--acc);text-decoration:none}
-@media (max-width:760px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+@media (max-width:760px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}.ft{padding-bottom:calc(26px + 76px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){.ht>*,.rv .grid>.card,.rv .na3>.card{opacity:1!important}.rv{filter:none}.dot{display:none}}
 
 body{font-size:16px;line-height:1.65}
@@ -388,6 +388,7 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 .dk{color:var(--mute);font-size:13px;margin:0 0 4px}
 #dh{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 12px;outline:none;overflow-wrap:anywhere}
 .hxr{display:flex;align-items:flex-start;gap:6px;margin:0 0 12px}
+.tu{display:block;color:var(--mute);font-size:12.5px;font-weight:400;margin-top:3px}.stk .tk{display:none}
 .hx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;word-break:break-all;direction:ltr;unicode-bidi:isolate;min-width:0}
 .dact{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.dact .favrow{margin:0}
 .dvb{color:var(--acc);font-weight:600;text-decoration:none}.dvb:hover{text-decoration:underline}
@@ -418,12 +419,12 @@ table,.dtb table{min-width:0}td{padding:10px 6px}th{padding:10px 6px}
 .stk tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
 .stk tr:last-child,.dtb tr:last-child,.bk tr:last-child{border-bottom:0}
 .bk tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.bk td{display:block;border:0;padding:0}.bk td:nth-child(2){grid-column:1/-1;color:var(--mute);font-size:13px}.bk td:nth-child(2) .tk{display:inline;margin:0 0 0 8px;font-size:12.5px}
+.bk td{display:block;border:0;padding:0}.bk td:nth-child(2){grid-column:1/-1;color:var(--mute);font-size:13px}.bk td:nth-child(2) .tu{display:inline;margin:0 0 0 8px}
 .bk td:nth-child(3){grid-row:1;grid-column:2}.bk td:nth-child(3)::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}
 .stk td{display:block;border:0;padding:0}.stk td:first-child{display:contents}
 .stk .hl{grid-column:1/-1;display:flex;align-items:center;gap:4px;min-width:0}
-.stk .tk{grid-column:1;min-width:0;margin:0;white-space:normal;overflow-wrap:anywhere}
-.stk .cmc{display:none}.stk td.tm{grid-column:2;color:var(--mute);font-size:13px}.stk td.vl{grid-column:3;justify-self:end}
+.stk .tk{display:block;grid-column:1;grid-row:2;min-width:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+.stk .cmc{display:none}.stk td.tm{grid-column:1/-1;grid-row:3;color:var(--mute);font-size:13px}.stk td.tm .tu{display:inline;margin:0 0 0 8px}.stk td.vl{grid-column:2/-1;grid-row:2;justify-self:end}
 .dtb tr{padding:10px 0;border-bottom:1px solid var(--line)}
 .dtb td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border:0;padding:3px 0;white-space:normal}
 .dtb td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}
@@ -434,7 +435,7 @@ table,.dtb table{min-width:0}td{padding:10px 6px}th{padding:10px 6px}
 /* trends */
 .trtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .trcards{margin:0 0 6px}.trcards .cmp{font-size:13px;margin-top:2px;color:var(--mute)}.trcards .cmp.up{color:var(--ok)}.trcards .cmp.dn{color:var(--err)}
-.trc{min-width:0;margin-top:18px}.trc h3,.trbox .wsub{font-size:16px;margin:0 0 8px}.trbox .wsub{margin-top:24px}
+.trcol{border:1px dashed var(--line);border-radius:12px;padding:22px 16px;text-align:center;margin:0}.trc{min-width:0;margin-top:18px}.trc h3,.trbox .wsub{font-size:16px;margin:0 0 8px}.trbox .wsub{margin-top:24px}
 .trg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 24px}
 .trbox svg{display:block;width:100%;height:auto;overflow:visible}
 .tbase{stroke:var(--line);stroke-width:1}.tb{fill:url(#tbg)}.tb.p{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
@@ -526,7 +527,6 @@ en:{"n1":"Overview",
 "naS":"Blockscout does not provide this figure right now",
 "c9":"Latest block number",
 "c9h":"from the latest blocks list",
-"c4d":"gap to the latest block number: ",
 "lg1":"Transactions per day",
 "lg2":"7-day average",
 "empty":"No data to show yet.",
@@ -553,8 +553,6 @@ en:{"n1":"Overview",
 "c2h":"since the chain began",
 "c3":"Total addresses",
 "c3h":"all addresses ever seen, not active wallets",
-"c4":"Total blocks (counter)",
-"c4h":"Blockscout counter, may differ from the latest block number",
 "c5":"Average gas price",
 "c5h":"current transaction cost",
 "c6":"Block time",
@@ -699,6 +697,8 @@ en:{"n1":"Overview",
 "c1y":"Yesterday (UTC)",
 "c1s":"Today's counter has not updated yet.",
 "tsKU":"Unknown method ({m})",
+"mUnk":"Unknown method",
+"trCol":"Collecting data… {n} of 7 days",
 "ago1":"<1s ago",
 "tsKE":"ETH transfer",
 "trT":"Trends",
@@ -708,7 +708,6 @@ en:{"n1":"Overview",
 "trR30":"30 days",
 "trRA":"All data",
 "trNone":"Trend data is not available yet. Sedotan’s hourly snapshots may not have started.",
-"trWait":"Sedotan started tracking on {d}. Trends appear after the first full day.",
 "trNA":"New addresses per day",
 "trGas":"Average gas price (Gwei)",
 "trEth":"ETH price (USD)",
@@ -872,7 +871,6 @@ var defs=[
  ["c2",function(j){return num(j.total_transactions)},fi,"c2h","S"],
  ["c3",function(j){return num(j.total_addresses)},fi,"c3h","S"],
  ["c9",function(){return lat()},fi,"c9h","B"],
- ["c4",function(j){return num(j.total_blocks)},fi,function(j){var a=lat(),b=num(j.total_blocks);return isFinite(a)&&isFinite(b)?t("c4d")+nf.format(a-b):t("c4h")},"S"],
  ["c5",function(){var p=gasPick();return p?p.v:NaN},gasFmt,function(){var p=gasPick();return p?p.h:t("c5h")},"G"],
  ["c6",function(j){return num(j.average_block_time)},function(n){return n>=1000?dec(n/1000,1)+t("sec"):Math.round(n)+" ms"},"c6h","S"],
  ["c7",function(j){return num(j.coin_price)},function(n){return usd.format(n)},function(j){var p=num(j.coin_price_change_percentage);return isFinite(p)?"\u2066"+(p>=0?"+":"")+dec(p,2)+"%\u2069 "+t("h24"):""},"S"],
@@ -941,7 +939,7 @@ function loadChart(){return get("/stats/charts/transactions").then(function(j){v
   chartErr=series.length<2?"empty":null;drawChart();stamp("u2");if(nums){refresh(false,"c1");heroStats()}if(typeof TR!=="undefined"&&TR)drawTrends()}).catch(function(){if(!series.length)chartErr="err";drawChart()})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});drawChart()}});
 
-function ago(ts){var s=Math.max(0,Math.round((Date.now()-new Date(ts))/1000)),u=s<60?"second":s<3600?"minute":"hour",v=u==="second"?s:u==="minute"?Math.floor(s/60):Math.floor(s/3600);
+function ago(ts){var s=Math.max(1,Math.floor((Date.now()-new Date(ts))/1000)),u=s<60?"second":s<3600?"minute":"hour",v=u==="second"?s:u==="minute"?Math.floor(s/60):Math.floor(s/3600);
   if(rtf)try{return rtf.format(-v,u)}catch(e){}return tm(new Date(ts))}
 function sh(h){h=String(h);return h.slice(0,10)+"…"+h.slice(-6)}
 function eth(w){if(w==null)return t("na");try{return n6.format(Number(BigInt(w)/BigInt("1000000000000"))/1e6)+" ETH"}catch(e){return t("na")}}
@@ -953,8 +951,8 @@ var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el
   if(!data.length){el.innerHTML=msg("empty");return}
   el.innerHTML='<div class="tw'+(id==="txs"?" stk":id==="blocks"?" bk":"")+'"><table><caption class="sr">'+t(caps[id])+'</caption><thead><tr>'+heads.map(function(h){return'<th scope="col">'+t(h)+"</th>"}).join("")+"</tr></thead><tbody>"+data.map(function(x){return"<tr>"+fn(x)+"</tr>"}).join("")+"</tbody></table></div>"}
 function td(x){return"<td>"+x+"</td>"}
-function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(bkl(b.height,"#"+nf.format(b.height))))+'<td title="'+esc(hms(b.timestamp))+'">'+esc(agoB(b.timestamp))+'<small class="tk">'+esc(hms(b.timestamp))+"</small></td>"+'<td data-l="'+esc(t("cx"))+'">'+(c==null?t("na"):lt(nf.format(c)))+"</td>"})}
-function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td('<span class="hl">'+lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx"))+'</span>'+kLine(x))+'<td class="cmc">'+mCell(x)+"</td>"+'<td class="tm">'+esc(ago(x.timestamp))+"</td>"+'<td class="vl">'+lt(eth(x.value))+"</td>"})}
+function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(bkl(b.height,"#"+nf.format(b.height))))+'<td title="'+esc(hms(b.timestamp))+'">'+tmc(b.timestamp)+"</td>"+'<td data-l="'+esc(t("cx"))+'">'+(c==null?t("na"):lt(nf.format(c)))+"</td>"})}
+function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td('<span class="hl">'+lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx"))+'</span>'+kLine(x))+'<td class="cmc">'+mCell(x)+"</td>"+'<td class="tm" title="'+esc(hms(x.timestamp))+'">'+tmc(x.timestamp)+"</td>"+'<td class="vl">'+lt(eth(x.value))+"</td>"})}
 function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(tkl(a,"<bdi>"+esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")+"</bdi>")+(a?cpBtn(a,t("cpTk")):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?lt(nf.format(+(x.holders_count!=null?x.holders_count:x.holders))):t("na"))+td(lt(esc(x.type||"ERC-20")))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,XL,blOk=false,pAn=true;
@@ -1066,13 +1064,13 @@ function drawTrends(){var el=$("trbox");if(!el)return;
   if(TR===null){el.innerHTML='<p class="msg">'+t("trNone")+' <button class="trr" type="button">'+t("retry")+'</button></p>';return}
   var meta=TR.meta,all=TR.daily,since=meta.trackingSince,cut=trRange==="all"?"":trAdd(dayOf2(meta.updatedAt),-(+trRange-1)),
     rows=all.filter(function(r){return r.date>=cut}),pick=function(k){return rows.filter(function(r){return r[k]!==null}).map(function(r){return{date:r.date,v:r[k],partial:r.partial}})};
-  var na=pick("na"),gs=pick("gas"),ep=pick("eth"),wait=function(){return'<p class="msg">'+fm(t("trWait"),{d:esc(dlf(since))})+'</p>'};
+  var na=pick("na"),gs=pick("gas"),ep=pick("eth"),wait=function(n){return'<p class="msg trcol">'+fm(t("trCol"),{n:lt(nf.format(n))})+'</p>'};
   var last=all[all.length-1],cards=trCmp(all,"tx",t("trCT"))+trCmp(all,"na",t("trCA")),
     tabs='<div class="trtabs" role="group" aria-label="'+esc(t("trRL"))+'">'+[["7","trR7"],["30","trR30"],["all","trRA"]].map(function(x){return'<button type="button" data-r="'+x[0]+'" aria-pressed="'+(trRange===x[0])+'">'+t(x[1])+'</button>'}).join("")+'</div>';
   var h=tabs+(cards?'<div class="pst trcards">'+cards+'</div>':"")+(last&&last.partial&&last.date===dayOf2(meta.updatedAt)?'<p class="pnote">'+t("trToday")+'</p>':"");
-  h+='<div class="trc"><h3>'+t("trNA")+'</h3>'+(na.length>=2?trBars(na)+'<p class="pnote">'+fm(t("trSB"),{n:nf.format(na.length),h:nf.format(na.reduce(function(a,b){return b.v>a.v?b:a}).v),d:dl(na.reduce(function(a,b){return b.v>a.v?b:a}).date),a:nf.format(Math.round(na.reduce(function(a,b){return a+b.v},0)/na.length))})+(na[na.length-1].partial?" "+t("trPart")+".":"")+'</p>':wait())+'</div>';
-  h+='<div class="trg"><div class="trc"><h3>'+t("trGas")+'</h3>'+(gs.length>=2?trLine(gs,gasFmt,"tlg1",t("trGas"))+'<p class="pnote">'+trSumL(gs,gasFmt)+'</p>':wait())+'</div>'+
-     '<div class="trc"><h3>'+t("trEth")+'</h3>'+(ep.length>=2?trLine(ep,function(v){return usdF(v)||nf.format(v)},"tlg2",t("trEth"))+'<p class="pnote">'+trSumL(ep,function(v){return usdF(v)||nf.format(v)})+'</p>':'<p class="msg">'+t("trNoP")+'</p>')+'</div></div>';
+  h+='<div class="trc"><h3>'+t("trNA")+'</h3>'+(na.length>=3?trBars(na)+'<p class="pnote">'+fm(t("trSB"),{n:nf.format(na.length),h:nf.format(na.reduce(function(a,b){return b.v>a.v?b:a}).v),d:dl(na.reduce(function(a,b){return b.v>a.v?b:a}).date),a:nf.format(Math.round(na.reduce(function(a,b){return a+b.v},0)/na.length))})+(na[na.length-1].partial?" "+t("trPart")+".":"")+'</p>':wait(na.length))+'</div>';
+  h+='<div class="trg"><div class="trc"><h3>'+t("trGas")+'</h3>'+(gs.length>=3?trLine(gs,gasFmt,"tlg1",t("trGas"))+'<p class="pnote">'+trSumL(gs,gasFmt)+'</p>':wait(gs.length))+'</div>'+
+     '<div class="trc"><h3>'+t("trEth")+'</h3>'+(ep.length>=3?trLine(ep,function(v){return usdF(v)||nf.format(v)},"tlg2",t("trEth"))+'<p class="pnote">'+trSumL(ep,function(v){return usdF(v)||nf.format(v)})+'</p>':ep.length?wait(ep.length):'<p class="msg">'+t("trNoP")+'</p>')+'</div></div>';
   var tp=TR.top,cs=tp&&tp.contracts.filter(function(c){return c&&typeof c.sampledTx==="number"}).slice(0,10)||[];
   h+='<h3 class="wsub">'+t("trTop")+'</h3>'+(cs.length?tbl(t("trTop"),["wc1","trTS","wc3"],cs.map(function(c){var a=typeof c.address==="string"?c.address:"";return[adl(a,c.name?"<bdi>"+esc(c.name)+"</bdi>":lt(esc(sh(a))))+(va(a)?cpBtn(a,t("cpCt")):""),lt(nf.format(c.sampledTx)),c.sharePct!=null&&isFinite(c.sharePct)?lt(esc(dec(c.sharePct,1)+"%")):"—"]})).replace('class="tw dtb"','class="tw dtb wtb"')+'<p class="pnote">'+fm(t("trTopN"),{n:nf.format(tp.snapshots||0)})+'</p>':'<p class="msg">'+t("trTopE")+'</p>');
   var age=Date.now()-Date.parse(meta.updatedAt);
@@ -1135,8 +1133,9 @@ function sWhy(x){var r=typeof x.revert_reason==="string"?x.revert_reason:(x.reve
   if(!r&&typeof x.result==="string"&&x.result&&x.result!=="success")r=x.result;return r.trim().slice(0,140)}
 function isSel(m){return/^0x[0-9a-fA-F]{8}$/.test(m)}
 function hx(m){return'<code class="hx">'+esc(m)+'</code>'}
-function mCell(x){var m=typeof x.method==="string"?x.method.trim():"";return m?(isSel(m)?hx(m):lt(esc(m))):"—"}
-function agoB(ts){var ms=Date.now()-new Date(ts);return ms<1000?t("ago1"):ago(ts)}
+function mCell(x){var m=typeof x.method==="string"?x.method.trim():"";return m?(isSel(m)?'<span title="'+esc(m)+'">'+t("mUnk")+"</span>":lt(esc(m))):"—"}
+function agoB(ts){var m=Date.parse(ts);if(!isFinite(m))return t("na");var ms=Date.now()-m;return ms<1000?t("ago1"):ago(ts)}
+function tmc(ts,cls){return esc(agoB(ts))+'<small class="tu">'+esc(hms(ts))+"</small>"}
 function hms(ts){var d=new Date(ts);return isFinite(d)?d.toISOString().slice(11,19)+" UTC":""}
 function sMeth(x){var d=x.decoded_input,m=d&&typeof d.method_call==="string"?/^\s*([A-Za-z_$][\w$]*)\s*\(/.exec(d.method_call):null;
   if(m)return m[1].slice(0,60);return typeof x.method==="string"&&x.method.trim()&&!isSel(x.method.trim())?x.method.trim().slice(0,60):""}

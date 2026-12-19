@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sedotan.site/#website", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "inLanguage": ["en", "zh-CN", "es", "ar", "ru", "ja", "ko", "vi", "tr"], "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}, {"@type": "WebApplication", "@id": "https://sedotan.site/#app", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@id": "https://sedotan.site/#website"}, "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}]}</script>
 <script>/* I18N_V: bump this number whenever any i18n/*.json file changes (it busts the browser cache of the translation files) */
-var I18N_V="3";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
+var I18N_V="4";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
 if(__f&&window.fetch){__h.classList.add("i18nw");setTimeout(function(){__h.classList.remove("i18nw")},300);window.__i18n=[__f,fetch("i18n/"+__f+".json?v="+I18N_V).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})]}}catch(e){}</script>
 <style>
 @font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/sora-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -409,13 +409,33 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 .pst .nv{font-size:16px;color:var(--mute);font-weight:600}.pst .rs2{font-size:12px;margin-top:2px}
 .dact a:not(.dvb){font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}.dact a:not(.dvb):hover{border-color:var(--acc);color:var(--acc)}
 .dtb table{min-width:520px}
+.hx,a[href^="#/tx/"],a[href^="#/address/"]:not(:has(bdi)),#dhx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:slashed-zero}.hx{font-size:.92em;direction:ltr;unicode-bidi:isolate}a[href^="#/tx/"],a[href^="#/address/"]:not(:has(bdi)){font-size:.93em}
+@media (max-width:600px){
+table,.dtb table{min-width:0}td{padding:10px 6px}th{padding:10px 6px}
+.tw:not(.stk):not(.dtb):not(.bk) td:first-child{white-space:normal;overflow-wrap:anywhere}
+.stk thead,.dtb thead,.bk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stk table,.stk tbody,.dtb table,.dtb tbody,.dtb tr,.bk table,.bk tbody{display:block}
+.stk tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.stk tr:last-child,.dtb tr:last-child,.bk tr:last-child{border-bottom:0}
+.bk tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.bk td{display:block;border:0;padding:0}.bk td:nth-child(2){grid-column:1/-1;color:var(--mute);font-size:13px}.bk td:nth-child(2) .tk{display:inline;margin:0 0 0 8px;font-size:12.5px}
+.bk td:nth-child(3){grid-row:1;grid-column:2}.bk td:nth-child(3)::before{content:attr(data-l) ": ";color:var(--mute);font-size:13px}
+.stk td{display:block;border:0;padding:0}.stk td:first-child{display:contents}
+.stk .hl{grid-column:1/-1;display:flex;align-items:center;gap:4px;min-width:0}
+.stk .tk{grid-column:1;min-width:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+.stk .cmc{display:none}.stk td.tm{grid-column:2;color:var(--mute);font-size:13px}.stk td.vl{grid-column:3;justify-self:end}
+.dtb tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.dtb td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border:0;padding:3px 0;white-space:normal}
+.dtb td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}
+.dtb .tc{display:block;min-width:0;text-align:end;overflow-wrap:anywhere}
+}
 .dp .pst{margin:0}
 .dp .msg{padding:18px 0}
 /* trends */
 .trtabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .trcards{margin:0 0 6px}.trcards .cmp{font-size:13px;margin-top:2px;color:var(--mute)}.trcards .cmp.up{color:var(--ok)}.trcards .cmp.dn{color:var(--err)}
 .trc{min-width:0;margin-top:18px}.trc h3,.trbox .wsub{font-size:16px;margin:0 0 8px}.trbox .wsub{margin-top:24px}
-.trg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 24px}
+.trg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 24px}
 .trbox svg{display:block;width:100%;height:auto;overflow:visible}
 .tbase{stroke:var(--line);stroke-width:1}.tb{fill:url(#tbg)}.tb.p{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}
 .tln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.tpt{fill:var(--acc);stroke:var(--panel);stroke-width:1}
@@ -436,7 +456,7 @@ body.dt .hero,body.dt main section.s:not(#det),body.dt .banner,body.dt .rail,bod
 <header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><nav class="links" id="menu" data-al="navL"><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cara" data-t="n6"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><div class="lang" id="lang"><button type="button" class="langb" id="langb" aria-haspopup="listbox" aria-expanded="false" aria-controls="langp" data-al="lgL"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><span id="langc">EN</span></button><span class="lgm" id="lgm" role="status"></span><div class="langp" id="langp" hidden><p class="lgt" id="lgt" data-t="lgT"></p><ul id="langl" role="listbox" aria-labelledby="lgt"></ul></div></div><button id="tema" data-al="thm"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="burger" id="burger" data-al="mO" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
 
 <main id="atas" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt"></b></span><h1 data-t="h1"></h1><p class="sr" data-t="hFb">Sedotan is a public tracker of Robinhood Chain activity. It needs no login and no wallet, and its data comes from Blockscout. Sedotan is a community project and is not an official Robinhood site.</p><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><dl class="hst" data-al="hsL"><div><dt data-t="hl"></dt><dd id="hs1">—</dd></div><div><dt data-t="c1"></dt><dd id="hs2">—</dd></div><div><dt data-t="c6"></dt><dd id="hs3">—</dd></div></dl><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt"></b></span><h1 data-t="h1"></h1><p class="sr" data-t="hFb">Sedotan is a public tracker of Robinhood Chain activity. It needs no login and no wallet, and its data comes from Blockscout. Sedotan is a community project and is not an official Robinhood site.</p><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><dl class="hst" data-al="hsL"><div><dt data-t="hl"></dt><dd id="hs1">—</dd></div><div><dt id="hs2l" data-t="c1"></dt><dd id="hs2">—</dd></div><div><dt data-t="c6"></dt><dd id="hs3">—</dd></div></dl><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
 <defs>
 <radialGradient id="dr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="var(--acc)" stop-opacity=".85"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".7"/></radialGradient>
 <linearGradient id="wg" x1="0" y1="290" x2="0" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--acc)" stop-opacity=".5"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".12"/></linearGradient></defs>
@@ -569,7 +589,7 @@ en:{"n1":"Overview",
 "fail":"Can’t be loaded right now.",
 "s6":"Search the chain",
 "s6h":"Paste a wallet or contract address, a transaction hash, or a block number. Press / anywhere to jump here.",
-"ph":"Address, transaction hash or block number",
+"ph":"Address, tx hash or block",
 "btn":"Search",
 "bad":"Not recognized. Use an address (0x and 40 characters), a transaction hash (0x and 64 characters), or a block number.",
 "wl":"Wallet",
@@ -676,6 +696,10 @@ en:{"n1":"Overview",
 "tsKF":"Failed",
 "tsKX":"Contract call: {m}",
 "tsKXn":"Contract call",
+"c1y":"Yesterday (UTC)",
+"c1s":"Today's counter has not updated yet.",
+"tsKU":"Unknown method ({m})",
+"ago1":"<1s ago",
 "tsKE":"ETH transfer",
 "trT":"Trends",
 "trH":"Sedotan’s own history, built from hourly snapshots of public Blockscout data.",
@@ -814,9 +838,9 @@ function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(e)
 $("tema").onclick=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==="light"?"dark":"light"};
 var rv=document.querySelectorAll(".rv");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -8% 0px"});rv.forEach(function(x){io.observe(x)})}else{rv.forEach(function(x){x.classList.add("in")})}
-function countTo(el,to,fmt){var from=el._v||0;el._v=to;el.classList.remove("sk");
+function countTo(el,to,fmt){var from=el._v||0,k=el._k=(el._k||0)+1;el._v=to;el.classList.remove("sk");
   if(reduce||from===to){el.textContent=fmt(to);return}
-  var t0=performance.now(),d=900;(function f(n){var p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+  var t0=performance.now(),d=900;(function f(n){if(el._k!==k)return;var p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
 
 var live=null,S=null,sFail=false,last=null,nums,hints,series=[],chartErr=null,days=30,B,X,K;
 function num(x){return x==null||x===""?NaN:+x}
@@ -839,8 +863,12 @@ function gasPick(){var g=S&&S.gas_prices,ks=["average","fast","slow"],i,v,a;
     if(v>0)return{v:v/1e9,h:a.length>1?fm(t("gTn"),{n:a.length}):t("gT1")}}
   return null}
 function gasFmt(n){return(!(n>=0.0001)?"< "+dec(0.0001,4):n<1?dec(n,4):n<=100?dec(n,2):fi(n))+" Gwei"}
+/* Blockscout's "today" counter can lag after midnight UTC and still show the previous day's total. h = complete days, oldest to newest. */
+function staleToday(v,h,now){if(!isFinite(v)||!h.length)return null;var y=h[h.length-1],r=h.slice(-7),avg=r.reduce(function(a,b){return a+b},0)/r.length;
+  return v===y||(h.length>1&&v===h[h.length-2])||((now||new Date()).getUTCHours()<2&&avg>0&&v>avg*.5)?{n:y}:null}
+function tdStale(j){return j?staleToday(num(j.transactions_today),series.map(function(x){return x.n}),new Date()):null}
 var defs=[
- ["c1",function(j){return num(j.transactions_today)},fi,"c1h","S"],
+ ["c1",function(j){var s=tdStale(j);return s?s.n:num(j.transactions_today)},fi,function(j){return tdStale(j)?t("c1s"):t("c1h")},"S"],
  ["c2",function(j){return num(j.total_transactions)},fi,"c2h","S"],
  ["c3",function(j){return num(j.total_addresses)},fi,"c3h","S"],
  ["c9",function(){return lat()},fi,"c9h","B"],
@@ -851,11 +879,12 @@ var defs=[
  ["c8",function(j){return num(j.network_utilization_percentage)},function(n){return n<0.01?"<"+dec(0.01,2)+"%":dec(n,2)+"%"},"c8h","S"]];
 function refresh(anim,only){defs.forEach(function(d,i){if(only&&d[0]!==only)return;var el=nums[i],v=NaN,src=d[4];
   try{v=d[1](S)}catch(e){}
+  if(d[0]==="c1"){var sl=tdStale(S)?t("c1y"):t("c1");hints[i].parentNode.querySelector("small").textContent=sl;var hl=$("hs2l");if(hl)hl.textContent=sl}
   var failed,loaded;
   if(src==="B"){failed=B===null;loaded=B!==undefined}
   else if(src==="G"){loaded=(!!S||sFail)&&BL!==undefined&&XL!==undefined;failed=loaded&&!S&&!BL&&!XL}
   else{failed=sFail&&!S;loaded=!!S}
-  if(isFinite(v)){el.classList.remove("na");el.classList.toggle("long",String(d[2](v)).length>11);if(anim)countTo(el,v,d[2]);else{el._v=v;el.classList.remove("sk");el.textContent=d[2](v)}
+  if(isFinite(v)){el.classList.remove("na");el.classList.toggle("long",String(d[2](v)).length>11);if(anim)countTo(el,v,d[2]);else{el._k=(el._k||0)+1;el._v=v;el.classList.remove("sk");el.textContent=d[2](v)}
     var h="";try{h=typeof d[3]==="function"?d[3](S):t(d[3])}catch(e){}hints[i].textContent=h}
   else if(failed||loaded){el.classList.remove("sk");el.classList.add("na");el.textContent=t("na");hints[i].textContent=failed?t("naH"):t("naS")}})}
 function heroStats(){var hm={c9:"hs1",c1:"hs2",c6:"hs3"};defs.forEach(function(d){var id=hm[d[0]];if(!id)return;var v=NaN;try{v=d[1](S)}catch(e){}$(id).textContent=isFinite(v)?d[2](v):"—"})}
@@ -909,7 +938,7 @@ function drawChart0(){var el=$("chart");hideTip();
 var cw0=0;window.addEventListener("resize",function(){var w=$("chart").clientWidth;if(Math.abs(w-cw0)>40&&series.length){cw0=w;drawChart()}});
 function loadChart(){return get("/stats/charts/transactions").then(function(j){var today=new Date().toISOString().slice(0,10);
   series=(j.chart_data||[]).map(function(x){var n=x.transactions_count!==undefined?x.transactions_count:(x.transaction_count!==undefined?x.transaction_count:x.tx_count);return{d:x.date,n:+n}}).filter(function(x){return x.d<today&&isFinite(x.n)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
-  chartErr=series.length<2?"empty":null;drawChart();stamp("u2")}).catch(function(){if(!series.length)chartErr="err";drawChart()})}
+  chartErr=series.length<2?"empty":null;drawChart();stamp("u2");if(nums){refresh(false,"c1");heroStats()}if(typeof TR!=="undefined"&&TR)drawTrends()}).catch(function(){if(!series.length)chartErr="err";drawChart()})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});drawChart()}});
 
 function ago(ts){var s=Math.max(0,Math.round((Date.now()-new Date(ts))/1000)),u=s<60?"second":s<3600?"minute":"hour",v=u==="second"?s:u==="minute"?Math.floor(s/60):Math.floor(s/3600);
@@ -922,10 +951,10 @@ var caps={blocks:"s3",txs:"s4",toks:"s5"};function list(id,heads,data,fn){var el
   if(data===undefined){el.innerHTML=msg("load");return}
   if(data===null){el.innerHTML=msg("fail",1);return}
   if(!data.length){el.innerHTML=msg("empty");return}
-  el.innerHTML='<div class="tw"><table><caption class="sr">'+t(caps[id])+'</caption><thead><tr>'+heads.map(function(h){return'<th scope="col">'+t(h)+"</th>"}).join("")+"</tr></thead><tbody>"+data.map(function(x){return"<tr>"+fn(x)+"</tr>"}).join("")+"</tbody></table></div>"}
+  el.innerHTML='<div class="tw'+(id==="txs"?" stk":id==="blocks"?" bk":"")+'"><table><caption class="sr">'+t(caps[id])+'</caption><thead><tr>'+heads.map(function(h){return'<th scope="col">'+t(h)+"</th>"}).join("")+"</tr></thead><tbody>"+data.map(function(x){return"<tr>"+fn(x)+"</tr>"}).join("")+"</tbody></table></div>"}
 function td(x){return"<td>"+x+"</td>"}
-function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(bkl(b.height,"#"+nf.format(b.height))))+td(esc(ago(b.timestamp)))+td(c==null?t("na"):lt(nf.format(c)))})}
-function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td(lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx"))+kLine(x))+td(lt(esc(x.method||"—")))+td(esc(ago(x.timestamp)))+td(lt(eth(x.value)))})}
+function rB(){list("blocks",["cb","ct","cx"],B,function(b){var c=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);return td(lt(bkl(b.height,"#"+nf.format(b.height))))+'<td title="'+esc(hms(b.timestamp))+'">'+esc(agoB(b.timestamp))+'<small class="tk">'+esc(hms(b.timestamp))+"</small></td>"+'<td data-l="'+esc(t("cx"))+'">'+(c==null?t("na"):lt(nf.format(c)))+"</td>"})}
+function rX(){list("txs",["ch","cm","ct","cv"],X,function(x){return td('<span class="hl">'+lt(txl(x.hash,esc(sh(x.hash))))+cpBtn(x.hash,t("cpTx"))+'</span>'+kLine(x))+'<td class="cmc">'+mCell(x)+"</td>"+'<td class="tm">'+esc(ago(x.timestamp))+"</td>"+'<td class="vl">'+lt(eth(x.value))+"</td>"})}
 function rK(){list("toks",["ck","cho","ty"],K,function(x){var a=x.address_hash||x.address||"";return td(tkl(a,"<bdi>"+esc(x.name||"—")+(x.symbol?" ("+esc(x.symbol)+")":"")+"</bdi>")+(a?cpBtn(a,t("cpTk")):""))+td((x.holders_count!=null?x.holders_count:x.holders)!=null?lt(nf.format(+(x.holders_count!=null?x.holders_count:x.holders))):t("na"))+td(lt(esc(x.type||"ERC-20")))})}
 function ld(path,cur,set,render,sid,keep){return get(path).then(function(j){if(keep)keep(j.items||[]);set((j.items||[]).slice(0,8));render();stamp(sid)}).catch(function(){if(!Array.isArray(cur()))set(null);render()})}
 var BL,XL,blOk=false,pAn=true;
@@ -1024,6 +1053,8 @@ function trLine(rows,fv,gid,lab){var W=trW(1),H=150,pb=22,pt=16,n=rows.length,vs
   return o+'<text class="axis" x="0" y="'+(H-5)+'">'+esc(dl(rows[0].date))+'</text><text class="axis" x="'+W+'" y="'+(H-5)+'" text-anchor="end">'+esc(dl(rows[n-1].date))+'</text></svg>'}
 function trSumL(rows,fv){var vs=rows.map(function(r){return r.v});return fm(t("trSL"),{n:nf.format(rows.length),l:fv(vs[vs.length-1]),lo:fv(Math.min.apply(null,vs)),hi:fv(Math.max.apply(null,vs))})}
 function trCmp(all,k,lab){var last=all[all.length-1];if(!last||last[k]===null)return"";
+  if(k==="tx"&&last.date===new Date().toISOString().slice(0,10)){var hs=series.length?series.map(function(x){return x.n}):all.filter(function(r){return r.date<last.date&&!r.partial&&r.tx!==null}).map(function(r){return r.tx}),st=staleToday(last.tx,hs,new Date());
+    if(st)return'<div><small>'+t("c1y")+'</small><b>'+lt(esc(nf.format(st.n)))+'</b><small>'+t("c1s")+'</small></div>'}
   var ref=all.filter(function(r){return r.date<last.date&&r.date>=trAdd(last.date,-7)&&!r.partial&&r[k]!==null}).map(function(r){return r[k]});
   var h='<div><small>'+lab+'</small><b>'+lt(esc(nf.format(last[k])))+'</b>';
   if(ref.length>=3){var avg=ref.reduce(function(a,b){return a+b},0)/ref.length;
@@ -1081,7 +1112,7 @@ function lA(o,cp){var h=va(o&&typeof o==="object"?(o.hash||o.address_hash||o.add
 function bdg(x){var s=x&&x.status,k=s==="ok"?"ok":s==="error"?"er":"pe";
   return'<span class="bd '+k+'"><i aria-hidden="true">'+(k==="ok"?"✓":k==="er"?"✕":"…")+'</i>'+t(k==="ok"?"dOk":k==="er"?"dBd":"dPe")+'</span>'}
 function skel(n){var o='<div class="dsk" aria-hidden="true">';for(var i=0;i<n;i++)o+='<i style="width:'+(55+(i*23)%40)+'%"></i>';return o+'</div><span class="sr" role="status">'+t("load")+'</span>'}
-function tbl(cap,hd,rows){return'<div class="tw dtb"><table><caption class="sr">'+esc(cap)+'</caption><thead><tr>'+hd.map(function(h){return'<th scope="col">'+t(h)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return"<tr>"+r.map(td).join("")+"</tr>"}).join("")+'</tbody></table></div>'}
+function tbl(cap,hd,rows){return'<div class="tw dtb"><table><caption class="sr">'+esc(cap)+'</caption><thead><tr>'+hd.map(function(h){return'<th scope="col">'+t(h)+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return"<tr>"+r.map(function(c,i){return'<td data-l="'+esc(t(hd[i]))+'"><span class="tc">'+c+"</span></td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>'}
 function npq(o){var q=[];Object.keys(o||{}).forEach(function(k){var v=o[k];if(typeof v==="string"||typeof v==="number")q.push(encodeURIComponent(k)+"="+encodeURIComponent(String(v)))});return q.length?"?"+q.join("&"):""}
 function hxrow(v,label){return'<p class="hxr"><code class="hx">'+esc(v)+'</code>'+cpBtn(v,label)+'</p>'}
 function vbl(path){return'<a class="dvb" href="'+EXP+path+'" target="_blank" rel="noopener">'+t("dVB")+'</a>'}
@@ -1093,7 +1124,7 @@ function amt(tr){var tk=tr.token||{},tot=tr.total||{},dc=tot.decimals!=null?tot.
 function tkName(tk){if(!tk)return"—";var n=(typeof tk.name==="string"&&tk.name)?tk.name:"",s=(typeof tk.symbol==="string"&&tk.symbol)?tk.symbol:"";
   var lab="<bdi>"+(esc(n||s||"—"))+(n&&s?" ("+esc(s)+")":"")+"</bdi>";return tkl(tk.address_hash||tk.address,lab)}
 function txTable(rows,cap,kind){return tbl(cap,["ch","cm","ct","dFrom","dTo","cv","dSt"],rows.map(function(x){var h=vh(x&&x.hash);
-  return[h?lt(txl(h,esc(sh(h))))+cpBtn(h,t("cpTx"))+(kind?kLine(x):""):"—",lt(esc(typeof x.method==="string"&&x.method?x.method:"—")),esc(ag2(x.timestamp)),lA(x.from),x.to?lA(x.to):(x.created_contract?esc(t("dCr"))+" "+lA(x.created_contract):"—"),ethS(x.value),bdg(x)]}))}
+  return[h?lt(txl(h,esc(sh(h))))+cpBtn(h,t("cpTx"))+(kind?kLine(x):""):"—",mCell(x),esc(ag2(x.timestamp)),lA(x.from),x.to?lA(x.to):(x.created_contract?esc(t("dCr"))+" "+lA(x.created_contract):"—"),ethS(x.value),bdg(x)]}))}
 /* ---- plain-English transaction summaries: built in the browser from the Blockscout data already loaded; no AI, no extra service ---- */
 var ARBOS="0x00000000000000000000000000000000000a4b05";
 function sAd(o){var h=va(o&&typeof o==="object"?(o.hash||o.address_hash||o.address):o);if(!h)return null;
@@ -1102,8 +1133,13 @@ function sTk(tk){tk=tk&&typeof tk==="object"?tk:{};var s=typeof tk.symbol==="str
 function sDc(tk,tot){var d=tot&&tot.decimals!=null?tot.decimals:(tk&&tk.decimals);return/^\d+$/.test(String(d))&&+d<=78?+d:0}
 function sWhy(x){var r=typeof x.revert_reason==="string"?x.revert_reason:(x.revert_reason&&typeof x.revert_reason.raw==="string"?x.revert_reason.raw:"");
   if(!r&&typeof x.result==="string"&&x.result&&x.result!=="success")r=x.result;return r.trim().slice(0,140)}
+function isSel(m){return/^0x[0-9a-fA-F]{8}$/.test(m)}
+function hx(m){return'<code class="hx">'+esc(m)+'</code>'}
+function mCell(x){var m=typeof x.method==="string"?x.method.trim():"";return m?(isSel(m)?hx(m):lt(esc(m))):"—"}
+function agoB(ts){var ms=Date.now()-new Date(ts);return ms<1000?t("ago1"):ago(ts)}
+function hms(ts){var d=new Date(ts);return isFinite(d)?d.toISOString().slice(11,19)+" UTC":""}
 function sMeth(x){var d=x.decoded_input,m=d&&typeof d.method_call==="string"?/^\s*([A-Za-z_$][\w$]*)\s*\(/.exec(d.method_call):null;
-  if(m)return m[1].slice(0,60);return typeof x.method==="string"&&x.method.trim()?x.method.trim().slice(0,60):""}
+  if(m)return m[1].slice(0,60);return typeof x.method==="string"&&x.method.trim()&&!isSel(x.method.trim())?x.method.trim().slice(0,60):""}
 /* pure: (transaction, token transfers {items,more} or null if they could not be loaded) -> {s:[{k:templateKey,v:{placeholder:descriptor}}], n:[noteKeys]} */
 function txSummary(x,tf){var S=[],N=[],say=function(k,v){S.push({k:k,v:v||{}})};x=x&&typeof x==="object"?x:{};
   var from=sAd(x.from),to=sAd(x.to),cc=sAd(x.created_contract),val=bi(x.value),pos=val!==null&&val>0n,toC=!!(x.to&&x.to.is_contract===true),
@@ -1143,7 +1179,7 @@ function sumHtml(r){var h='<p class="sumt">'+r.s.map(function(q){var o={};Object
 /* one-line kind for the lists, from the list data only */
 function txKind(x){if(!x||typeof x!=="object")return"";if(x.status==="error")return t("tsKF");
   if(!x.to||x.created_contract)return t("dCr");var m=typeof x.method==="string"&&x.method.trim()?x.method.trim().slice(0,40):"";
-  if(x.to.is_contract===true||m)return m?fm(t("tsKX"),{m:lt(esc(m))}):t("tsKXn");
+  if(x.to.is_contract===true||m)return m?(isSel(m)?fm(t("tsKU"),{m:lt(hx(m))}):fm(t("tsKX"),{m:lt(esc(m))})):t("tsKXn");
   var v=bi(x.value);return v!==null&&v>0n?t("tsKE"):""}
 function kLine(x){var k=txKind(x);return k?'<small class="tk">'+k+'</small>':""}
 /* panels */
@@ -1171,7 +1207,7 @@ function listPanel(ti,base,vb,empty,mk,cap){return{ti:ti,sk:5,base:base,vb:vb,
 var PG={};
 PG.address=function(a){return{head:function(){var d=pg.info,nm=d&&(d.name||(d.token&&d.token.name));
     $("dk").textContent=t("dKA")+(d?" · "+(d.is_contract?t("ko"):t("wl")):"");
-    $("dh").innerHTML=nm?"<bdi>"+esc(nm)+"</bdi>":lt(esc(sh(a)));
+    $("dh").innerHTML=nm?"<bdi>"+esc(nm)+"</bdi>":'<span class="ltr hx">'+esc(sh(a))+"</span>";
     $("dhx").innerHTML=hxrow(a,t("cpAd"))+'<div class="dact">'+favBtn(a)+vbl("/address/"+a)+'</div>';
     document.title=(nm?String(nm):t("dKA")+" "+sh(a))+" – Sedotan"},
   panels:[{sk:2,load:function(){return Promise.all([cget("/addresses/"+a),cget("/addresses/"+a+"/counters").catch(function(){return null})]).then(function(x){return{d:x[0]||{},c:x[1]}})},
@@ -1182,7 +1218,7 @@ PG.address=function(a){return{head:function(){var d=pg.info,nm=d&&(d.name||(d.to
     {ti:"dTb",sk:4,load:function(){return cget("/addresses/"+a+"/token-balances").then(function(j){return Array.isArray(j)?j:((j&&j.items)||[])})},n4:function(){return[]},
       render:function(l){l=l.filter(function(x){return x&&x.token}).slice(0,50);if(!l.length)return'<p class="msg">'+t("dEmB")+'</p>';
         return tbl(t("dTb"),["ck","dAmt","ty"],l.map(function(x){var tk=x.token;return[tkName(tk),lt(esc((/^\d+$/.test(String(tk.decimals))&&(tk.type||"ERC-20")==="ERC-20"?fu(x.value,tk.decimals,6):fu(x.value,0,0))||t("na"))),lt(esc(typeof tk.type==="string"?tk.type:"ERC-20"))]}))}}]}};
-PG.tx=function(h){var open=false;return{head:function(){$("dk").textContent=t("dKT");$("dh").innerHTML=lt(esc(sh(h)));
+PG.tx=function(h){var open=false;return{head:function(){$("dk").textContent=t("dKT");$("dh").innerHTML='<span class="ltr hx">'+esc(sh(h))+"</span>";
     $("dhx").innerHTML=hxrow(h,t("cpTx"))+'<div class="dact">'+(pg.info?bdg(pg.info):"")+vbl("/tx/"+h)+'</div>';document.title=t("dKT")+" "+sh(h)+" – Sedotan"},
   panels:[{ti:"tsT",al:"tsA",cls:"sum",sk:3,load:function(){return Promise.all([cget("/transactions/"+h),cget("/transactions/"+h+"/token-transfers").then(function(j){return{items:j&&Array.isArray(j.items)?j.items:[],more:!!(j&&j.next_page_params)}}).catch(function(){return null})]).then(function(x){return{tx:x[0],tf:x[1]}})},
       n4:function(){return{nf:1}},done:function(x,p){if(x&&x.nf)p.el.hidden=true},
@@ -1206,7 +1242,7 @@ PG.tx=function(h){var open=false;return{head:function(){$("dk").textContent=t("d
           [t("dGU"),gu===null?t("na"):lt(nf.format(gu)+(gl?" / "+nf.format(gl)+" ("+dec(Number(gu*1000n/gl)/10,1)+"%)":""))],
           [t("dGP"),gp===null?t("na"):lt(esc(gp)+" Gwei")],
           [t("dNo"),x.nonce!=null&&bi(x.nonce)!==null?lt(nf.format(bi(x.nonce))):t("na")],
-          [t("cm"),lt(esc(typeof x.method==="string"&&x.method?x.method:"—"))],
+          [t("cm"),mCell(x)],
           [t("dIn"),inp?'<code class="inp">'+esc(open||!big?inp:inp.slice(0,180)+"…")+'</code>'+(big?'<button class="dbtn dshow" type="button">'+t(open?"dSL":"dSM")+'</button>':""):"—"]].filter(Boolean);
         return'<dl class="kv">'+R.map(function(r){return'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>'}).join("")+'</dl>'},
       toggle:function(){open=!open}},

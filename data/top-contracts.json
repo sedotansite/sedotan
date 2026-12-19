@@ -1,69 +1,69 @@
 {
-  "updatedAt": "2026-12-19T01:51:52Z",
+  "updatedAt": "2026-12-19T02:42:08Z",
   "windowHours": 168,
   "isSample": true,
-  "snapshots": 3,
-  "totalSample": 3000,
+  "snapshots": 4,
+  "totalSample": 4000,
   "contracts": [
     {
       "address": "0x00000000000000000000000000000000000a4b05",
       "name": "ArbOS",
-      "sampledTx": 648,
-      "sharePct": 21.6
+      "sampledTx": 860,
+      "sharePct": 21.5
     },
     {
       "address": "0x8876789976decbfcbbbe364623c63652db8c0904",
       "name": "UniversalRouter",
-      "sampledTx": 293,
-      "sharePct": 9.8
+      "sampledTx": 490,
+      "sharePct": 12.3
     },
     {
       "address": "0xe844701934d9c6085b292e428f41b911cc0b3872",
       "name": "CompressedOracleV1",
-      "sampledTx": 244,
-      "sharePct": 8.1
+      "sampledTx": 284,
+      "sharePct": 7.1
     },
     {
       "address": "0x9103c9b187ce57b16d2e837e3bf1d141fa62bb33",
       "name": null,
-      "sampledTx": 89,
-      "sharePct": 3
+      "sampledTx": 111,
+      "sharePct": 2.8
     },
     {
       "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
       "name": null,
-      "sampledTx": 75,
+      "sampledTx": 102,
+      "sharePct": 2.6
+    },
+    {
+      "address": "0x520ed467860d840ec6ca20f1dacb9c0fa5168aa7",
+      "name": null,
+      "sampledTx": 99,
       "sharePct": 2.5
     },
     {
       "address": "0x0fd579cf3d02f7374f107d4705f8feb8713a7688",
       "name": "Paperplingsnft",
       "sampledTx": 62,
-      "sharePct": 2.1
+      "sharePct": 1.6
     },
     {
       "address": "0x131cbfe00724f6754908a30f0e111f886fde9bd2",
       "name": null,
       "sampledTx": 53,
-      "sharePct": 1.8
+      "sharePct": 1.3
     },
     {
       "address": "0x30cda0abbc9e71b3aff517ce6c73a84640be316c",
       "name": null,
       "sampledTx": 53,
-      "sharePct": 1.8
+      "sharePct": 1.3
     },
     {
-      "address": "0x520ed467860d840ec6ca20f1dacb9c0fa5168aa7",
+      "address": "0x6fd428537244e007c5ef538c03c83ccd410fcf70",
       "name": null,
-      "sampledTx": 49,
-      "sharePct": 1.6
-    },
-    {
-      "address": "0x65050a9b7e5075a2ba5ced7b1b64ee66262c40dc",
-      "name": "TransparentUpgradeableProxy",
-      "sampledTx": 43,
-      "sharePct": 1.4
+      "sampledTx": 48,
+      "sharePct": 1.2
     }
   ]
 }

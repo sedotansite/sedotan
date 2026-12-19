@@ -14,7 +14,7 @@
 <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://sedotan.site/#website", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "inLanguage": ["en", "zh-CN", "es", "ar", "ru", "ja", "ko", "vi", "tr"], "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}, {"@type": "WebApplication", "@id": "https://sedotan.site/#app", "url": "https://sedotan.site/", "name": "Sedotan", "description": "Sedotan is a free, community-run tracker of public Robinhood Chain activity with live Blockscout data, no login and no wallet (not an official Robinhood site).", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@id": "https://sedotan.site/#website"}, "sameAs": ["https://x.com/usesedotan", "https://github.com/sedotansite/sedotan"]}]}</script>
 <script>/* I18N_V: bump this number whenever any i18n/*.json file changes (it busts the browser cache of the translation files) */
-var I18N_V="1";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
+var I18N_V="2";try{var __l=localStorage.getItem("sedotan.lang"),__h=document.documentElement,__f={"zh-CN":"zh",es:"es",ar:"ar",ru:"ru",ja:"ja",ko:"ko",vi:"vi",tr:"tr"}[__l];if(__l==="ar"){__h.lang="ar";__h.dir="rtl"}else if(__f)__h.lang=__l;
 if(__f&&window.fetch){__h.classList.add("i18nw");setTimeout(function(){__h.classList.remove("i18nw")},300);window.__i18n=[__f,fetch("i18n/"+__f+".json?v="+I18N_V).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})]}}catch(e){}</script>
 <style>
 @font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/sora-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -544,7 +544,8 @@ en:{"n1":"Overview",
 "c8":"Network usage",
 "c8h":"how full the network is",
 "s2":"Transactions per day",
-"s2h":"Transactions per day with a 7-day average line. Dates use UTC (Jakarta = UTC+7). Today is not counted yet because it is incomplete.",
+"s2h":"Transactions per day with a 7-day average line. Dates use UTC. Today is not counted yet because it is incomplete.",
+"s2hz":"Transactions per day with a 7-day average line. Dates use UTC. Your time zone: {tz} ({off}). Today is not counted yet because it is incomplete.",
 "d7":"7 days",
 "d14":"14 days",
 "d30":"30 days",
@@ -807,7 +808,9 @@ function dec(n,d){var f=dfs[d]||(dfs[d]=new Intl.NumberFormat(LOC,{minimumFracti
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function get(p){return fetch(API+p).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t(e.dataset.t)});document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.al))});
+function tzInfo(){try{var z=Intl.DateTimeFormat().resolvedOptions().timeZone,o=-new Date().getTimezoneOffset();if(!z||!isFinite(o))return null;var a=Math.abs(o),h=Math.floor(a/60),m=a%60;return{tz:z,off:"UTC"+(o<0?"-":"+")+h+(m?":"+(m<10?"0":"")+m:"")}}catch(e){return null}}
+function s2hText(){var z=tzInfo();return z?fm(t("s2hz"),{tz:lt(esc(z.tz)),off:lt(z.off)}):t("s2h")}
+function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=e.dataset.t==="s2h"?s2hText():t(e.dataset.t)});document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.al))});
   document.title=t("ttl");var m=document.querySelector('meta[name="description"]');if(m)m.content=t("mdesc");[["og:title","ogT"],["og:description","ogD"]].forEach(function(q){var e=document.querySelector('meta[property="'+q[0]+'"]');if(e)e.content=t(q[1])})}
 
 $("tema").onclick=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==="light"?"dark":"light"};
@@ -907,7 +910,7 @@ function drawChart0(){var el=$("chart");hideTip();
 })();
 var cw0=0;window.addEventListener("resize",function(){var w=$("chart").clientWidth;if(Math.abs(w-cw0)>40&&series.length){cw0=w;drawChart()}});
 function loadChart(){return get("/stats/charts/transactions").then(function(j){var today=new Date().toISOString().slice(0,10);
-  series=(j.chart_data||[]).map(function(x){var n=x.transactions_count!==undefined?x.transactions_count:(x.transaction_count!==undefined?x.transaction_count:x.tx_count);return{d:x.date,n:+n}}).filter(function(x){return x.d<today&&isFinite(x.n)});
+  series=(j.chart_data||[]).map(function(x){var n=x.transactions_count!==undefined?x.transactions_count:(x.transaction_count!==undefined?x.transaction_count:x.tx_count);return{d:x.date,n:+n}}).filter(function(x){return x.d<today&&isFinite(x.n)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
   chartErr=series.length<2?"empty":null;drawChart();stamp("u2")}).catch(function(){if(!series.length)chartErr="err";drawChart()})}
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});drawChart()}});
 

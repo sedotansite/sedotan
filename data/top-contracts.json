@@ -1,69 +1,69 @@
 {
-  "updatedAt": "2026-12-18T23:28:40Z",
+  "updatedAt": "2026-12-19T00:52:43Z",
   "windowHours": 168,
   "isSample": true,
-  "snapshots": 1,
-  "totalSample": 1000,
+  "snapshots": 2,
+  "totalSample": 2000,
   "contracts": [
     {
       "address": "0x00000000000000000000000000000000000a4b05",
       "name": "ArbOS",
-      "sampledTx": 284,
-      "sharePct": 28.4
+      "sampledTx": 479,
+      "sharePct": 24
     },
     {
       "address": "0x8876789976decbfcbbbe364623c63652db8c0904",
       "name": "UniversalRouter",
       "sampledTx": 195,
-      "sharePct": 19.5
+      "sharePct": 9.8
     },
     {
       "address": "0xe844701934d9c6085b292e428f41b911cc0b3872",
       "name": "CompressedOracleV1",
-      "sampledTx": 47,
-      "sharePct": 4.7
+      "sampledTx": 136,
+      "sharePct": 6.8
     },
     {
       "address": "0x9103c9b187ce57b16d2e837e3bf1d141fa62bb33",
       "name": null,
-      "sampledTx": 34,
-      "sharePct": 3.4
-    },
-    {
-      "address": "0x6fd428537244e007c5ef538c03c83ccd410fcf70",
-      "name": null,
-      "sampledTx": 24,
-      "sharePct": 2.4
+      "sampledTx": 70,
+      "sharePct": 3.5
     },
     {
       "address": "0x131cbfe00724f6754908a30f0e111f886fde9bd2",
       "name": null,
-      "sampledTx": 16,
-      "sharePct": 1.6
+      "sampledTx": 53,
+      "sharePct": 2.7
+    },
+    {
+      "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+      "name": null,
+      "sampledTx": 38,
+      "sharePct": 1.9
     },
     {
       "address": "0x30cda0abbc9e71b3aff517ce6c73a84640be316c",
       "name": null,
-      "sampledTx": 15,
-      "sharePct": 1.5
+      "sampledTx": 34,
+      "sharePct": 1.7
     },
     {
-      "address": "0x1f371b194be3ff15a7baf9e3f92d92b8a7a63dec",
-      "name": "Token",
-      "sampledTx": 14,
+      "address": "0x29d8d0a5c38716ebb4ae1786a46cf0ab74d480db",
+      "name": null,
+      "sampledTx": 32,
+      "sharePct": 1.6
+    },
+    {
+      "address": "0x520ed467860d840ec6ca20f1dacb9c0fa5168aa7",
+      "name": null,
+      "sampledTx": 28,
       "sharePct": 1.4
     },
     {
-      "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
-      "name": "EntryPoint",
-      "sampledTx": 14,
+      "address": "0x49fbb16d1ed3578bbfcfd8f29dadc0f33ae1c071",
+      "name": "FcfsSkewPriceProvider",
+      "sampledTx": 27,
       "sharePct": 1.4
-    },
-    {
-      "address": "0x80114879f80d156c8003676557324c518babd194",
-      "name": "TradeExecutor",
-      "sampledTx": 13,
-      "sharePct": 1.3
     }
   ]
 }

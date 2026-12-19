@@ -1,3 +1,4 @@
 [
-{"ts":"2026-12-18T23:28:40Z","totalAddresses":38507651,"totalTransactions":1390338693,"gasGwei":0.02,"ethPrice":1516.12,"utilizationPct":0,"blockTimeMs":121}
+{"ts":"2026-12-18T23:28:40Z","totalAddresses":38507651,"totalTransactions":1390338693,"gasGwei":0.02,"ethPrice":1516.12,"utilizationPct":0,"blockTimeMs":121},
+{"ts":"2026-12-19T00:52:43Z","totalAddresses":38510383,"totalTransactions":1390338693,"gasGwei":0.03,"ethPrice":1542.42,"utilizationPct":0,"blockTimeMs":101}
 ]

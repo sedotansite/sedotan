@@ -31,5 +31,5 @@
 {"date":"2026-12-16","totalAddresses":null,"newAddresses":null,"totalTransactions":null,"transactions":5621853,"blockHeight":null,"avgBlocksPerHour":null,"avgGasGwei":null,"ethPrice":1359.2633,"avgUtilizationPct":null},
 {"date":"2026-12-17","totalAddresses":null,"newAddresses":null,"totalTransactions":null,"transactions":6658052,"blockHeight":null,"avgBlocksPerHour":null,"avgGasGwei":null,"ethPrice":1435.5028,"avgUtilizationPct":null},
 {"date":"2026-12-18","totalAddresses":38507651,"newAddresses":null,"totalTransactions":1390338693,"transactions":7605830,"blockHeight":null,"avgBlocksPerHour":null,"avgGasGwei":0.03,"ethPrice":1515.67,"avgUtilizationPct":0,"snapshots":1,"partial":true},
-{"date":"2026-12-19","totalAddresses":38515426,"newAddresses":7775,"totalTransactions":1390338761,"transactions":7605830,"blockHeight":null,"avgBlocksPerHour":null,"avgGasGwei":0.034,"ethPrice":1556.61,"avgUtilizationPct":0,"snapshots":5,"partial":true}
+{"date":"2026-12-19","totalAddresses":38517159,"newAddresses":9508,"totalTransactions":1390338761,"transactions":7605830,"blockHeight":null,"avgBlocksPerHour":null,"avgGasGwei":0.0317,"ethPrice":1556.02,"avgUtilizationPct":0,"snapshots":6,"partial":true}
 ]

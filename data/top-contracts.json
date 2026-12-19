@@ -1,69 +1,69 @@
 {
-  "updatedAt": "2026-12-19T03:39:10Z",
+  "updatedAt": "2026-12-19T04:38:32Z",
   "windowHours": 168,
   "isSample": true,
-  "snapshots": 5,
-  "totalSample": 5000,
+  "snapshots": 6,
+  "totalSample": 6000,
   "contracts": [
     {
       "address": "0x00000000000000000000000000000000000a4b05",
       "name": "ArbOS",
-      "sampledTx": 1116,
-      "sharePct": 22.3
+      "sampledTx": 1421,
+      "sharePct": 23.7
     },
     {
       "address": "0x8876789976decbfcbbbe364623c63652db8c0904",
       "name": "UniversalRouter",
-      "sampledTx": 549,
-      "sharePct": 11
+      "sampledTx": 690,
+      "sharePct": 11.5
     },
     {
       "address": "0xe844701934d9c6085b292e428f41b911cc0b3872",
       "name": "CompressedOracleV1",
-      "sampledTx": 308,
-      "sharePct": 6.2
+      "sampledTx": 330,
+      "sharePct": 5.5
     },
     {
       "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
       "name": null,
-      "sampledTx": 140,
-      "sharePct": 2.8
+      "sampledTx": 174,
+      "sharePct": 2.9
     },
     {
       "address": "0x9103c9b187ce57b16d2e837e3bf1d141fa62bb33",
       "name": null,
-      "sampledTx": 130,
-      "sharePct": 2.6
+      "sampledTx": 159,
+      "sharePct": 2.7
     },
     {
       "address": "0x520ed467860d840ec6ca20f1dacb9c0fa5168aa7",
       "name": null,
-      "sampledTx": 116,
-      "sharePct": 2.3
+      "sampledTx": 148,
+      "sharePct": 2.5
     },
     {
       "address": "0x6fd428537244e007c5ef538c03c83ccd410fcf70",
       "name": null,
-      "sampledTx": 94,
-      "sharePct": 1.9
+      "sampledTx": 125,
+      "sharePct": 2.1
     },
     {
       "address": "0xe6bca7520a4eaf1fd88e61d5440fe1ee6e326126",
       "name": null,
-      "sampledTx": 78,
-      "sharePct": 1.6
+      "sampledTx": 101,
+      "sharePct": 1.7
     },
     {
       "address": "0x30cda0abbc9e71b3aff517ce6c73a84640be316c",
       "name": null,
       "sampledTx": 71,
-      "sharePct": 1.4
+      "sharePct": 1.2
     },
     {
       "address": "0x0fd579cf3d02f7374f107d4705f8feb8713a7688",
       "name": "Paperplingsnft",
       "sampledTx": 62,
-      "sharePct": 1.2
+      "sharePct": 1
     }
   ]
 }
